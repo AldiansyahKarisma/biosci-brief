@@ -349,6 +349,104 @@
       transform: scale(1.02);
     }
 
+    /* Kartu Feedback ke Email */
+    .feedback-card {
+      margin-top: 1.15rem;
+      background: var(--card);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(13, 148, 136, 0.3);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.5rem;
+      box-shadow: 0 6px 18px rgba(13, 148, 136, 0.07);
+    }
+
+    .feedback-card h3 {
+      font-size: 1.04rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.2rem;
+    }
+
+    .feedback-card p {
+      font-size: 0.86rem;
+      color: var(--muted);
+      margin-bottom: 0.9rem;
+    }
+
+    .fb-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .fb-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    @media (max-width: 580px) {
+      .fb-row { grid-template-columns: 1fr; }
+    }
+
+    .fb-input, .fb-textarea {
+      width: 100%;
+      padding: 0.7rem 0.9rem;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      background: #ffffff;
+      color: var(--text);
+      outline: none;
+    }
+
+    .fb-input:focus, .fb-textarea:focus {
+      border-color: var(--primary);
+    }
+
+    .fb-textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .fb-hp {
+      position: absolute;
+      left: -9999px;
+      width: 1px;
+      height: 1px;
+      opacity: 0;
+    }
+
+    .fb-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.65rem;
+    }
+
+    .fb-status {
+      font-size: 0.83rem;
+      font-weight: 600;
+    }
+
+    .fb-status.ok { color: #059669; }
+    .fb-status.err { color: #dc2626; }
+
+    .fb-btn {
+      background: linear-gradient(90deg, #0d9488, #0284c7);
+      color: #ffffff;
+      border: none;
+      padding: 0.6rem 1.2rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .fb-btn:hover:not(:disabled) { opacity: 0.93; }
+    .fb-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
     footer {
       text-align: center;
       margin-top: 2rem;
@@ -449,20 +547,46 @@
       </div>
     </section>
 
+    <section class="feedback-card" id="feedback">
+      <h3>📩 Kirim Masukan &amp; Request Topik</h3>
+      <p>Punya kritik, saran tampilan, atau rekomendasi jurnal yang ingin dibahas? Pesan Anda akan langsung masuk ke email kreator.</p>
+      <form class="fb-form" id="fb-form">
+        <input type="text" class="fb-hp" id="fb-hp" tabindex="-1" autocomplete="off" />
+        <div class="fb-row">
+          <input type="text" class="fb-input" id="fb-name" maxlength="60" placeholder="Nama Anda (opsional)" />
+          <input type="text" class="fb-input" id="fb-contact" maxlength="80" placeholder="Email atau IG Anda (opsional, jika ingin dibalas)" />
+        </div>
+        <textarea class="fb-textarea" id="fb-message" maxlength="1500" required placeholder="Tulis masukan, laporan bug, atau usulan topik jurnal biologi di sini..."></textarea>
+        <div class="fb-foot">
+          <span class="fb-status" id="fb-status"></span>
+          <button type="submit" class="fb-btn" id="fb-submit">Kirim Masukan</button>
+        </div>
+      </form>
+    </section>
+
     <footer>
       &copy; 2026 BioSci Brief &bull; Dihosting di GitHub Pages
     </footer>
   </div>
 
+  <!-- Membaca URL Apps Script otomatis dari community.js -->
+  <script src="community.js"></script>
   <script>
     const USERNAME = "AldiansyahKarisma";
     const REPO = "biosci-brief";
     const ITEMS_PER_PAGE = 10;
-    const CACHE_KEY = "biosci_brief_cache_v6";
+    const CACHE_KEY = "biosci_brief_cache_v7";
     const CACHE_TTL = 2 * 60 * 1000;
 
-    // Daftar tanggal dan cadangan otomatis saat API GitHub terkena batas kuota
+    // Mengambil URL Web App otomatis dari baris 1 file community.js
+    const FEEDBACK_API_URL = (typeof API_URL === "string") ? API_URL : "";
+
     const KNOWN_DATES = {
+      "obelisk-rna-mikrobioma-manusia-2024.html": "2026-11-29",
+      "nitroplas-organel-penambat-nitrogen-2024.html": "2026-11-28",
+      "genom-paku-garpu-160gbp-2024.html": "2026-11-28",
+      "konektom-otak-drosophila-2024.html": "2026-11-28",
+      "alphafold3-struktur-biomolekul-2024.html": "2026-11-28",
       "lenacapavir-pencegahan-hiv-2024.html": "2026-11-28",
       "bakteriofag-fungsionalitas-mikrobioma-usus-2025.html": "2026-11-27",
       "filogeni-tumbuhan-berbunga-2024.html": "2026-11-26",
@@ -495,6 +619,60 @@
         copyRekBtn.textContent = "Tersalin!";
         setTimeout(() => { copyRekBtn.textContent = "Salin Rekening"; }, 2000);
       });
+    });
+
+    // Handler Form Feedback langsung ke Email via Apps Script
+    const fbForm = document.getElementById("fb-form");
+    const fbName = document.getElementById("fb-name");
+    const fbContact = document.getElementById("fb-contact");
+    const fbMessage = document.getElementById("fb-message");
+    const fbHp = document.getElementById("fb-hp");
+    const fbStatus = document.getElementById("fb-status");
+    const fbSubmit = document.getElementById("fb-submit");
+
+    fbForm.addEventListener("submit", async (evt) => {
+      evt.preventDefault();
+      if (FEEDBACK_API_URL.indexOf("http") !== 0) {
+        fbStatus.className = "fb-status err";
+        fbStatus.textContent = "URL Apps Script belum terbaca dari community.js.";
+        return;
+      }
+
+      const message = fbMessage.value.trim();
+      if (!message) return;
+
+      fbSubmit.disabled = true;
+      fbSubmit.textContent = "Mengirim...";
+      fbStatus.textContent = "";
+
+      try {
+        const res = await fetch(FEEDBACK_API_URL, {
+          method: "POST",
+          headers: { "Content-Type": "text/plain;charset=utf-8" },
+          body: JSON.stringify({
+            action: "feedback",
+            name: fbName.value.trim(),
+            contact: fbContact.value.trim(),
+            message: message,
+            website: fbHp.value
+          })
+        });
+        if (!res.ok) throw new Error("Gagal mengirim");
+        const data = await res.json();
+        if (data && data.ok) {
+          fbForm.reset();
+          fbStatus.className = "fb-status ok";
+          fbStatus.textContent = "Terima kasih! Masukan Anda sudah terkirim ke email kreator.";
+        } else {
+          throw new Error("Gagal menyimpan masukan");
+        }
+      } catch (e) {
+        fbStatus.className = "fb-status err";
+        fbStatus.textContent = "Gagal mengirim masukan. Silakan coba beberapa saat lagi.";
+      } finally {
+        fbSubmit.disabled = false;
+        fbSubmit.textContent = "Kirim Masukan";
+      }
     });
 
     function formatFilename(filename) {
@@ -718,7 +896,6 @@
         apiAvailable = false;
       }
 
-      // Fallback otomatis langsung dari GitHub Pages jika API GitHub sedang terkena limit
       if (!apiAvailable) {
         if (staleItems && staleItems.length > 0) {
           allItems = staleItems;
