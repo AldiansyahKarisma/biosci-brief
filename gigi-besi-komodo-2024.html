@@ -1,0 +1,1275 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gigi Komodo Berlapis Besi: Adaptasi Enamel Reptil Karnivora (Nature Ecology &amp; Evolution, 2024)</title>
+  <meta name="description" content="Penelitian LeBlanc et al. (2024) mengungkap lapisan oksida besi 1-2 mikrometer pada ujung dan gerigi gigi Varanus komodoensis untuk menjaga ketajaman enamel tipis 20 mikrometer." />
+  <meta name="category" content="Zoologi" />
+  <meta name="date" content="2026-11-30" />
+  <style>
+    :root {
+      --bg: #f8f4ec;
+      --paper: #fffdf8;
+      --paper-alt: #f1e9da;
+      --ink: #23211d;
+      --muted: #5f584c;
+      --forest: #2b4c3f;
+      --forest-light: #e4efe9;
+      --terracotta: #b8532a;
+      --terracotta-soft: #faeae2;
+      --ochre: #c8872b;
+      --line: #d9cebc;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    h1, h2, h3, .editorial-title {
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+      letter-spacing: -0.015em;
+    }
+
+    .topbar {
+      background: var(--paper);
+      border-bottom: 1.5px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .back-link:hover { color: var(--terracotta); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      font-size: 0.83rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--terracotta); }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.8rem 1.25rem 0;
+    }
+
+    /* Field Guide Masthead / Hero */
+    .masthead {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-top: 5px solid var(--forest);
+      border-radius: var(--radius);
+      padding: 2rem;
+      margin-bottom: 1.75rem;
+      box-shadow: 0 6px 24px rgba(35, 33, 29, 0.05);
+    }
+
+    .issue-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      font-weight: 700;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 1.75rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .masthead { padding: 1.35rem; }
+    }
+
+    .masthead h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.45rem);
+      line-height: 1.2;
+      color: var(--forest);
+      margin-bottom: 0.85rem;
+    }
+
+    .lead {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .citation-box {
+      background: var(--paper-alt);
+      border-left: 4px solid var(--terracotta);
+      padding: 0.9rem 1rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.84rem;
+      color: var(--ink);
+    }
+
+    .citation-box p { margin-bottom: 0.65rem; }
+
+    .btn-copy {
+      background: var(--forest);
+      color: #ffffff;
+      border: none;
+      padding: 0.45rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: #1f392f; }
+
+    .specimen-card {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .specimen-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+
+    .specimen-latin {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+
+    .stat-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .stat-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .stat-val {
+      font-family: Georgia, serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .stat-desc {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    /* Section Styling */
+    .section-card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      margin-bottom: 1.65rem;
+    }
+
+    .sec-kicker {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-card h2 {
+      font-size: 1.5rem;
+      color: var(--forest);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Asymmetric 2-Column Editorial Method Block */
+    .asym-grid {
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .asym-grid { grid-template-columns: 1fr; }
+    }
+
+    .method-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 0.75rem;
+    }
+
+    .method-list li {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--forest);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+
+    .field-note {
+      background: var(--forest-light);
+      border: 1px solid #bfd7ca;
+      border-radius: 12px;
+      padding: 1.1rem;
+      font-size: 0.88rem;
+    }
+
+    .field-note h3 {
+      font-size: 1.05rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .field-note p + p { margin-top: 0.6rem; }
+
+    /* Interactive Part 1: Anatomy Hotspots */
+    .anatomy-wrap {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.35rem;
+      align-items: center;
+      margin-bottom: 1.75rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    @media (max-width: 760px) {
+      .anatomy-wrap { grid-template-columns: 1fr; }
+    }
+
+    .svg-stage {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 0.9rem;
+      text-align: center;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      max-width: 420px;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .hotspot-dot {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hotspot-dot:hover { transform: scale(1.18); }
+
+    .hotspot-info {
+      background: var(--paper-alt);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.2rem;
+    }
+
+    .hotspot-tag {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hotspot-info h3 {
+      font-size: 1.2rem;
+      color: var(--forest);
+      margin-bottom: 0.45rem;
+    }
+
+    .hotspot-info p {
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-bottom: 0.75rem;
+    }
+
+    .hotspot-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .hs-btn {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hs-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    /* Interactive Part 2: Live Canvas Wear Simulator */
+    .sim-header {
+      margin-bottom: 0.9rem;
+    }
+
+    .sim-header h3 {
+      font-size: 1.2rem;
+      color: var(--forest);
+      margin-bottom: 0.25rem;
+    }
+
+    .sim-header p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .canvas-box {
+      background: #1f2421;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--forest);
+    }
+
+    canvas#wearCanvas {
+      width: 100%;
+      height: 310px;
+      display: block;
+    }
+
+    .sim-controls {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .ctrl-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.35rem;
+    }
+
+    .ctrl-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--terracotta);
+      cursor: pointer;
+    }
+
+    .sim-readout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .readout-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.55rem 0.65rem;
+    }
+
+    .readout-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .readout-num {
+      font-family: Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .sim-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-sim {
+      flex: 1;
+      background: var(--terracotta);
+      color: #ffffff;
+      border: none;
+      padding: 0.55rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-sim.alt {
+      background: var(--paper);
+      color: var(--forest);
+      border: 1.5px solid var(--forest);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.25rem;
+      font-size: 0.86rem;
+    }
+
+    .compare-table th, .compare-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compare-table th {
+      background: var(--paper-alt);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Practical Benefits */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .benefit-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .benefit-box h3 {
+      font-size: 1.08rem;
+      color: var(--forest);
+      margin-bottom: 0.55rem;
+    }
+
+    .benefit-box ul {
+      padding-left: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .benefit-box li + li { margin-top: 0.45rem; }
+
+    /* Quiz Section */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quiz-head h2 {
+      border: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .score-pill {
+      background: var(--forest-light);
+      color: var(--forest);
+      border: 1.5px solid #9ec2b0;
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--paper-alt);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      padding: 0.32rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+    .q-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 0.7rem;
+      color: var(--ink);
+    }
+
+    .q-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .q-opt {
+      text-align: left;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 9px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--forest); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: #e3f4ea; border-color: #2f855a; color: #1c4d34; font-weight: 700; }
+    .q-opt.wrong { background: #fdeaea; border-color: #c53030; color: #742a2a; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    .q-exp.is-correct { background: #e3f4ea; color: #1c4d34; border-left: 3px solid #2f855a; }
+    .q-exp.is-wrong { background: #fdeaea; color: #742a2a; border-left: 3px solid #c53030; }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <div class="nav-links">
+        <a href="#latar">Latar &amp; Metode</a>
+        <a href="#interaktif">Anatomi &amp; Simulasi</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="masthead">
+      <div class="issue-line">
+        <span>Field Guide Editorial &bull; Zoologi / Herpetologi</span>
+        <span>Nature Ecology &amp; Evolution (2024)</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <h1>Gigi Komodo Berlapis Besi untuk Menjaga Ketajaman Enamel Tipis</h1>
+          <p class="lead">Analisis kimia dan struktur skala nanometer mengungkap lapisan oksida besi berwarna oranye setebal 1–2 mikrometer di sepanjang gerigi gigi <em>Varanus komodoensis</em>, yang melindungi enamel tipisnya saat merobek mangsa.</p>
+          <div class="citation-box">
+            <p id="citation-text">LeBlanc, A.R.H., Morrell, A.P., Sirovica, S., Al-Jawad, M., Labonte, D., D'Amore, D.C., Clemente, C., Wang, S., Giuliani, F., McGilvery, C.M., Pittman, M., Kaye, T.G., Stevenson, C., Capon, J., Tapley, B., Spiro, S. &amp; Addison, O. (2024) 'Iron-coated Komodo dragon teeth and the complex dental enamel of carnivorous reptiles', Nature Ecology &amp; Evolution, 8(9), pp. 1711–1722. https://doi.org/10.1038/s41559-024-02477-7</p>
+            <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+          </div>
+        </div>
+
+        <aside class="specimen-card" aria-label="Ringkasan Data Spesimen">
+          <div class="specimen-label">Catatan Spesimen Utama</div>
+          <div class="specimen-latin">Varanus komodoensis</div>
+          <div class="stat-list">
+            <div class="stat-item">
+              <span class="stat-val">20 &mu;m</span>
+              <span class="stat-desc">Tebal enamel gerigi gigi</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">1–2 &mu;m</span>
+              <span class="stat-desc">Lapisan luar kaya oksida besi</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">100–200 nm</span>
+              <span class="stat-desc">Zona besi menyusup ke kristal</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">4 spesies</span>
+              <span class="stat-desc">Buaya modern pembanding</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="section-card" id="latar">
+      <div class="sec-kicker">Bagian 01 &bull; Konteks Riset</div>
+      <h2>Latar Belakang &amp; Metode Penelitian</h2>
+      <div class="asym-grid">
+        <div>
+          <p>Komodo (<em>Varanus komodoensis</em>) adalah kadal predator terbesar yang masih hidup. Giginya bertipe <em>ziphodont</em>—melengkung ke belakang, pipih seperti bilah pisau, dan memiliki gerigi halus (<em>denticles</em>) yang dipakai dalam teknik makan <em>puncture–pull</em> (menusuk lalu menarik daging mangsa). Masalahnya, enamel pada gerigi gigi reptil karnivora sangat tipis dibandingkan mamalia, sehingga rentan tumpul akibat gesekan dan asam.</p>
+          <ul class="method-list">
+            <li><strong>Sampel Penelitian:</strong> Gigi komodo yang sudah erupsi maupun gigi pengganti yang masih berada di dalam rahang dari koleksi museum, dibandingkan dengan biawak lain, 4 spesies buaya modern, serta fosil gigi dinosaurus teropoda.</li>
+            <li><strong>Pencitraan Optik &amp; Permukaan:</strong> Fotografi cahaya putih, fluoresensi terstimulasi laser (LSF), dan mikroskop elektron pemindai (SEM) pada potongan tipis yang dietsa asam.</li>
+            <li><strong>Pemetaan Unsur &amp; Skala Nano:</strong> SEM-EDS, ablasi laser LA-ICP-MS, mikrofluoresensi sinar-X sinkrotron (S-&mu;XRF), serta pemotongan berkas ion terfokus (FIB) yang dipadukan dengan STEM-EDS.</li>
+          </ul>
+        </div>
+        <aside class="field-note">
+          <h3>Mengapa Warna Oranye Bukan Noda Darah?</h3>
+          <p>Sebelumnya, warna kecokelatan atau oranye pada gigi komodo sering dianggap sekadar noda makanan. Tim LeBlanc et al. memeriksa gigi pengganti (<em>unerupted teeth</em>) yang masih tersimpan di dalam jaringan rahang dan belum pernah menyentuh daging.</p>
+          <p>Hasilnya, ujung mahkota dan tepi bergerigi gigi yang belum erupsi tersebut sudah berwarna oranye pekat. Ini membuktikan bahwa pengendapan besi merupakan tahap biologis alami dalam pematangan enamel komodo.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-card" id="interaktif">
+      <div class="sec-kicker">Bagian 02 &bull; Eksplorasi Spesimen &amp; Simulasi</div>
+      <h2>Anatomi Gigi Ziphodont &amp; Simulasi Ketahanan Lapisan Besi</h2>
+
+      <div class="anatomy-wrap">
+        <div class="svg-stage">
+          <svg viewBox="0 0 420 300" role="img" aria-label="Ilustrasi anatomi gigi ziphodont komodo dengan 4 titik hotspot interaktif">
+            <rect x="0" y="0" width="420" height="300" fill="#f8f4ec" rx="10" />
+            <!-- Garis skala field guide -->
+            <line x1="25" y1="275" x2="105" y2="275" stroke="#5f584c" stroke-width="2" />
+            <text x="25" y="268" fill="#5f584c" font-size="11" font-family="Georgia, serif">Gigi Ziphodont (V. komodoensis)</text>
+
+            <!-- Gusi / Rahang bawah -->
+            <path d="M 70 250 Q 170 225 275 250 L 275 290 L 70 290 Z" fill="#d9c6b0" stroke="#9e876e" stroke-width="1.5" />
+
+            <!-- Inti Dentin (dalam gigi) -->
+            <path d="M 105 244 C 110 155, 165 75, 250 40 C 218 105, 212 175, 228 242 Z" fill="#efe6d5" stroke="#b5a58d" stroke-width="2" />
+
+            <!-- Lapisan Enamel Tipis (20 um) -->
+            <path d="M 105 244 C 108 150, 162 70, 252 36 C 222 104, 217 175, 232 242" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" />
+
+            <!-- Lapisan Oksida Besi Oranye di Ujung & Tepi Bergerigi (1-2 um) -->
+            <path d="M 118 190 C 132 128, 178 68, 252 36 C 234 74, 222 122, 220 175" fill="none" stroke="#c85324" stroke-width="4.5" stroke-dasharray="5 3" stroke-linecap="round" />
+            <path d="M 225 53 C 237 44, 246 39, 252 36 C 246 48, 239 62, 234 75" fill="none" stroke="#b84214" stroke-width="6.5" stroke-linecap="round" />
+
+            <!-- Pembesaran Inset Mikroskopis -->
+            <rect x="282" y="26" width="122" height="145" rx="8" fill="#fffdf8" stroke="#2b4c3f" stroke-width="1.5" />
+            <text x="291" y="44" fill="#2b4c3f" font-size="10" font-weight="bold">IRLSAN NANO (STEM)</text>
+            <!-- Lapisan luar besi -->
+            <rect x="292" y="54" width="102" height="18" fill="#c85324" rx="2" />
+            <text x="297" y="66" fill="#ffffff" font-size="9" font-weight="bold">Oksida Besi (1–2 &mu;m)</text>
+            <!-- Zona infiltrasi 100-200 nm -->
+            <rect x="292" y="72" width="102" height="16" fill="#e69a5c" />
+            <text x="296" y="83" fill="#23211d" font-size="8.5">Zona Infiltrasi 100–200 nm</text>
+            <!-- Enamel paralel 20 um -->
+            <rect x="292" y="88" width="102" height="38" fill="#e8edf0" stroke="#94a3b8" stroke-width="0.8" />
+            <text x="297" y="110" fill="#23211d" font-size="9">Enamel Paralel (20 &mu;m)</text>
+            <!-- Dentin -->
+            <rect x="292" y="126" width="102" height="34" fill="#e6d6bc" />
+            <text x="297" y="146" fill="#5f584c" font-size="9">Inti Dentin</text>
+
+            <!-- Garis penghubung inset -->
+            <line x1="252" y1="36" x2="282" y2="62" stroke="#b8532a" stroke-width="1.2" stroke-dasharray="3 3" />
+
+            <!-- 4 Hotspot Klik -->
+            <g class="hotspot-dot" data-part="iron" tabindex="0">
+              <circle cx="248" cy="40" r="11" fill="#b8532a" stroke="#ffffff" stroke-width="2.5" />
+              <text x="248" y="44" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">1</text>
+            </g>
+            <g class="hotspot-dot" data-part="serration" tabindex="0">
+              <circle cx="152" cy="118" r="11" fill="#2b4c3f" stroke="#ffffff" stroke-width="2.5" />
+              <text x="152" y="122" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">2</text>
+            </g>
+            <g class="hotspot-dot" data-part="enamel" tabindex="0">
+              <circle cx="218" cy="166" r="11" fill="#c8872b" stroke="#ffffff" stroke-width="2.5" />
+              <text x="218" y="170" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">3</text>
+            </g>
+            <g class="hotspot-dot" data-part="dentine" tabindex="0">
+              <circle cx="168" cy="196" r="11" fill="#6b5e4c" stroke="#ffffff" stroke-width="2.5" />
+              <text x="168" y="200" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">4</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="hotspot-info">
+          <span class="hotspot-tag" id="hs-tag">Titik 1 &bull; Lapisan Terluar</span>
+          <h3 id="hs-title">Lapisan Oksida Besi (1–2 &mu;m)</h3>
+          <p id="hs-desc">Terkonsentrasi di ujung mahkota dan tepi bergerigi. Terdiri dari zona dalam 100–200 nm yang menyusup di antara kristal enamel dan lapisan luar bebas kalsium yang memberi warna oranye pekat sekaligus menahan keausan.</p>
+          <div class="hotspot-btns" id="hs-btns">
+            <button class="hs-btn active" type="button" data-part="iron">1. Lapisan Besi</button>
+            <button class="hs-btn" type="button" data-part="serration">2. Gerigi (Dentikel)</button>
+            <button class="hs-btn" type="button" data-part="enamel">3. Enamel 20 &mu;m</button>
+            <button class="hs-btn" type="button" data-part="dentine">4. Inti Dentin</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-header">
+        <h3>Simulasi Gerigi Gigi: Uji Gesekan <em>Puncture–Pull</em></h3>
+        <p>Atur ketebalan lapisan oksida besi (0 hingga 2,0 &mu;m) dan beban gigitan untuk mengamati perbedaan laju keausan tepi gerigi gigi secara langsung.</p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="canvas-box">
+          <canvas id="wearCanvas" width="560" height="310"></canvas>
+        </div>
+        <div class="sim-controls">
+          <div class="ctrl-group">
+            <label for="ironSlider">
+              <span>Lapisan Oksida Besi</span>
+              <span id="ironVal">1.5 &mu;m (Komodo)</span>
+            </label>
+            <input type="range" id="ironSlider" min="0" max="2.0" step="0.1" value="1.5" />
+          </div>
+
+          <div class="ctrl-group">
+            <label for="forceSlider">
+              <span>Kecepatan Tarikan Mangsa</span>
+              <span id="forceVal">Sedang (1.0x)</span>
+            </label>
+            <input type="range" id="forceSlider" min="0.5" max="2.0" step="0.1" value="1.0" />
+          </div>
+
+          <div class="sim-readout">
+            <div class="readout-box">
+              <span class="readout-label">Siklus Gigitan</span>
+              <span class="readout-num" id="outCycles">0</span>
+            </div>
+            <div class="readout-box">
+              <span class="readout-label">Ketajaman Tersisa</span>
+              <span class="readout-num" id="outSharp">100%</span>
+            </div>
+          </div>
+
+          <div class="sim-actions">
+            <button class="btn-sim" id="btnToggleSim" type="button">Jeda Simulasi</button>
+            <button class="btn-sim alt" id="btnResetSim" type="button">Reset Gigi</button>
+          </div>
+          <p id="simNote" style="font-size:0.8rem; color:var(--muted);">Lapisan oksida besi 1,5 &mu;m melindungi ujung enamel 20 &mu;m dari erosi cepat selama tarikan daging.</p>
+        </div>
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Kelompok Reptil</th>
+            <th>Bentuk Tepi Gigi</th>
+            <th>Adaptasi Pelindung Enamel (LeBlanc et al., 2024)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Komodo (<em>V. komodoensis</em>)</strong></td>
+            <td>Ziphodont (melengkung &amp; bergerigi)</td>
+            <td>Lapisan oksida besi 1–2 &mu;m terpusat pekat di ujung dan gerigi (warna oranye jelas)</td>
+          </tr>
+          <tr>
+            <td><strong>Buaya Modern (4 spesies)</strong></td>
+            <td>Kerucut dengan tepi tajam (<em>carinae</em>)</td>
+            <td>Lapisan tipis kaya besi terdeteksi lewat S-&mu;XRF/LA-ICP-MS, sebagian tampak oranye samar</td>
+          </tr>
+          <tr>
+            <td><strong>Dinosaurus Teropoda</strong></td>
+            <td>Ziphodont besar</td>
+            <td>Enamel bergelombang (<em>wavy enamel</em>) di sepanjang gerigi; sinyal besi sulit diamati akibat fosilisasi</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="kesimpulan">
+      <div class="sec-kicker">Bagian 03 &bull; Sintesis Temuan</div>
+      <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+      <div class="two-col">
+        <div class="benefit-box">
+          <h3>Kesimpulan Riset</h3>
+          <p style="font-size:0.9rem;">Komodo mengompensasi enamel geriginya yang tipis (20 &mu;m) dengan membentuk pelapis oksida besi setebal 1–2 &mu;m sejak sebelum gigi keluar dari gusi. Kemampuan menyerap besi ke enamel ditemukan pula pada biawak lain dan buaya modern, sedangkan beberapa dinosaurus teropoda mengembangkan struktur enamel bergelombang sebagai strategi mekanis yang berbeda.</p>
+        </div>
+        <div class="benefit-box">
+          <h3>Manfaat Praktis</h3>
+          <ul>
+            <li><strong>Material Kedokteran Gigi:</strong> Pola infiltrasi besi 100–200 nm ke kristal enamel memberi inspirasi desain pelapis gigi tiruan dan restorasi tahan aus.</li>
+            <li><strong>Paleontologi:</strong> Membantu membedakan strategi kimiawi dan struktural dalam merekonstruksi pola makan reptil predator purba.</li>
+            <li><strong>Konservasi Komodo:</strong> Menjadi acuan dasar anatomi dental dan kecukupan mineral besi untuk perawatan komodo di penangkaran.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="kuis">
+      <div class="quiz-head">
+        <h2>Kuis Singkat Pemahaman</h2>
+        <div class="quiz-meta">
+          <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+          <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer>
+      BioSci Brief &bull; Field Guide Editorial &bull; Sumber: LeBlanc et al., Nature Ecology &amp; Evolution (2024)
+    </footer>
+  </main>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Hotspot Anatomi Interaktif
+    const PARTS = {
+      iron: {
+        tag: "Titik 1 • Lapisan Terluar",
+        title: "Lapisan Oksida Besi (1–2 µm)",
+        desc: "Terkonsentrasi di ujung mahkota dan tepi bergerigi. Terdiri dari zona dalam 100–200 nm yang menyusup di antara kristal enamel dan lapisan luar bebas kalsium yang memberi warna oranye pekat sekaligus menahan keausan."
+      },
+      serration: {
+        tag: "Titik 2 • Tepi Pemotong",
+        title: "Gerigi Mesial & Distal (Dentikel)",
+        desc: "Tonjolan kecil serupa gergaji di sepanjang tepi depan dan belakang gigi ziphodont. Bagian inilah yang menerima tekanan gesekan tertinggi saat komodo menarik potongan daging mangsa."
+      },
+      enamel: {
+        tag: "Titik 3 • Lapisan Mineral",
+        title: "Enamel Kristal Paralel (20 µm)",
+        desc: "Berbeda dari enamel mamalia yang tebal dan berprisma kompleks, enamel gerigi komodo hanya setebal 20 mikrometer dan tersusun dari kristal paralel sederhana, sehingga membutuhkan pelindung besi di permukaannya."
+      },
+      dentine: {
+        tag: "Titik 4 • Struktur Inti",
+        title: "Inti Dentin Pendukung",
+        desc: "Membentuk tubuh utama gigi dan inti setiap gerigi. Di bagian samping mahkota yang tidak berlapis besi, enamel transparan membuat warna putih dentin di bawahnya tampak jelas."
+      }
+    };
+
+    const hsTag = document.getElementById("hs-tag");
+    const hsTitle = document.getElementById("hs-title");
+    const hsDesc = document.getElementById("hs-desc");
+    const hsBtns = document.querySelectorAll(".hs-btn");
+    const hsDots = document.querySelectorAll(".hotspot-dot");
+
+    function selectPart(key) {
+      const p = PARTS[key];
+      if (!p) return;
+      hsTag.textContent = p.tag;
+      hsTitle.textContent = p.title;
+      hsDesc.textContent = p.desc;
+      hsBtns.forEach(function (b) {
+        b.classList.toggle("active", b.dataset.part === key);
+      });
+    }
+
+    hsBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () { selectPart(btn.dataset.part); });
+    });
+    hsDots.forEach(function (dot) {
+      dot.addEventListener("click", function () { selectPart(dot.dataset.part); });
+    });
+
+    // 3. Simulasi Canvas Keausan Gerigi (HTML5 Canvas)
+    const canvas = document.getElementById("wearCanvas");
+    const ctx = canvas.getContext("2d");
+    const ironSlider = document.getElementById("ironSlider");
+    const forceSlider = document.getElementById("forceSlider");
+    const ironVal = document.getElementById("ironVal");
+    const forceVal = document.getElementById("forceVal");
+    const outCycles = document.getElementById("outCycles");
+    const outSharp = document.getElementById("outSharp");
+    const simNote = document.getElementById("simNote");
+    const btnToggleSim = document.getElementById("btnToggleSim");
+    const btnResetSim = document.getElementById("btnResetSim");
+
+    let simRunning = true;
+    let tick = 0;
+    let cycles = 0;
+    let wear = 0; // 0 sampai 100
+    let sparks = [];
+
+    function updateLabels() {
+      const iron = parseFloat(ironSlider.value);
+      const force = parseFloat(forceSlider.value);
+      let labelIron = iron.toFixed(1) + " µm";
+      if (iron === 0) labelIron += " (Tanpa Besi)";
+      else if (iron >= 1.0) labelIron += " (Komodo)";
+      else labelIron += " (Tipis)";
+      ironVal.textContent = labelIron;
+
+      let fText = "Sedang";
+      if (force < 0.9) fText = "Ringan";
+      else if (force > 1.4) fText = "Kuat";
+      forceVal.textContent = fText + " (" + force.toFixed(1) + "x)";
+
+      if (iron === 0) {
+        simNote.textContent = "Tanpa lapisan oksida besi, enamel tipis 20 µm cepat terkikis saat tarikan berulang.";
+      } else if (iron < 1.0) {
+        simNote.textContent = "Lapisan besi tipis memperlambat keausan, tetapi tepi gerigi masih menumpul lebih cepat.";
+      } else {
+        simNote.textContent = "Lapisan oksida besi 1–2 µm menjaga ketajaman tepi gerigi komodo jauh lebih stabil.";
+      }
+    }
+
+    ironSlider.addEventListener("input", updateLabels);
+    forceSlider.addEventListener("input", updateLabels);
+
+    btnToggleSim.addEventListener("click", function () {
+      simRunning = !simRunning;
+      btnToggleSim.textContent = simRunning ? "Jeda Simulasi" : "Lanjutkan";
+    });
+
+    btnResetSim.addEventListener("click", function () {
+      cycles = 0;
+      wear = 0;
+      sparks = [];
+      outCycles.textContent = "0";
+      outSharp.textContent = "100%";
+    });
+
+    function drawSim() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const iron = parseFloat(ironSlider.value);
+      const force = parseFloat(forceSlider.value);
+
+      if (simRunning) {
+        tick += 0.06 * force;
+        const cycleNow = Math.floor(tick / (Math.PI * 2));
+        if (cycleNow > cycles) {
+          cycles = cycleNow;
+          const protection = 1 + iron * 2.1;
+          const wearStep = (1.65 * force) / protection;
+          wear = Math.min(82, wear + wearStep);
+        }
+
+        if (Math.random() < 0.35 * force) {
+          sparks.push({
+            x: 278 + (Math.random() - 0.5) * 28,
+            y: 196,
+            vx: (Math.random() - 0.5) * 2.4 - 1.2 * force,
+            vy: -Math.random() * 2.2 - 0.4,
+            life: 1.0,
+            color: iron > 0.3 ? "#f59e0b" : "#e2e8f0"
+          });
+        }
+      }
+
+      // Latar lab gelap hangat
+      ctx.fillStyle = "#1b211e";
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid halus
+      ctx.strokeStyle = "rgba(255,255,255,0.05)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 28) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 28) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      // Serat jaringan mangsa bergerak di bagian bawah
+      const slideX = (tick * 42) % 60;
+      ctx.fillStyle = "#7f3636";
+      ctx.fillRect(0, 200, w, 110);
+      ctx.strokeStyle = "#a85252";
+      ctx.lineWidth = 2;
+      for (let i = -1; i < 12; i++) {
+        const yOff = 215 + (i % 3) * 24;
+        ctx.beginPath();
+        ctx.moveTo(i * 60 - slideX, yOff);
+        ctx.bezierCurveTo(i * 60 + 20 - slideX, yOff - 8, i * 60 + 40 - slideX, yOff + 8, i * 60 + 60 - slideX, yOff);
+        ctx.stroke();
+      }
+
+      // Posisi gigi (gerak naik-turun halus saat menyayat)
+      const biteOffset = Math.sin(tick) * 6;
+      const tipY = 204 - (wear * 0.42) + biteOffset;
+      const bluntHalf = 2 + wear * 0.34;
+
+      // Inti Dentin
+      ctx.fillStyle = "#e6d8be";
+      ctx.beginPath();
+      ctx.moveTo(195, 25);
+      ctx.lineTo(365, 25);
+      ctx.lineTo(280 + bluntHalf + 10, tipY - 12);
+      ctx.lineTo(280 - bluntHalf - 10, tipY - 12);
+      ctx.closePath();
+      ctx.fill();
+
+      // Enamel Tipis (20 um)
+      ctx.fillStyle = "#eef2f5";
+      ctx.beginPath();
+      ctx.moveTo(182, 25);
+      ctx.lineTo(198, 25);
+      ctx.lineTo(280 - bluntHalf - 6, tipY - 10);
+      ctx.lineTo(280 + bluntHalf + 6, tipY - 10);
+      ctx.lineTo(362, 25);
+      ctx.lineTo(378, 25);
+      ctx.lineTo(280 + bluntHalf + 4, tipY);
+      ctx.lineTo(280 - bluntHalf - 4, tipY);
+      ctx.closePath();
+      ctx.fill();
+
+      // Lapisan Oksida Besi (ketebalan visual proporsional slider 0-2 um)
+      if (iron > 0) {
+        const coatPx = 1.8 + iron * 3.2;
+        ctx.strokeStyle = "#d95b26";
+        ctx.lineWidth = coatPx;
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        ctx.beginPath();
+        ctx.moveTo(182, 25);
+        ctx.lineTo(280 - bluntHalf - 2, tipY + 1);
+        ctx.lineTo(280 + bluntHalf + 2, tipY + 1);
+        ctx.lineTo(378, 25);
+        ctx.stroke();
+      }
+
+      // Partikel gesekan
+      for (let i = sparks.length - 1; i >= 0; i--) {
+        const s = sparks[i];
+        s.x += s.vx;
+        s.y += s.vy;
+        s.life -= 0.04;
+        if (s.life <= 0) {
+          sparks.splice(i, 1);
+          continue;
+        }
+        ctx.globalAlpha = s.life;
+        ctx.fillStyle = s.color;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      // Label overlay di dalam kanvas
+      ctx.fillStyle = "rgba(255,255,255,0.88)";
+      ctx.font = "bold 12px -apple-system, sans-serif";
+      ctx.fillText("PENAMPANG GERIGI GIGI (DENTIKEL)", 14, 22);
+      ctx.fillStyle = "#f4b183";
+      ctx.font = "11px -apple-system, sans-serif";
+      ctx.fillText("Oksida Besi: " + iron.toFixed(1) + " µm  |  Enamel: 20 µm", 14, 40);
+
+      ctx.fillStyle = "rgba(255,255,255,0.8)";
+      ctx.fillText("Jaringan Mangsa (Gesekan Puncture-Pull)", 14, 294);
+
+      // Update angka readout
+      const sharpness = Math.max(18, Math.round(100 - wear));
+      outCycles.textContent = String(cycles);
+      outSharp.textContent = sharpness + "%";
+
+      requestAnimationFrame(drawSim);
+    }
+
+    updateLabels();
+    drawSim();
+
+    // 4. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Mengapa peneliti yakin warna oranye pada tepi bergerigi gigi komodo bukan berasal dari noda darah atau sisa makanan?",
+        options: [
+          "Karena warna oranye sudah ada pada gigi pengganti yang belum keluar dari gusi",
+          "Karena komodo tidak pernah memakan daging yang mengandung darah",
+          "Karena warna oranye langsung hilang setelah gigi dicuci dengan air"
+        ],
+        correct: 0,
+        okExp: "Benar. Pemeriksaan gigi pengganti yang masih berada di dalam rahang menunjukkan pigmentasi oranye oksida besi sudah terbentuk sebelum gigi dipakai makan.",
+        errExp: "Kurang tepat. Bukti utamanya adalah keberadaan pigmentasi oranye pada gigi pengganti yang belum erupsi dari gusi."
+      },
+      {
+        q: "2. Berapa ketebalan enamel gerigi gigi Varanus komodoensis dan ketebalan lapisan luar kaya besinya berdasarkan hasil SEM dan analisis unsur?",
+        options: [
+          "Enamel 2 milimeter dengan lapisan besi 500 mikrometer",
+          "Enamel sekitar 20 mikrometer dengan lapisan luar kaya besi 1–2 mikrometer",
+          "Enamel 100 mikrometer tanpa unsur besi sama sekali"
+        ],
+        correct: 1,
+        okExp: "Benar. Enamel gerigi komodo hanya setebal 20 µm (kristal paralel), dilindungi lapisan luar kaya oksida besi setebal 1–2 µm.",
+        errExp: "Kurang tepat. Pengukuran SEM dan analisis kimia mencatat ketebalan enamel sekitar 20 µm dengan lapisan luar kaya besi 1–2 µm."
+      },
+      {
+        q: "3. Adaptasi berbeda apa yang ditemukan pada beberapa fosil dinosaurus teropoda karnivora untuk memperkuat gerigi giginya?",
+        options: [
+          "Enamel bergelombang (wavy enamel) di sepanjang gerigi gigi",
+          "Pergantian seluruh enamel menjadi tulang rawan lunak",
+          "Menghilangkan seluruh gerigi agar permukaan gigi rata"
+        ],
+        correct: 0,
+        okExp: "Benar. Beberapa teropoda mengembangkan enamel bergelombang (wavy enamel) di sepanjang gerigi giginya, berbeda dari pelapisan oksida besi pekat pada komodo.",
+        errExp: "Kurang tepat. LeBlanc et al. (2024) menemukan bahwa beberapa teropoda memiliki spesialisasi berupa enamel bergelombang (wavy enamel) di sepanjang gerigi."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item, idx) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
