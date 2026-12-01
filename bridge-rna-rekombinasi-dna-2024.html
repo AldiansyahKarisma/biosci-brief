@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bridge RNA &amp; Rekombinase IS110: Rekombinasi DNA Terprogram dari Bakteri (Nature, 2024)</title>
+  <meta name="description" content="Penelitian Durrant et al. (2024) di Nature mengungkap bridge RNA pada elemen IS110 bakteri yang memandu rekombinasi terprogram (insersi, eksisi, inversi) DNA target dan donor." />
+  <meta name="category" content="Mikrobiologi" />
+  <meta name="date" content="2026-12-01" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-panel: #0e1628;
+      --bg-card: #131f38;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --neon: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(34, 211, 238, 0.08), transparent 36%),
+        radial-gradient(circle at 85% 20%, rgba(167, 139, 250, 0.08), transparent 38%);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(7, 11, 20, 0.9);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.78rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.88rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .back-link:hover { color: var(--neon); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.83rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 0;
+    }
+
+    /* Hero Dark Microscope Lab */
+    .hero {
+      background: var(--bg-panel);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: var(--radius);
+      padding: 1.9rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 0 36px rgba(34, 211, 238, 0.06);
+    }
+
+    .lab-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--neon);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.6rem, 3.5vw, 2.3rem);
+      line-height: 1.22;
+      color: #f8fafc;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-lead {
+      color: var(--muted);
+      font-size: 0.98rem;
+      max-width: 780px;
+      margin-bottom: 1.25rem;
+    }
+
+    .citation-box {
+      background: rgba(7, 11, 20, 0.7);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--violet);
+      border-radius: 0 12px 12px 0;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.35rem;
+      font-size: 0.84rem;
+      color: #cbd5e1;
+    }
+
+    .citation-box p { margin-bottom: 0.65rem; }
+
+    .btn-copy {
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      padding: 0.42rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover {
+      background: rgba(34, 211, 238, 0.25);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+    }
+
+    @media (max-width: 760px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 1.35rem; }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem;
+    }
+
+    .kpi-val {
+      display: block;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--cyan);
+      line-height: 1.2;
+      margin-bottom: 0.2rem;
+    }
+
+    .kpi-card:nth-child(2) .kpi-val { color: var(--violet); }
+    .kpi-card:nth-child(3) .kpi-val { color: var(--neon); }
+    .kpi-card:nth-child(4) .kpi-val { color: var(--warn); }
+
+    .kpi-label {
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    /* Section Panels */
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .sec-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--violet);
+      margin-bottom: 0.25rem;
+    }
+
+    .panel h2 {
+      font-size: 1.42rem;
+      color: #f8fafc;
+      margin-bottom: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.3rem;
+    }
+
+    @media (max-width: 760px) {
+      .method-grid { grid-template-columns: 1fr; }
+    }
+
+    .method-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      font-size: 0.9rem;
+    }
+
+    .method-card h3 {
+      font-size: 1rem;
+      color: var(--cyan);
+      margin-bottom: 0.55rem;
+    }
+
+    .method-card ul {
+      padding-left: 1.15rem;
+      color: #cbd5e1;
+    }
+
+    .method-card li + li { margin-top: 0.45rem; }
+
+    /* Interactive Microscope & Petri Dish Lab */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    .scope-frame {
+      background: #04070e;
+      border: 1.5px solid rgba(34, 211, 238, 0.35);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: inset 0 0 28px rgba(34, 211, 238, 0.08);
+    }
+
+    .scope-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0.9rem;
+      background: rgba(19, 31, 56, 0.85);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    canvas#recombCanvas {
+      width: 100%;
+      height: 330px;
+      display: block;
+    }
+
+    .petri-console {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .mode-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+    }
+
+    .mode-btn {
+      background: rgba(7, 11, 20, 0.75);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.52rem 0.4rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .slider-block label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+    }
+
+    .slider-block input[type="range"] {
+      width: 100%;
+      accent-color: var(--neon);
+      cursor: pointer;
+    }
+
+    .petri-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem;
+    }
+
+    canvas#petriCanvas {
+      width: 126px;
+      height: 126px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(52, 211, 153, 0.5);
+      background: #050c12;
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.14);
+    }
+
+    .petri-stats {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .petri-stats strong {
+      color: var(--neon);
+      font-size: 0.95rem;
+    }
+
+    .btn-run {
+      background: linear-gradient(135deg, #0891b2, #7c3aed);
+      color: #ffffff;
+      border: none;
+      padding: 0.65rem 1rem;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .btn-run:hover { opacity: 0.92; }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.35rem;
+      font-size: 0.86rem;
+    }
+
+    .compare-table th, .compare-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compare-table th {
+      background: var(--bg-card);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Practical */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .info-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .info-box h3 {
+      color: var(--neon);
+      font-size: 1.02rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .info-box ul {
+      padding-left: 1.15rem;
+      color: #cbd5e1;
+    }
+
+    .info-box li + li { margin-top: 0.45rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-head h2 {
+      border: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .score-pill {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--neon);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.32rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #f8fafc;
+      margin-bottom: 0.7rem;
+    }
+
+    .q-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .q-opt {
+      text-align: left;
+      background: rgba(7, 11, 20, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.68rem 0.9rem;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--cyan); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: rgba(16, 185, 129, 0.18); border-color: #34d399; color: #a7f3d0; font-weight: 700; }
+    .q-opt.wrong { background: rgba(248, 113, 113, 0.16); border-color: #f87171; color: #fecaca; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    .q-exp.is-correct { background: rgba(16, 185, 129, 0.14); color: #a7f3d0; border-left: 3px solid #34d399; }
+    .q-exp.is-wrong { background: rgba(248, 113, 113, 0.14); color: #fecaca; border-left: 3px solid #f87171; }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <div class="nav-links">
+        <a href="#latar">Latar &amp; Metode</a>
+        <a href="#simulasi">Lab Mikroskop</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="lab-badge">Dark Microscope Lab &bull; Mikrobiologi Molekuler</div>
+      <h1>Bridge RNA: Sistem Rekombinasi DNA Terprogram dari Elemen Genetik Bakteri IS110</h1>
+      <p class="hero-lead">Penemuan molekul RNA bispesifik dari elemen bergerak <em>Escherichia coli</em> (IS621) memungkinkan penyisipan, pemotongan, dan pembalikan DNA berukuran besar dalam satu tahap tanpa memicu patahan untai ganda.</p>
+
+      <div class="citation-box">
+        <p id="citation-text">Durrant, M.G., Perry, N.T., Pai, J.J., Jangid, A.R., Athukoralage, J.S., Hiraizumi, M., McSpedon, J.P., Pawluk, A., Nishimasu, H., Konermann, S. &amp; Hsu, P.D. (2024) 'Bridge RNAs direct programmable recombination of target and donor DNA', Nature, 630(8018), pp. 984–993. https://doi.org/10.1038/s41586-024-07552-4</p>
+        <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-val">~177 nt</span>
+          <span class="kpi-label">Panjang bridge RNA IS621</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">~326 aa</span>
+          <span class="kpi-label">Ukuran enzim rekombinase</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">&gt;60%</span>
+          <span class="kpi-label">Efisiensi insersi di <em>E. coli</em></span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">&gt;94%</span>
+          <span class="kpi-label">Spesifisitas lokasi target</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel" id="latar">
+      <div class="sec-tag">Bagian 01 &bull; Latar Belakang &amp; Desain Riset</div>
+      <h2>Mengapa Sistem Rekombinasi Bakteri Ini Penting?</h2>
+      <div class="method-grid">
+        <div class="method-card">
+          <h3>Masalah Riset &amp; Subjek</h3>
+          <p style="color:#cbd5e1; margin-bottom:0.65rem;">Alat edit gen seperti CRISPR-Cas9 sangat presisi untuk memotong DNA, tetapi penataan ulang fragmen besar (penyisipan gen utuh, penghapusan segmen panjang, atau inversi) masih bergantung pada sistem perbaikan sel yang rawan menghasilkan mutasi tak diinginkan.</p>
+          <p style="color:#cbd5e1;">Tim Arc Institute dan Stanford University meneliti elemen genetik bergerak famili <strong>IS110</strong> yang tersebar pada bakteri dan arkea, dengan model utama <strong>IS621</strong> dari <em>Escherichia coli</em>.</p>
+        </div>
+        <div class="method-card">
+          <h3>Metode Penelitian</h3>
+          <ul>
+            <li><strong>Penapisan Bioinformatika:</strong> Memetakan ribuan elemen IS110 di genom prokariota untuk menemukan wilayah RNA non-penyandi yang lestari.</li>
+            <li><strong>Uji Biokimia <em>In Vitro</em>:</strong> Menguji pembentukan kompleks enzim IS621 dengan bridge RNA serta pemrograman ulang dua lup pengikatnya (TBL dan DBL).</li>
+            <li><strong>Validasi Genom <em>E. coli</em>:</strong> Menguji penyisipan plasmid ~4,85 kb, eksisi, dan inversi pada kromosom <em>E. coli</em>, lalu mengukur efisiensi dan ketepatan lokasi menggunakan sekuensing NGS.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="simulasi">
+      <div class="sec-tag">Bagian 02 &bull; Panel Eksperimen Fluoresen</div>
+      <h2>Simulasi Kompleks IS621–Bridge RNA &amp; Cawan Petri <em>E. coli</em></h2>
+
+      <div class="lab-grid">
+        <div class="scope-frame">
+          <div class="scope-bar">
+            <span id="scope-title">FLUORESCENCE VIEW: INSERSI DNA (TBL + DBL)</span>
+            <span id="scope-phase">STATUS: SIAP</span>
+          </div>
+          <canvas id="recombCanvas" width="600" height="330"></canvas>
+        </div>
+
+        <div class="petri-console">
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--cyan); text-transform:uppercase; margin-bottom:0.45rem;">Pilih Operasi Rekombinasi</div>
+            <div class="mode-group">
+              <button class="mode-btn active" type="button" data-mode="insert">Insersi</button>
+              <button class="mode-btn" type="button" data-mode="excise">Eksisi</button>
+              <button class="mode-btn" type="button" data-mode="invert">Inversi</button>
+            </div>
+          </div>
+
+          <div class="slider-block">
+            <label for="tblSlider">
+              <span>Kecocokan Target-Binding Loop (TBL)</span>
+              <span id="tblVal">100%</span>
+            </label>
+            <input type="range" id="tblSlider" min="40" max="100" step="5" value="100" />
+          </div>
+
+          <div class="slider-block">
+            <label for="dblSlider">
+              <span>Kecocokan Donor-Binding Loop (DBL)</span>
+              <span id="dblVal">100%</span>
+            </label>
+            <input type="range" id="dblSlider" min="40" max="100" step="5" value="100" />
+          </div>
+
+          <button class="btn-run" id="btnTrigger" type="button">Jalankan Siklus Rekombinasi</button>
+
+          <div class="petri-wrap">
+            <canvas id="petriCanvas" width="126" height="126"></canvas>
+            <div class="petri-stats">
+              <div>Koloni <em>E. coli</em> Berhasil (GFP+): <strong id="outEff">62%</strong></div>
+              <div>Spesifisitas Lokasi Target: <strong id="outSpec">95%</strong></div>
+              <div id="petriNote" style="font-size:0.75rem; line-height:1.4;">TBL dan DBL cocok penuh: rekombinasi satu langkah berlangsung bersih tanpa patahan ganda.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Aspek Molekuler</th>
+            <th>IS110 + Bridge RNA (IS621)</th>
+            <th>CRISPR-Cas9 Standar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Molekul Pemandu</strong></td>
+            <td>Bridge RNA bispesifik (2 lup: target &amp; donor sekaligus)</td>
+            <td>Single-guide RNA (1 target DNA)</td>
+          </tr>
+          <tr>
+            <td><strong>Ukuran Enzim</strong></td>
+            <td>Ringkas (~326 asam amino pada IS621)</td>
+            <td>Besar (~1.368 asam amino pada SpCas9)</td>
+          </tr>
+          <tr>
+            <td><strong>Mekanisme Kerja</strong></td>
+            <td>Rekombinasi langsung (insersi, eksisi, inversi) tanpa DSB</td>
+            <td>Memotong kedua untai DNA (DSB), bergantung perbaikan sel</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="kesimpulan">
+      <div class="sec-tag">Bagian 03 &bull; Sintesis &amp; Aplikasi</div>
+      <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+      <div class="two-col">
+        <div class="info-box">
+          <h3>Kesimpulan Riset</h3>
+          <p style="color:#cbd5e1;">Elemen genetik bakteri famili IS110 menggunakan molekul RNA bispesifik bernama bridge RNA untuk menjembatani DNA target dan DNA donor secara bersamaan. Kedua lup pengikatnya dapat diprogram ulang secara terpisah, menghasilkan rekombinasi terarah (insersi, eksisi, dan inversi) yang efisien pada genom <em>E. coli</em> tanpa memicu patahan DNA ganda.</p>
+        </div>
+        <div class="info-box">
+          <h3>Manfaat Praktis</h3>
+          <ul>
+            <li><strong>Rekayasa Genom Bakteri:</strong> Mempermudah penyisipan fragmen gen besar (multi-kilobasa) pada mikroba industri dalam satu langkah.</li>
+            <li><strong>Desain Sirkuit Biologi Sintetik:</strong> Memungkinkan sakelar genetik melalui inversi atau penghapusan segmen DNA secara terukur.</li>
+            <li><strong>Fondasi Terapi Gen Baru:</strong> Ukuran rekombinase yang ringkas berpotensi memudahkan pengiriman vektor jika berhasil dikembangkan untuk sel mamalia.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="kuis">
+      <div class="quiz-head">
+        <h2>Kuis Singkat Pemahaman</h2>
+        <div class="quiz-meta">
+          <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+          <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer>
+      BioSci Brief &bull; Dark Microscope Lab &bull; Sumber: Durrant et al., Nature (2024)
+    </footer>
+  </main>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Simulasi Mikroskop Fluoresen & Cawan Petri E. coli
+    const recombCanvas = document.getElementById("recombCanvas");
+    const rCtx = recombCanvas.getContext("2d");
+    const petriCanvas = document.getElementById("petriCanvas");
+    const pCtx = petriCanvas.getContext("2d");
+
+    const modeBtns = document.querySelectorAll(".mode-btn");
+    const tblSlider = document.getElementById("tblSlider");
+    const dblSlider = document.getElementById("dblSlider");
+    const tblVal = document.getElementById("tblVal");
+    const dblVal = document.getElementById("dblVal");
+    const btnTrigger = document.getElementById("btnTrigger");
+    const scopeTitle = document.getElementById("scope-title");
+    const scopePhase = document.getElementById("scope-phase");
+    const outEff = document.getElementById("outEff");
+    const outSpec = document.getElementById("outSpec");
+    const petriNote = document.getElementById("petriNote");
+
+    let currentMode = "insert";
+    let animProgress = 0;
+    let isAnimating = true;
+    let pulse = 0;
+
+    // Generate koordinat tetap untuk 42 koloni pada cawan petri
+    const colonies = [];
+    for (let i = 0; i < 42; i++) {
+      const angle = (i * 2.39996) % (Math.PI * 2);
+      const radius = 10 + Math.sqrt(i / 42) * 44;
+      colonies.push({
+        x: 63 + Math.cos(angle) * radius,
+        y: 63 + Math.sin(angle) * radius,
+        r: 2.3 + (i % 3) * 0.75
+      });
+    }
+
+    function computeMetrics() {
+      const tbl = Number(tblSlider.value);
+      const dbl = Number(dblSlider.value);
+      const eff = Math.max(4, Math.round(62 * Math.pow((tbl / 100) * (dbl / 100), 1.65)));
+      const spec = Math.max(25, Math.round(95 * Math.pow(tbl / 100, 1.35)));
+      return { tbl: tbl, dbl: dbl, eff: eff, spec: spec };
+    }
+
+    function drawPetri() {
+      const m = computeMetrics();
+      outEff.textContent = m.eff + "%";
+      outSpec.textContent = m.spec + "%";
+
+      if (m.tbl >= 90 && m.dbl >= 90) {
+        petriNote.textContent = "TBL dan DBL cocok tinggi: rekombinasi satu langkah berlangsung efisien dan presisi.";
+      } else if (m.tbl < 75) {
+        petriNote.textContent = "Kecocokan TBL rendah: spesifisitas turun dan banyak koloni gagal mengenali target kromosom.";
+      } else {
+        petriNote.textContent = "Kecocokan DBL kurang optimal: efisiensi pengikatan DNA donor menurun pada cawan seleksi.";
+      }
+
+      pCtx.clearRect(0, 0, 126, 126);
+      // Dasar agar cawan petri
+      const grad = pCtx.createRadialGradient(63, 63, 8, 63, 63, 62);
+      grad.addColorStop(0, "#0b1a24");
+      grad.addColorStop(1, "#040910");
+      pCtx.fillStyle = grad;
+      pCtx.beginPath();
+      pCtx.arc(63, 63, 61, 0, Math.PI * 2);
+      pCtx.fill();
+
+      // Garis kuadran halus
+      pCtx.strokeStyle = "rgba(148, 163, 184, 0.14)";
+      pCtx.lineWidth = 1;
+      pCtx.beginPath();
+      pCtx.moveTo(63, 4); pCtx.lineTo(63, 122);
+      pCtx.moveTo(4, 63); pCtx.lineTo(122, 63);
+      pCtx.stroke();
+
+      const greenCount = Math.round((m.eff / 100) * colonies.length);
+      colonies.forEach(function (c, idx) {
+        const isSuccess = idx < greenCount;
+        pCtx.beginPath();
+        pCtx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        if (isSuccess) {
+          pCtx.fillStyle = "#34d399";
+          pCtx.shadowColor = "#34d399";
+          pCtx.shadowBlur = 7;
+        } else {
+          pCtx.fillStyle = "rgba(148, 163, 184, 0.35)";
+          pCtx.shadowBlur = 0;
+        }
+        pCtx.fill();
+      });
+      pCtx.shadowBlur = 0;
+    }
+
+    function drawScope() {
+      const w = recombCanvas.width;
+      const h = recombCanvas.height;
+      const m = computeMetrics();
+
+      pulse += 0.04;
+      if (isAnimating) {
+        animProgress += 0.0085;
+        if (animProgress >= 1) {
+          animProgress = 1;
+          isAnimating = false;
+        }
+      }
+
+      if (animProgress < 0.35) scopePhase.textContent = "FASE 1: PENGENALAN TBL & DBL";
+      else if (animProgress < 0.78) scopePhase.textContent = "FASE 2: PERTUKARAN UNTAI IS621";
+      else scopePhase.textContent = "FASE 3: REKOMBINASI SELESAI";
+
+      // Latar mikroskop gelap
+      rCtx.fillStyle = "#050912";
+      rCtx.fillRect(0, 0, w, h);
+
+      // Grid koordinat mikroskop
+      rCtx.strokeStyle = "rgba(34, 211, 238, 0.06)";
+      rCtx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 30) {
+        rCtx.beginPath(); rCtx.moveTo(gx, 0); rCtx.lineTo(gx, h); rCtx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 30) {
+        rCtx.beginPath(); rCtx.moveTo(0, gy); rCtx.lineTo(w, gy); rCtx.stroke();
+      }
+
+      const cx = w / 2;
+      const cy = 170;
+
+      // Halo kompleks enzim rekombinase IS621 (tetramer fluoresen ungu)
+      const glowR = 66 + Math.sin(pulse) * 3;
+      const enzGrad = rCtx.createRadialGradient(cx, cy, 12, cx, cy, glowR);
+      enzGrad.addColorStop(0, "rgba(167, 139, 250, 0.38)");
+      enzGrad.addColorStop(1, "rgba(167, 139, 250, 0)");
+      rCtx.fillStyle = enzGrad;
+      rCtx.beginPath();
+      rCtx.arc(cx, cy, glowR, 0, Math.PI * 2);
+      rCtx.fill();
+
+      // 4 subunit IS621
+      const subOffsets = [[-22, -18], [22, -18], [-22, 18], [22, 18]];
+      subOffsets.forEach(function (off) {
+        rCtx.fillStyle = "rgba(139, 92, 246, 0.35)";
+        rCtx.strokeStyle = "#a78bfa";
+        rCtx.lineWidth = 1.5;
+        rCtx.beginPath();
+        rCtx.arc(cx + off[0], cy + off[1], 21, 0, Math.PI * 2);
+        rCtx.fill();
+        rCtx.stroke();
+      });
+
+      // Bridge RNA (dua lup: TBL bawah, DBL atas)
+      rCtx.strokeStyle = "#fbbf24";
+      rCtx.lineWidth = 3;
+      rCtx.beginPath();
+      rCtx.arc(cx, cy - 34, 18, 0, Math.PI * 2);
+      rCtx.stroke();
+      rCtx.beginPath();
+      rCtx.arc(cx, cy + 34, 18, 0, Math.PI * 2);
+      rCtx.stroke();
+      rCtx.beginPath();
+      rCtx.moveTo(cx, cy - 16);
+      rCtx.lineTo(cx, cy + 16);
+      rCtx.stroke();
+
+      // Visualisasi 3 mode DNA
+      const p = animProgress;
+      const targetY = 232;
+
+      if (currentMode === "insert") {
+        // Kromosom target (cyan)
+        const gap = p > 0.45 ? Math.min(82, (p - 0.45) * 160) : 0;
+        rCtx.strokeStyle = "#22d3ee";
+        rCtx.lineWidth = 6;
+        rCtx.beginPath();
+        rCtx.moveTo(35, targetY);
+        rCtx.lineTo(cx - gap, targetY);
+        rCtx.moveTo(cx + gap, targetY);
+        rCtx.lineTo(w - 35, targetY);
+        rCtx.stroke();
+
+        // DNA Donor (hijau neon) turun menyisip ke tengah target
+        if (p < 0.5) {
+          const donorY = 82 + p * 120;
+          rCtx.strokeStyle = "#34d399";
+          rCtx.lineWidth = 5;
+          rCtx.beginPath();
+          rCtx.ellipse(cx, donorY, 54, 20, 0, 0, Math.PI * 2);
+          rCtx.stroke();
+        } else {
+          rCtx.strokeStyle = "#34d399";
+          rCtx.lineWidth = 6;
+          rCtx.beginPath();
+          rCtx.moveTo(cx - gap, targetY);
+          rCtx.lineTo(cx + gap, targetY);
+          rCtx.stroke();
+        }
+      } else if (currentMode === "excise") {
+        // Segmen hijau di tengah target terpotong dan keluar sebagai lingkaran
+        const lift = p > 0.4 ? (p - 0.4) * 175 : 0;
+        const closeGap = p > 0.55 ? Math.min(70, (p - 0.55) * 160) : 0;
+
+        rCtx.strokeStyle = "#22d3ee";
+        rCtx.lineWidth = 6;
+        rCtx.beginPath();
+        rCtx.moveTo(35, targetY);
+        rCtx.lineTo(cx - 70 + closeGap, targetY);
+        rCtx.moveTo(cx + 70 - closeGap, targetY);
+        rCtx.lineTo(w - 35, targetY);
+        rCtx.stroke();
+
+        rCtx.strokeStyle = "#34d399";
+        rCtx.lineWidth = 5;
+        if (lift < 15) {
+          rCtx.beginPath();
+          rCtx.moveTo(cx - 70, targetY);
+          rCtx.lineTo(cx + 70, targetY);
+          rCtx.stroke();
+        } else {
+          rCtx.beginPath();
+          rCtx.ellipse(cx, targetY - lift, 46, 18, 0, 0, Math.PI * 2);
+          rCtx.stroke();
+        }
+      } else {
+        // Inversi: segmen tengah berputar 180 derajat
+        rCtx.strokeStyle = "#22d3ee";
+        rCtx.lineWidth = 6;
+        rCtx.beginPath();
+        rCtx.moveTo(35, targetY);
+        rCtx.lineTo(cx - 75, targetY);
+        rCtx.moveTo(cx + 75, targetY);
+        rCtx.lineTo(w - 35, targetY);
+        rCtx.stroke();
+
+        const angle = p * Math.PI;
+        rCtx.save();
+        rCtx.translate(cx, targetY);
+        rCtx.rotate(angle);
+        rCtx.strokeStyle = "#34d399";
+        rCtx.lineWidth = 6;
+        rCtx.beginPath();
+        rCtx.moveTo(-72, 0);
+        rCtx.lineTo(72, 0);
+        rCtx.stroke();
+        // Penanda arah panah 5' -> 3'
+        rCtx.fillStyle = "#fbbf24";
+        rCtx.beginPath();
+        rCtx.moveTo(68, 0);
+        rCtx.lineTo(52, -9);
+        rCtx.lineTo(52, 9);
+        rCtx.closePath();
+        rCtx.fill();
+        rCtx.restore();
+      }
+
+      // Label komponen
+      rCtx.font = "bold 11px -apple-system, sans-serif";
+      rCtx.fillStyle = "#fbbf24";
+      rCtx.fillText("DBL (" + m.dbl + "%)", cx + 26, cy - 30);
+      rCtx.fillText("TBL (" + m.tbl + "%)", cx + 26, cy + 38);
+      rCtx.fillStyle = "#a78bfa";
+      rCtx.fillText("Rekombinase IS621", 16, 26);
+      rCtx.fillStyle = "#34d399";
+      rCtx.fillText("DNA Donor / Segmen", 16, 46);
+      rCtx.fillStyle = "#22d3ee";
+      rCtx.fillText("Kromosom Target E. coli (5' -> 3')", 16, 306);
+
+      requestAnimationFrame(drawScope);
+    }
+
+    modeBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        modeBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        currentMode = btn.dataset.mode;
+        const labels = {
+          insert: "FLUORESCENCE VIEW: INSERSI DNA (TBL + DBL)",
+          excise: "FLUORESCENCE VIEW: EKSISI SEGMEN DNA",
+          invert: "FLUORESCENCE VIEW: INVERSI ORIENTASI DNA"
+        };
+        scopeTitle.textContent = labels[currentMode];
+        animProgress = 0;
+        isAnimating = true;
+      });
+    });
+
+    tblSlider.addEventListener("input", function () {
+      tblVal.textContent = tblSlider.value + "%";
+      drawPetri();
+    });
+
+    dblSlider.addEventListener("input", function () {
+      dblVal.textContent = dblSlider.value + "%";
+      drawPetri();
+    });
+
+    btnTrigger.addEventListener("click", function () {
+      animProgress = 0;
+      isAnimating = true;
+    });
+
+    drawPetri();
+    drawScope();
+
+    // 3. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Apa keunggulan utama struktur bridge RNA pada sistem IS110 dibandingkan RNA pemandu CRISPR-Cas9 standar?",
+        options: [
+          "Memiliki dua lup internal (TBL dan DBL) yang dapat diprogram secara terpisah untuk DNA target dan DNA donor",
+          "Hanya bekerja pada suhu di atas 95 derajat Celsius",
+          "Tidak membutuhkan enzim protein sama sekali untuk menyambung DNA"
+        ],
+        correct: 0,
+        okExp: "Benar. Bridge RNA bersifat bispesifik dengan target-binding loop (TBL) dan donor-binding loop (DBL) yang dapat diprogram secara independen.",
+        errExp: "Kurang tepat. Keunggulan utamanya adalah struktur bispesifik dua lup (TBL untuk target, DBL untuk donor) yang berikatan dengan enzim rekombinase IS110."
+      },
+      {
+        q: "2. Mengapa rekombinasi DNA berbasis IS621 + bridge RNA dinilai lebih aman terhadap mutasi liar dibandingkan pemotongan Cas9 klasik?",
+        options: [
+          "Karena sistem ini menghapus seluruh kromosom bakteri sebelum menyisipkan gen",
+          "Karena menyambung dan menukar untai DNA secara langsung tanpa meninggalkan patahan untai ganda (DSB)",
+          "Karena ukurannya empat kali lebih besar dari protein SpCas9"
+        ],
+        correct: 1,
+        okExp: "Benar. Rekombinase IS621 melakukan pertukaran untai secara langsung dalam satu tahap tanpa menghasilkan double-strand breaks (DSB).",
+        errExp: "Kurang tepat. Sistem IS621 bekerja melalui rekombinasi langsung tanpa memicu patahan untai ganda (DSB), dan ukuran enzimnya justru jauh lebih ringkas (~326 aa)."
+      },
+      {
+        q: "3. Tiga jenis penataan ulang genom apa yang berhasil didemonstrasikan oleh Durrant et al. (2024) menggunakan bridge RNA terprogram di E. coli?",
+        options: [
+          "Insersi (penyisipan), eksisi (penghapusan), dan inversi (pembalikan)",
+          "Metilasi histon, fosforilasi ribosom, dan translasi protein",
+          "Transkripsi balik RNA virus, replikasi mitokondria, dan meiosis"
+        ],
+        correct: 0,
+        okExp: "Benar. Pengaturan arah pengenalan pada lup bridge RNA memungkinkan insersi, eksisi, dan inversi fragmen DNA secara terprogram.",
+        errExp: "Kurang tepat. Studi Durrant et al. (2024) mendemonstrasikan tiga operasi rekombinasi DNA terprogram: insersi, eksisi, dan inversi."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
