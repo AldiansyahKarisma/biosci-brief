@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evolusi Konvergen Duri Tumbuhan &amp; Gen LOG (Science, 2024)</title>
+  <meta name="description" content="Penelitian Satterlee et al. (2024) di Science mengungkap peran famili gen LONELY GUY (LOG) dalam evolusi konvergen duri epidermal pada Solanum, mawar, dan jujube." />
+  <meta name="category" content="Botani" />
+  <meta name="date" content="2026-12-02" />
+  <style>
+    :root {
+      --paper: #f7f3e8;
+      --sheet: #fffdf7;
+      --sheet-tint: #f0ead8;
+      --ink: #1e241b;
+      --muted: #565d4f;
+      --forest: #1f4529;
+      --forest-soft: #e6efe6;
+      --olive: #637338;
+      --pollen: #c99418;
+      --pollen-soft: #fbf3d9;
+      --rule: #cfc7b2;
+      --rule-strong: #9fa68f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(31, 69, 41, 0.04) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+    }
+
+    .topbar {
+      background: var(--sheet);
+      border-bottom: 1px solid var(--rule);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .back-link:hover { color: var(--pollen); }
+
+    .herbarium-id {
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--olive);
+      font-weight: 700;
+    }
+
+    .page-grid {
+      max-width: 1080px;
+      margin: 1.6rem auto 0;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .page-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Sidebar Daftar Isi Bernomor ala Monograf */
+    .toc-rail {
+      position: sticky;
+      top: 4.2rem;
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 1.1rem;
+    }
+
+    @media (max-width: 860px) {
+      .toc-rail { position: static; }
+    }
+
+    .toc-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--olive);
+      font-weight: 700;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .toc-list a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.25rem 0.35rem;
+      border-left: 2px solid transparent;
+    }
+
+    .toc-list a:hover {
+      color: var(--forest);
+      border-left-color: var(--pollen);
+      background: var(--paper);
+    }
+
+    .toc-num {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      color: var(--olive);
+    }
+
+    .voucher-stamp {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--rule);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .voucher-stamp strong {
+      display: block;
+      color: var(--forest);
+      margin-bottom: 0.2rem;
+    }
+
+    /* Lembar Utama Monograf Herbarium */
+    .monograph-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .sheet {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 1.75rem;
+      position: relative;
+    }
+
+    .sheet::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(207, 199, 178, 0.55);
+      pointer-events: none;
+    }
+
+    .sheet-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 600px) {
+      .sheet { padding: 1.25rem; }
+    }
+
+    .folio-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--olive);
+      font-weight: 700;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.65rem, 3.4vw, 2.25rem);
+      line-height: 1.22;
+      color: var(--forest);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .citation-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--pollen);
+      padding: 0.9rem 1rem;
+      font-size: 0.84rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .citation-box p { margin-bottom: 0.6rem; }
+
+    .btn-copy {
+      background: var(--forest);
+      color: #ffffff;
+      border: none;
+      padding: 0.42rem 0.9rem;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: #16331e; }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 680px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 0.75rem 0.85rem;
+    }
+
+    .kpi-val {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.2;
+    }
+
+    .kpi-lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .sec-num {
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--pollen);
+    }
+
+    .sec-head h2 {
+      font-size: 1.38rem;
+      color: var(--forest);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 720px) {
+      .method-grid { grid-template-columns: 1fr; }
+    }
+
+    .note-box {
+      background: var(--forest-soft);
+      border: 1px solid #bfd1bf;
+      padding: 1rem;
+      font-size: 0.89rem;
+    }
+
+    .note-box h3 {
+      font-size: 1rem;
+      color: var(--forest);
+      margin-bottom: 0.45rem;
+    }
+
+    .method-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .method-ul li {
+      padding: 0.55rem 0.8rem;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--olive);
+    }
+
+    /* Interactive 1: Morfologi Duri Herbarium */
+    .morph-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.25rem;
+      align-items: center;
+      padding-bottom: 1.4rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 1px dashed var(--rule);
+    }
+
+    @media (max-width: 740px) {
+      .morph-grid { grid-template-columns: 1fr; }
+    }
+
+    .svg-frame {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 0.85rem;
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .morph-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .morph-btn {
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      padding: 0.42rem 0.78rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .morph-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    .morph-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1rem;
+    }
+
+    .morph-tag {
+      display: inline-block;
+      background: var(--pollen-soft);
+      color: #7d5908;
+      border: 1px solid var(--pollen);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+    }
+
+    .morph-card h3 {
+      font-size: 1.12rem;
+      color: var(--forest);
+      margin-bottom: 0.4rem;
+    }
+
+    .morph-card p {
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    /* Interactive 2: Canvas Simulator Jalur Gen LOG & Sitokinin */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .canvas-wrap {
+      border: 1px solid var(--forest);
+      background: #17241a;
+      overflow: hidden;
+    }
+
+    canvas#logCanvas {
+      width: 100%;
+      height: 310px;
+      display: block;
+    }
+
+    .sim-panel {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.3rem;
+    }
+
+    .sim-panel select {
+      width: 100%;
+      padding: 0.5rem 0.65rem;
+      border: 1px solid var(--rule-strong);
+      background: var(--sheet);
+      color: var(--ink);
+      font-size: 0.86rem;
+    }
+
+    .sim-panel input[type="range"] {
+      width: 100%;
+      accent-color: var(--forest);
+      cursor: pointer;
+    }
+
+    .preset-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .btn-preset {
+      background: var(--sheet);
+      border: 1px solid var(--forest);
+      color: var(--forest);
+      padding: 0.48rem 0.6rem;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-preset.primary {
+      background: var(--forest);
+      color: #ffffff;
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .readout-cell {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 0.55rem 0.65rem;
+    }
+
+    .readout-cell span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .readout-cell strong {
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      color: var(--forest);
+    }
+
+    .taxon-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .taxon-table th, .taxon-table td {
+      text-align: left;
+      padding: 0.6rem 0.7rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .taxon-table th {
+      background: var(--sheet-tint);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Benefits */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .box-botany {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1.05rem;
+      font-size: 0.9rem;
+    }
+
+    .box-botany h3 {
+      font-size: 1.04rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .box-botany ul {
+      padding-left: 1.1rem;
+    }
+
+    .box-botany li + li { margin-top: 0.42rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .score-pill {
+      background: var(--forest-soft);
+      color: var(--forest);
+      border: 1px solid var(--olive);
+      padding: 0.28rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      padding: 0.28rem 0.78rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--forest); color: var(--forest); }
+
+    .q-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 0.65rem;
+    }
+
+    .q-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .q-opt {
+      text-align: left;
+      background: var(--sheet);
+      border: 1px solid var(--rule-strong);
+      padding: 0.62rem 0.85rem;
+      font-size: 0.87rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--forest); background: var(--forest-soft); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: #e1f2e6; border-color: #266c3a; color: #164424; font-weight: 700; }
+    .q-opt.wrong { background: #fae8e8; border-color: #b53a3a; color: #741f1f; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.6rem;
+      padding: 0.62rem 0.85rem;
+      font-size: 0.83rem;
+    }
+
+    .q-exp.is-correct { background: #e1f2e6; color: #164424; border-left: 3px solid #266c3a; }
+    .q-exp.is-wrong { background: #fae8e8; color: #741f1f; border-left: 3px solid #b53a3a; }
+
+    footer {
+      text-align: center;
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <span class="herbarium-id">Monograf Herbarium Modern &bull; Botani</span>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+    <aside class="toc-rail" aria-label="Daftar Isi Monograf">
+      <div class="toc-title">Alur Monograf</div>
+      <ol class="toc-list">
+        <li><a href="#hero"><span class="toc-num">01</span> Identitas Spesimen</a></li>
+        <li><a href="#metode"><span class="toc-num">02</span> Latar &amp; Metode</a></li>
+        <li><a href="#interaktif"><span class="toc-num">03</span> Morfologi &amp; Lab Gen</a></li>
+        <li><a href="#kesimpulan"><span class="toc-num">04</span> Kesimpulan &amp; Manfaat</a></li>
+        <li><a href="#kuis"><span class="toc-num">05</span> Kuis Pemahaman</a></li>
+      </ol>
+      <div class="voucher-stamp">
+        <strong>Rujukan Utama</strong>
+        <em>Science</em>, Vol. 385, Issue 6708 (2024)<br />
+        Takson Model: <em>Solanum</em>, <em>Rosa</em>, <em>Ziziphus</em>
+      </div>
+    </aside>
+
+    <main class="monograph-col">
+      <section class="sheet" id="hero">
+        <div class="sheet-inner">
+          <div class="folio-meta">
+            <span>Lembar 01 &bull; Genetika Perkembangan Tumbuhan</span>
+            <span>Science (2024)</span>
+          </div>
+          <h1 class="hero-title">Satu Famili Gen Mengendalikan Evolusi Duri pada Terong, Mawar, dan Jujube</h1>
+          <p class="hero-sub">Penelitian komparatif pada garis keturunan tumbuhan berbunga yang terpisah lebih dari 150 juta tahun membuktikan bahwa duri epidermal (<em>prickles</em>) berulang kali berevolusi dengan memanfaatkan famili gen biosintesis sitokinin <em>LONELY GUY</em> (<em>LOG</em>).</p>
+
+          <div class="citation-box">
+            <p id="citation-text">Satterlee, J.W., Alonso, D., Gramazio, P., Jenike, K.M., He, J., Arrones, A., Villanueva, G., Plazas, M., Ramakrishnan, S., Benoit, M., Gentile, I., Hendelman, A., Shohat, H., Fitzgerald, B., Robitaille, G.M., Goodwin, S., McCombie, W.R., Van Eck, J., Schatz, M.C., Prohens, J., Vilanova, S. &amp; Lippman, Z.B. (2024) 'Convergent evolution of plant prickles by repeated gene co-option over deep time', Science, 385(6708), eado1663. https://doi.org/10.1126/science.ado1663</p>
+            <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <span class="kpi-val"><em>LOG</em></span>
+              <span class="kpi-lbl">Famili gen pengaktif sitokinin</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">&ge;16 spesies</span>
+              <span class="kpi-lbl"><em>Solanum</em> mutan tanpa duri</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">&gt;150 juta th</span>
+              <span class="kpi-lbl">Jarak evolusi Solanaceae–Rosaceae</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">CRISPR &amp; VIGS</span>
+              <span class="kpi-lbl">Bukti kausal lintas famili</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="metode">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2>Latar Belakang &amp; Metode Penelitian</h2>
+          </div>
+          <div class="method-grid">
+            <div>
+              <p>Duri tajam pada permukaan batang dan tangkai daun merupakan pertahanan mekanis utama tumbuhan terhadap herbivora. Meskipun muncul berulang kali di berbagai famili tumbuhan berbunga yang tidak berkerabat dekat, mekanisme genetik di balik evolusi konvergen duri epidermal (<em>prickles</em>) sebelumnya belum terungkap.</p>
+              <ul class="method-ul">
+                <li><strong>Subjek Riset:</strong> Populasi persilangan terong (<em>Solanum melongena</em>), kerabat liar genus <em>Solanum</em> (seperti <em>S. prinophyllum</em> dan <em>S. aethiopicum</em>), mawar (<em>Rosa</em>), serta jujube (<em>Ziziphus jujuba</em>).</li>
+                <li><strong>Genomik Komparatif:</strong> Pemetaan genetik sifat tanpa duri (<em>Prickleless</em>) dan analisis pangenom untuk melacak mutasi berulang pada 16 spesies <em>Solanum</em>.</li>
+                <li><strong>Validasi Fungsional:</strong> Penyuntingan gen <em>LOG</em> dengan CRISPR-Cas9 pada <em>Solanum</em> dan jujube, serta peredaman ekspresi gen berbasis virus (VIGS) pada mawar.</li>
+              </ul>
+            </div>
+            <aside class="note-box">
+              <h3>Mengapa Tanaman Tetap Sehat Tanpa Gen <em>LOG</em> Duri?</h3>
+              <p>Hormon sitokinin penting untuk pembelahan sel di seluruh tubuh tumbuhan. Namun, tumbuhan berbunga memiliki banyak salinan (parolog) gen <em>LOG</em>.</p>
+              <p style="margin-top:0.55rem;">Satu salinan <em>LOG</em> mengalami spesialisasi ekspresi di jaringan epidermis calon duri. Ketika salinan khusus ini dinonaktifkan, duri gagal terbentuk, sedangkan parolog <em>LOG</em> lain tetap menjaga pertumbuhan daun, batang, dan buah berjalan normal.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="interaktif">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2>Anatomi Duri &amp; Simulator Jalur Gen <em>LOG</em></h2>
+          </div>
+
+          <div class="morph-grid">
+            <div class="svg-frame">
+              <svg viewBox="0 0 420 250" role="img" aria-label="Ilustrasi perbandingan anatomi duri prickle, thorn, dan spine pada tumbuhan">
+                <rect x="0" y="0" width="420" height="250" fill="#f7f3e8" />
+                <text x="14" y="22" fill="#1f4529" font-size="11" font-family="Georgia, serif" font-weight="bold">PLATE I — PENAMPANG JARINGAN PERTAHANAN TUMBUHAN</text>
+
+                <!-- Batang utama -->
+                <rect x="35" y="135" width="350" height="68" fill="#d9e2cc" stroke="#1f4529" stroke-width="2" />
+                <!-- Berkas pembuluh (xilem-floem) di dalam batang -->
+                <rect x="35" y="156" width="350" height="24" fill="#9fb085" stroke="#5b6b42" stroke-width="1.2" stroke-dasharray="6 3" />
+                <text x="45" y="172" fill="#1e241b" font-size="10" font-weight="bold">Berkas Pembuluh Batang (Xilem &amp; Floem)</text>
+
+                <!-- 1. PRICKLE (Hanya epidermis, tanpa pembuluh) -->
+                <g id="svg-prickle">
+                  <path d="M 85 135 Q 100 92 128 58 Q 118 98 130 135 Z" fill="#c99418" stroke="#1f4529" stroke-width="2" />
+                  <text x="72" y="46" fill="#1f4529" font-size="11" font-weight="bold">A. Prickle</text>
+                  <text x="65" y="222" fill="#565d4f" font-size="10">Asal: Epidermis</text>
+                </g>
+
+                <!-- 2. THORN (Modifikasi batang, ada berkas pembuluh) -->
+                <g id="svg-thorn">
+                  <path d="M 192 135 L 218 52 L 236 135 Z" fill="#637338" stroke="#1f4529" stroke-width="2" />
+                  <path d="M 206 156 L 217 75 L 224 156" fill="none" stroke="#f7f3e8" stroke-width="3" stroke-dasharray="4 2" />
+                  <text x="190" y="42" fill="#1f4529" font-size="11" font-weight="bold">B. Thorn</text>
+                  <text x="184" y="222" fill="#565d4f" font-size="10">Asal: Batang</text>
+                </g>
+
+                <!-- 3. SPINE (Modifikasi daun/stipula) -->
+                <g id="svg-spine">
+                  <path d="M 308 135 C 316 105, 326 78, 344 55 C 336 92, 332 115, 336 135 Z" fill="#3a6b44" stroke="#1f4529" stroke-width="2" />
+                  <line x1="322" y1="135" x2="338" y2="70" stroke="#e6efe6" stroke-width="1.8" />
+                  <text x="305" y="44" fill="#1f4529" font-size="11" font-weight="bold">C. Spine</text>
+                  <text x="296" y="222" fill="#565d4f" font-size="10">Asal: Daun</text>
+                </g>
+              </svg>
+            </div>
+
+            <div>
+              <div class="morph-tabs">
+                <button class="morph-btn active" type="button" data-type="prickle">A. Prickle (Fokus Riset)</button>
+                <button class="morph-btn" type="button" data-type="thorn">B. Thorn</button>
+                <button class="morph-btn" type="button" data-type="spine">C. Spine</button>
+              </div>
+              <div class="morph-card">
+                <span class="morph-tag" id="m-tag">Duri Epidermal &bull; Target Gen LOG</span>
+                <h3 id="m-title">Prickle (Terong, Mawar, Jujube)</h3>
+                <p id="m-desc">Tumbuh dari lapisan luar epidermis dan korteks tanpa terhubung ke berkas pembuluh kayu batang, sehingga mudah dipatahkan bersih. Duri inilah yang pembentukannya dikendalikan langsung oleh gen <em>LOG</em> penghasil sitokinin aktif.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:0.85rem;">
+            <h3 class="serif" style="color:var(--forest); font-size:1.15rem; margin-bottom:0.2rem;">Simulasi Aktivitas Enzim <em>LOG</em> &amp; Pertumbuhan Duri Epidermis</h3>
+            <p style="font-size:0.86rem; color:var(--muted);">Geser tingkat ekspresi gen <em>LOG</em> atau uji skenario edit CRISPR-Cas9 untuk mengamati perubahan aliran sitokinin aktif pada sel epidermis serta tinggi duri secara langsung.</p>
+          </div>
+
+          <div class="sim-grid">
+            <div class="canvas-wrap">
+              <canvas id="logCanvas" width="560" height="310"></canvas>
+            </div>
+            <div class="sim-panel">
+              <div>
+                <label class="ctrl-label" for="spSelect"><span>Spesies Model</span></label>
+                <select id="spSelect">
+                  <option value="solanum">Solanum prinophyllum (Solanaceae)</option>
+                  <option value="rosa">Rosa sp. / Mawar (Rosaceae)</option>
+                  <option value="ziziphus">Ziziphus jujuba / Jujube (Rhamnaceae)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="ctrl-label" for="logSlider">
+                  <span>Aktivitas Gen <em>LOG</em> Epidermis</span>
+                  <span id="logPct">100%</span>
+                </label>
+                <input type="range" id="logSlider" min="0" max="100" step="5" value="100" />
+              </div>
+
+              <div class="preset-row">
+                <button class="btn-preset primary" id="btnWild" type="button">Tipe Liar (100%)</button>
+                <button class="btn-preset" id="btnCrispr" type="button">Edit CRISPR (0%)</button>
+              </div>
+
+              <div class="readout-grid">
+                <div class="readout-cell">
+                  <span>Sitokinin Aktif Lokal</span>
+                  <strong id="outCyto">Tinggi</strong>
+                </div>
+                <div class="readout-cell">
+                  <span>Fenotipe Permukaan</span>
+                  <strong id="outPheno">Berduri Tajam</strong>
+                </div>
+              </div>
+
+              <p id="simCaption" style="font-size:0.79rem; color:var(--muted); line-height:1.45;">Enzim LOG aktif mengubah prekursor menjadi sitokinin aktif di epidermis, memicu pembelahan sel dan pemanjangan duri.</p>
+            </div>
+          </div>
+
+          <table class="taxon-table">
+            <thead>
+              <tr>
+                <th>Spesies Uji</th>
+                <th>Famili</th>
+                <th>Metode Intervensi</th>
+                <th>Hasil Fenotipe (Satterlee et al., 2024)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><em>Solanum melongena</em> &amp; 15 spesies lain</td>
+                <td>Solanaceae</td>
+                <td>Analisis mutasi alami</td>
+                <td>Mutasi berulang pada gen <em>LOG</em> menghasilkan tanaman tanpa duri</td>
+              </tr>
+              <tr>
+                <td><em>Solanum prinophyllum</em> &amp; <em>S. aethiopicum</em></td>
+                <td>Solanaceae</td>
+                <td>Edit gen CRISPR-Cas9</td>
+                <td>Duri hilang bersih tanpa merusak pertumbuhan organ utama</td>
+              </tr>
+              <tr>
+                <td><em>Ziziphus jujuba</em> (Jujube)</td>
+                <td>Rhamnaceae</td>
+                <td>Mutasi / CRISPR gen <em>LOG</em></td>
+                <td>Pembentukan duri berhenti pada mutan <em>LOG</em></td>
+              </tr>
+              <tr>
+                <td><em>Rosa</em> sp. (Mawar)</td>
+                <td>Rosaceae</td>
+                <td>Peredaman gen VIGS</td>
+                <td>Pengurangan signifikan jumlah dan ukuran duri batang</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sheet" id="kesimpulan">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">04</span>
+            <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+          </div>
+          <div class="two-col">
+            <div class="box-botany">
+              <h3>Kesimpulan Penelitian</h3>
+              <p>Evolusi konvergen duri epidermal pada famili tumbuhan yang terpisah lebih dari 150 juta tahun berulang kali memanfaatkan famili gen <em>LONELY GUY</em> (<em>LOG</em>) yang mengatur aktivasi hormon sitokinin. Redundansi salinan gen <em>LOG</em> memungkinkan hilangnya duri terjadi tanpa mengganggu kelangsungan hidup tanaman.</p>
+            </div>
+            <div class="box-botany">
+              <h3>Manfaat Praktis</h3>
+              <ul>
+                <li><strong>Pemuliaan Presisi:</strong> Mempercepat penciptaan kultivar terong, mawar, dan buah berduri tanpa duri melalui penyuntingan gen <em>LOG</em>.</li>
+                <li><strong>Efisiensi Pascapanen:</strong> Menurunkan luka gores pada buah dan meningkatkan keamanan pekerja selama panen.</li>
+                <li><strong>Domestikasi Kerabat Liar:</strong> Memungkinkan pemanfaatan spesies <em>Solanum</em> liar yang tahan stres lingkungan tanpa kendala duri tajam.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="kuis">
+        <div class="sheet-inner">
+          <div class="quiz-head">
+            <div style="display:flex; align-items:baseline; gap:0.65rem;">
+              <span class="sec-num">05</span>
+              <h2 class="serif" style="color:var(--forest); font-size:1.38rem;">Kuis Singkat Pemahaman</h2>
+            </div>
+            <div class="quiz-meta">
+              <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+              <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+            </div>
+          </div>
+          <div id="quiz-container"></div>
+        </div>
+      </section>
+
+      <footer>
+        BioSci Brief &bull; Monograf Herbarium Modern &bull; Sumber: Satterlee et al., Science (2024)
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Interaksi Tab Morfologi Prickle vs Thorn vs Spine
+    const MORPH_INFO = {
+      prickle: {
+        tag: "Duri Epidermal • Target Gen LOG",
+        title: "Prickle (Terong, Mawar, Jujube)",
+        desc: "Tumbuh dari lapisan luar epidermis dan korteks tanpa terhubung ke berkas pembuluh kayu batang, sehingga mudah dipatahkan bersih. Duri inilah yang pembentukannya dikendalikan langsung oleh gen LOG penghasil sitokinin aktif."
+      },
+      thorn: {
+        tag: "Modifikasi Batang • Berpembuluh",
+        title: "Thorn (Jeruk, Bugenvil)",
+        desc: "Berasal dari tunas atau cabang batang yang termodifikasi. Di dalamnya terdapat berkas pembuluh xilem dan floem yang menyambung langsung ke batang utama, sehingga keras dan sulit dilepaskan."
+      },
+      spine: {
+        tag: "Modifikasi Daun • Contoh: Kaktus",
+        title: "Spine (Kaktus, Akasia)",
+        desc: "Berasal dari modifikasi helaian daun, tangkai daun, atau stipula. Selain melindungi tumbuhan dari herbivora, spine pada tanaman gurun juga mengurangi penguapan air."
+      }
+    };
+
+    const morphBtns = document.querySelectorAll(".morph-btn");
+    const mTag = document.getElementById("m-tag");
+    const mTitle = document.getElementById("m-title");
+    const mDesc = document.getElementById("m-desc");
+
+    morphBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        morphBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        const data = MORPH_INFO[btn.dataset.type];
+        mTag.textContent = data.tag;
+        mTitle.textContent = data.title;
+        mDesc.textContent = data.desc;
+      });
+    });
+
+    // 3. Simulasi Canvas Jalur Gen LOG & Sitokinin Aktif
+    const canvas = document.getElementById("logCanvas");
+    const ctx = canvas.getContext("2d");
+    const spSelect = document.getElementById("spSelect");
+    const logSlider = document.getElementById("logSlider");
+    const logPct = document.getElementById("logPct");
+    const btnWild = document.getElementById("btnWild");
+    const btnCrispr = document.getElementById("btnCrispr");
+    const outCyto = document.getElementById("outCyto");
+    const outPheno = document.getElementById("outPheno");
+    const simCaption = document.getElementById("simCaption");
+
+    let targetActivity = 100;
+    let currentHeight = 100;
+    let particles = [];
+
+    for (let i = 0; i < 24; i++) {
+      particles.push({
+        x: 60 + Math.random() * 440,
+        y: 235 + Math.random() * 55,
+        vy: 0.45 + Math.random() * 0.7,
+        r: 2.5 + Math.random() * 1.8
+      });
+    }
+
+    function updateReadout() {
+      const val = Number(logSlider.value);
+      targetActivity = val;
+      logPct.textContent = val + "%";
+
+      const spName = spSelect.options[spSelect.selectedIndex].text.split(" (")[0];
+      if (val >= 70) {
+        outCyto.textContent = "Tinggi";
+        outPheno.textContent = "Berduri Tajam";
+        simCaption.textContent = "Pada " + spName + ", enzim LOG aktif menghasilkan sitokinin lokal tinggi sehingga sel epidermis memanjang membentuk duri tajam.";
+      } else if (val >= 25) {
+        outCyto.textContent = "Menurun";
+        outPheno.textContent = "Duri Tumpul / Jarang";
+        simCaption.textContent = "Penurunan ekspresi gen LOG (seperti pada peredaman VIGS) mengurangi pasokan sitokinin lokal sehingga duri memendek.";
+      } else {
+        outCyto.textContent = "Sangat Rendah";
+        outPheno.textContent = "Tanpa Duri (Halus)";
+        simCaption.textContent = "Penonaktifan gen LOG (CRISPR-Cas9 atau mutasi alami) menghentikan pertumbuhan duri pada " + spName + " sementara organ lain tetap normal.";
+      }
+    }
+
+    logSlider.addEventListener("input", updateReadout);
+    spSelect.addEventListener("change", updateReadout);
+    btnWild.addEventListener("click", function () {
+      logSlider.value = 100;
+      updateReadout();
+    });
+    btnCrispr.addEventListener("click", function () {
+      logSlider.value = 0;
+      updateReadout();
+    });
+
+    function drawLogSim() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const act = targetActivity / 100;
+
+      // Transisi halus tinggi duri
+      currentHeight += (targetActivity - currentHeight) * 0.08;
+      const hRatio = currentHeight / 100;
+
+      // Latar gelap botani
+      ctx.fillStyle = "#142117";
+      ctx.fillRect(0, 0, w, h);
+
+      // Garis grid tipis
+      ctx.strokeStyle = "rgba(247, 243, 232, 0.06)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 28) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 28) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      // Lapisan batang (korteks) dan epidermis bawah
+      ctx.fillStyle = "#26402c";
+      ctx.fillRect(0, 225, w, 85);
+      ctx.fillStyle = "#3c6143";
+      ctx.fillRect(0, 212, w, 16);
+
+      // Warna duri menyesuaikan spesies
+      let prickleColor = "#d4a017";
+      if (spSelect.value === "rosa") prickleColor = "#b5523c";
+      else if (spSelect.value === "ziziphus") prickleColor = "#8e9a4c";
+
+      // Gambar 3 duri epidermal yang tumbuh/menyusut real-time
+      const bases = [135, 280, 425];
+      bases.forEach(function (bx, idx) {
+        const scale = idx === 1 ? 1.15 : 0.88;
+        const pHeight = Math.max(3, 118 * hRatio * scale);
+        const halfBase = 24 * scale;
+        const tipCurve = 14 * hRatio;
+
+        ctx.fillStyle = prickleColor;
+        ctx.strokeStyle = "#f7f3e8";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(bx - halfBase, 214);
+        ctx.quadraticCurveTo(bx - 6, 214 - pHeight * 0.55, bx + tipCurve, 214 - pHeight);
+        ctx.quadraticCurveTo(bx + 8, 214 - pHeight * 0.45, bx + halfBase, 214);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // Partikel molekul sitokinin (kuning menyala jika aktif, abu-abu jika inaktif)
+      particles.forEach(function (pt, idx) {
+        pt.y -= pt.vy * (0.4 + act * 1.1);
+        const minY = 216 - hRatio * 75;
+        if (pt.y < minY) {
+          pt.y = 295;
+          pt.x = 70 + Math.random() * 420;
+        }
+        const isActiveMol = (idx / particles.length) < act;
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, pt.r, 0, Math.PI * 2);
+        ctx.fillStyle = isActiveMol ? "#facc15" : "rgba(180, 195, 180, 0.35)";
+        ctx.fill();
+      });
+
+      // Grafik mini batang aktivitas (kanan atas)
+      ctx.fillStyle = "rgba(15, 26, 18, 0.85)";
+      ctx.strokeStyle = "rgba(212, 160, 23, 0.5)";
+      ctx.lineWidth = 1;
+      ctx.fillRect(390, 14, 156, 68);
+      ctx.strokeRect(390, 14, 156, 68);
+
+      ctx.fillStyle = "#f7f3e8";
+      ctx.font = "bold 10px -apple-system, sans-serif";
+      ctx.fillText("INDEKS RESPON JARINGAN", 400, 30);
+
+      // Bar 1: Duri (mengikuti slider)
+      ctx.fillStyle = "#c9d4c5";
+      ctx.font = "9.5px -apple-system, sans-serif";
+      ctx.fillText("Duri (LOG-PL)", 400, 48);
+      ctx.fillStyle = "#d4a017";
+      ctx.fillRect(470, 40, 66 * hRatio, 9);
+
+      // Bar 2: Pertumbuhan Organ Lain (tetap stabil 95% berkat parolog LOG lain)
+      ctx.fillStyle = "#c9d4c5";
+      ctx.fillText("Organ Lain", 400, 68);
+      ctx.fillStyle = "#4ade80";
+      ctx.fillRect(470, 60, 63, 9);
+
+      // Label kiri atas
+      ctx.fillStyle = "#f7f3e8";
+      ctx.font = "bold 12px Georgia, serif";
+      ctx.fillText("PENAMPANG EPIDERMIS & SINYAL SITOKININ", 14, 24);
+      ctx.fillStyle = "#facc15";
+      ctx.font = "11px -apple-system, sans-serif";
+      ctx.fillText("● Sitokinin Aktif (LOG): " + targetActivity + "%   |   ● Prekursor Inaktif", 14, 42);
+
+      ctx.fillStyle = "rgba(247, 243, 232, 0.82)";
+      ctx.font = "10.5px -apple-system, sans-serif";
+      ctx.fillText("Lapisan Epidermis & Korteks Batang", 14, 298);
+
+      requestAnimationFrame(drawLogSim);
+    }
+
+    updateReadout();
+    drawLogSim();
+
+    // 4. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Apa peran biokimia utama dari famili gen LONELY GUY (LOG) yang ditemukan mengendalikan pertumbuhan duri epidermal?",
+        options: [
+          "Menyandi enzim yang mengaktifkan hormon pertumbuhan sitokinin",
+          "Menghasilkan pigmen klorofil pada permukaan akar tanaman",
+          "Menghentikan proses fotosintesis di malam hari"
+        ],
+        correct: 0,
+        okExp: "Benar. Gen LOG menyandi enzim yang mengubah prekursor nukleotida menjadi hormon sitokinin aktif yang memicu perkembangan duri.",
+        errExp: "Kurang tepat. Famili gen LOG berperan dalam langkah akhir biosintesis hormon sitokinin aktif."
+      },
+      {
+        q: "2. Mengapa penonaktifan gen LOG pembentuk duri dengan CRISPR-Cas9 tidak merusak pertumbuhan normal batang, daun, dan buah?",
+        options: [
+          "Karena tumbuhan sama sekali tidak membutuhkan sitokinin untuk tumbuh",
+          "Karena tumbuhan memiliki parolog (salinan gen) LOG lain yang tetap bekerja di organ selain duri",
+          "Karena CRISPR-Cas9 hanya memengaruhi serangga herbivora di sekitar tanaman"
+        ],
+        correct: 1,
+        okExp: "Benar. Redundansi genetik dari salinan gen LOG lain menjaga pasokan sitokinin pada jaringan utama tetap normal saat gen LOG khusus duri dimatikan.",
+        errExp: "Kurang tepat. Tumbuhan tetap membutuhkan sitokinin, tetapi keberadaan salinan (parolog) gen LOG lain melindungi pertumbuhan organ utama."
+      },
+      {
+        q: "3. Apa bukti terkuat dari studi Satterlee et al. (2024) bahwa mekanisme gen LOG ini bersifat evolusi konvergen lintas famili?",
+        options: [
+          "Gen LOG hanya ditemukan pada satu varietas terong di Asia",
+          "Intervensi pada gen LOG menghilangkan atau menekan duri tidak hanya pada Solanum, tetapi juga pada jujube (Rhamnaceae) dan mawar (Rosaceae)",
+          "Semua tumbuhan berduri di dunia berasal dari satu spesies mawar yang sama"
+        ],
+        correct: 1,
+        okExp: "Benar. Pengujian pada Solanum, Ziziphus jujuba, dan Rosa membuktikan ko-opsi berulang gen LOG pada garis keturunan yang terpisah lebih dari 150 juta tahun.",
+        errExp: "Kurang tepat. Bukti evolusi konvergennya adalah keterlibatan gen LOG yang sama pada Solanum, jujube (Rhamnaceae), dan mawar (Rosaceae)."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
