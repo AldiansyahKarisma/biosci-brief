@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terapi Gen In Vivo CRISPR-Cas9 NTLA-2002 untuk Angioedema Herediter (NEJM, 2024)</title>
+  <meta name="description" content="Uji klinis fase 1 Longhurst et al. (2024) di NEJM membuktikan dosis tunggal CRISPR-Cas9 in vivo (NTLA-2002) pada gen KLKB1 menurunkan serangan angioedema herediter hingga 95%." />
+  <meta name="category" content="Kesehatan & Terapi Gen" />
+  <meta name="date" content="2026-12-03" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --slate-dark: #0f172a;
+      --slate-mid: #1e293b;
+      --ink: #0f172a;
+      --muted: #475569;
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --blue-soft: #e0f2fe;
+      --teal: #0d9488;
+      --teal-soft: #ccfbf1;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      padding-bottom: 3rem;
+    }
+
+    /* Sticky Clinical Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.78rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand-link {
+      text-decoration: none;
+      color: var(--slate-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.84rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.6rem 1.25rem 0;
+    }
+
+    /* Hero 2 Kolom dengan Panel Hasil Klinis Gelap */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.35rem;
+      margin-bottom: 1.6rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .hero-main {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .badge-clinical {
+      display: inline-block;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-main h1 {
+      font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+      line-height: 1.24;
+      color: var(--slate-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .citation-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      padding: 0.85rem 1rem;
+      font-size: 0.82rem;
+      color: var(--slate-mid);
+    }
+
+    .citation-card p { margin-bottom: 0.6rem; }
+
+    .btn-copy {
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      padding: 0.42rem 0.88rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: var(--blue-dark); }
+
+    /* Dark Clinical Outcome Panel */
+    .hero-dark-panel {
+      background: linear-gradient(155deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .dark-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      padding-bottom: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .dark-head span {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .kpi-dark-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .kpi-dark-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 0.8rem;
+    }
+
+    .kpi-dark-val {
+      display: block;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #38bdf8;
+      line-height: 1.15;
+    }
+
+    .kpi-dark-item:nth-child(2) .kpi-dark-val { color: #2dd4bf; }
+    .kpi-dark-item:nth-child(3) .kpi-dark-val { color: #a5b4fc; }
+    .kpi-dark-item:nth-child(4) .kpi-dark-val { color: #4ade80; }
+
+    .kpi-dark-lbl {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    .dark-foot {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      margin-bottom: 1.55rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+
+    .sec-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--blue);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-card h2 {
+      font-size: 1.38rem;
+      color: var(--slate-dark);
+      margin-bottom: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Bento Grid Data Medis */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 780px) {
+      .bento-grid { grid-template-columns: 1fr; }
+    }
+
+    .bento-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.05rem;
+      font-size: 0.89rem;
+    }
+
+    .bento-box.span-2 {
+      grid-column: span 2;
+    }
+
+    @media (max-width: 780px) {
+      .bento-box.span-2 { grid-column: span 1; }
+    }
+
+    .bento-box h3 {
+      font-size: 0.98rem;
+      color: var(--blue-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .bento-box ul {
+      padding-left: 1.1rem;
+      color: var(--muted);
+    }
+
+    .bento-box li + li { margin-top: 0.38rem; }
+
+    /* Interactive Clinical Lab */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.38fr 0.92fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .sim-layout { grid-template-columns: 1fr; }
+    }
+
+    .canvas-shell {
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #1e293b;
+    }
+
+    .canvas-head {
+      background: #1e293b;
+      padding: 0.55rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    canvas#clinicalCanvas {
+      width: 100%;
+      height: 325px;
+      display: block;
+    }
+
+    .control-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .dose-pills {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.4rem;
+    }
+
+    .dose-btn {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0.5rem 0.3rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--slate-mid);
+      cursor: pointer;
+    }
+
+    .dose-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--slate-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .metric-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.65rem;
+    }
+
+    .metric-card span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .metric-card strong {
+      font-size: 1.15rem;
+      color: var(--blue-dark);
+    }
+
+    .chart-box {
+      margin-top: 1.3rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .chart-box h3 {
+      font-size: 0.95rem;
+      color: var(--slate-dark);
+      margin-bottom: 0.7rem;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 115px 1fr 56px;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.82rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .bar-track {
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #0d9488);
+    }
+
+    /* Conclusion & Practical */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .sum-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      font-size: 0.9rem;
+    }
+
+    .sum-box h3 {
+      font-size: 1.02rem;
+      color: var(--blue-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .sum-box ul {
+      padding-left: 1.1rem;
+      color: var(--muted);
+    }
+
+    .sum-box li + li { margin-top: 0.42rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-head h2 {
+      border: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .score-badge {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1px solid #7dd3fc;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: #f8fafc;
+      color: var(--slate-dark);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .q-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 0.65rem;
+      color: var(--slate-dark);
+    }
+
+    .q-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .q-opt {
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+      color: var(--slate-dark);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--blue); background: #f0f9ff; }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 700; }
+    .q-opt.wrong { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.62rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+    }
+
+    .q-exp.is-correct { background: #ecfdf5; color: #065f46; border-left: 3px solid #10b981; }
+    .q-exp.is-wrong { background: #fef2f2; color: #991b1b; border-left: 3px solid #ef4444; }
+
+    footer {
+      text-align: center;
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot"></span> &larr; Katalog BioSci Brief
+      </a>
+      <div class="nav-links">
+        <a href="#latar">Latar &amp; Metode</a>
+        <a href="#simulasi">Simulasi Klinis</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero-grid">
+      <div class="hero-main">
+        <span class="badge-clinical">Clinical Dashboard &bull; Terapi Gen In Vivo</span>
+        <h1>Satu Infus CRISPR-Cas9 (NTLA-2002) Menekan Serangan Angioedema Herediter hingga 95%</h1>
+        <p class="hero-desc">Uji klinis fase 1 membuktikan penyuntingan gen <em>KLKB1</em> langsung di sel hati manusia mampu menurunkan kadar kalikrein plasma secara permanen dan mengendalikan pembengkakan parah tanpa efek samping serius.</p>
+        <div class="citation-card">
+          <p id="citation-text">Longhurst, H.J., Lindsay, K., Petersen, R.S., Fijen, L.M., Gurugama, P., Maag, D., Butler, J.S., Shah, M.Y., Golden, A., Xu, Y., Boiselle, C., Vogel, J.D., Abdelhady, A.M., Maitland, M.L., McKee, M.D., Seitzer, J., Han, B.W., Soukamneuth, S., Leonard, J., Sepp-Lorenzino, L., Clark, E.D., Lebwohl, D. &amp; Cohn, D.M. (2024) 'CRISPR-Cas9 In Vivo Gene Editing of KLKB1 for Hereditary Angioedema', New England Journal of Medicine, 390(5), pp. 432–441. https://doi.org/10.1056/NEJMoa2309149</p>
+          <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+        </div>
+      </div>
+
+      <aside class="hero-dark-panel" aria-label="Ringkasan Hasil Klinis">
+        <div>
+          <div class="dark-head">
+            <span>Clinical Outcome Summary</span>
+            <span>NEJM &bull; Fase 1</span>
+          </div>
+          <div class="kpi-dark-grid">
+            <div class="kpi-dark-item">
+              <span class="kpi-dark-val">-95%</span>
+              <span class="kpi-dark-lbl">Rata-rata penurunan serangan bulanan (n=10)</span>
+            </div>
+            <div class="kpi-dark-item">
+              <span class="kpi-dark-val">-95%</span>
+              <span class="kpi-dark-lbl">Penurunan kalikrein plasma pada dosis 75 mg</span>
+            </div>
+            <div class="kpi-dark-item">
+              <span class="kpi-dark-val">1 Dosis</span>
+              <span class="kpi-dark-lbl">Infus tunggal LNP-CRISPR menargetkan hati</span>
+            </div>
+            <div class="kpi-dark-item">
+              <span class="kpi-dark-val">0</span>
+              <span class="kpi-dark-lbl">Efek samping serius atau derajat &ge;3</span>
+            </div>
+          </div>
+        </div>
+        <div class="dark-foot">
+          Target Molekuler: Gen <strong>KLKB1</strong> (penyandi prekalikrein di hepatosit) &rarr; menghambat lonjakan bradikinin penyebab kebocoran pembuluh darah.
+        </div>
+      </aside>
+    </section>
+
+    <section class="section-card" id="latar">
+      <div class="sec-kicker">Bagian 01 &bull; Desain Studi &amp; Data Medis</div>
+      <h2>Latar Belakang &amp; Metode Uji Klinis</h2>
+      <div class="bento-grid">
+        <div class="bento-box span-2">
+          <h3>Masalah Klinis: Angioedema Herediter (HAE)</h3>
+          <p style="color:var(--muted);">Angioedema herediter adalah penyakit genetik langka akibat kekurangan atau disfungsi protein penghambat C1. Kondisi ini memicu aktivitas berlebihan enzim <strong>kalikrein plasma</strong>, yang melepaskan <strong>bradikinin</strong> secara masif sehingga pembuluh darah bocor dan jaringan tubuh membengkak mendadak. Pasien selama ini harus bergantung pada obat profilaksis seumur hidup.</p>
+        </div>
+        <div class="bento-box">
+          <h3>Kohort Pasien (n = 10)</h3>
+          <ul>
+            <li>Pasien dewasa HAE tipe 1 atau 2 (Selandia Baru, Belanda, Inggris).</li>
+            <li>Dosis tunggal: <strong>25 mg</strong> (3 pasien), <strong>50 mg</strong> (4 pasien), <strong>75 mg</strong> (3 pasien).</li>
+          </ul>
+        </div>
+        <div class="bento-box">
+          <h3>Mekanisme NTLA-2002</h3>
+          <p style="color:var(--muted);">Nanopartikel lipid (LNP) mengemas mRNA Cas9 dan sgRNA menuju sel hati via infus intravena untuk memotong dan menonaktifkan gen <em>KLKB1</em> secara permanen.</p>
+        </div>
+        <div class="bento-box span-2">
+          <h3>Profil Keamanan Utama</h3>
+          <ul>
+            <li>Tidak ada efek toksik pembatas dosis maupun kejadian buruk serius (derajat &ge;3).</li>
+            <li>Efek samping paling sering bersifat ringan (derajat 1–2): <strong>reaksi terkait infus</strong> (7 dari 10 pasien) dan <strong>kelelahan</strong> (6 dari 10 pasien) yang pulih tanpa komplikasi berat.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="simulasi">
+      <div class="sec-kicker">Bagian 02 &bull; Simulasi Farmakodinamika</div>
+      <h2>Simulator Jalur Hati (<em>KLKB1</em>) &amp; Stabilitas Pembuluh Darah</h2>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:1rem;">Pilih dosis tunggal NTLA-2002 dan atur pemicu stres fisiologis untuk mengamati perubahan kadar kalikrein plasma, pelepasan bradikinin, dan risiko kebocoran pembuluh darah secara langsung.</p>
+
+      <div class="sim-layout">
+        <div class="canvas-shell">
+          <div class="canvas-head">
+            <span id="sim-header-label">LIVE VIEW: DOSIS 75 mg NTLA-2002</span>
+            <span id="sim-status-tag">PEMBULUH STABIL</span>
+          </div>
+          <canvas id="clinicalCanvas" width="600" height="325"></canvas>
+        </div>
+
+        <div class="control-panel">
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--slate-dark); text-transform:uppercase; margin-bottom:0.45rem;">Pilih Dosis Infus NTLA-2002</div>
+            <div class="dose-pills">
+              <button class="dose-btn" type="button" data-dose="0">0 mg</button>
+              <button class="dose-btn" type="button" data-dose="25">25 mg</button>
+              <button class="dose-btn" type="button" data-dose="50">50 mg</button>
+              <button class="dose-btn active" type="button" data-dose="75">75 mg</button>
+            </div>
+          </div>
+
+          <div class="slider-item">
+            <label for="triggerSlider">
+              <span>Pemicu Serangan (Stres / Trauma Ringan)</span>
+              <span id="triggerVal">Sedang (50%)</span>
+            </label>
+            <input type="range" id="triggerSlider" min="10" max="100" step="5" value="50" />
+          </div>
+
+          <div class="metric-pair">
+            <div class="metric-card">
+              <span>Penurunan Kalikrein</span>
+              <strong id="outKall">-95%</strong>
+            </div>
+            <div class="metric-card">
+              <span>Penurunan Serangan (M16)</span>
+              <strong id="outAtk">-80%</strong>
+            </div>
+          </div>
+
+          <div class="metric-card" style="background:#f0f9ff; border-color:#bae6fd;">
+            <span>Interpretasi Klinis</span>
+            <p id="clinNote" style="font-size:0.8rem; color:var(--slate-mid); margin-top:0.2rem;">Pada dosis 75 mg, penyuntingan gen KLKB1 menekan kadar kalikrein plasma rata-rata 95%, menjaga dinding pembuluh darah tetap rapat.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3>Perbandingan Penurunan Rata-Rata Protein Kalikrein Plasma per Kelompok Dosis (Longhurst et al., 2024)</h3>
+        <div class="bar-row">
+          <strong>25 mg (n = 3)</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:67%;"></div></div>
+          <strong>-67%</strong>
+        </div>
+        <div class="bar-row">
+          <strong>50 mg (n = 4)</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:84%;"></div></div>
+          <strong>-84%</strong>
+        </div>
+        <div class="bar-row" style="margin-bottom:0;">
+          <strong>75 mg (n = 3)</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:95%;"></div></div>
+          <strong>-95%</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="kesimpulan">
+      <div class="sec-kicker">Bagian 03 &bull; Sintesis Klinis</div>
+      <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+      <div class="two-col">
+        <div class="sum-box">
+          <h3>Kesimpulan Penelitian</h3>
+          <p style="color:var(--muted);">Pemberian satu kali infus NTLA-2002 menghasilkan penyuntingan gen <em>KLKB1</em> yang bergantung dosis di hati manusia, menurunkan kadar kalikrein plasma hingga 95%, serta mengurangi serangan angioedema bulanan rata-rata 95% tanpa kejadian buruk serius pada uji fase 1.</p>
+        </div>
+        <div class="sum-box">
+          <h3>Manfaat Praktis</h3>
+          <ul>
+            <li><strong>Terapi Sekali Pemberian:</strong> Membuka peluang pengendalian jangka panjang HAE tanpa suntikan pencegahan rutin seumur hidup.</li>
+            <li><strong>Keamanan Saluran Napas:</strong> Menekan lonjakan bradikinin yang dapat memicu pembengkakan laring berbahaya.</li>
+            <li><strong>Model Terapi Gen Hati:</strong> Memperkuat kelayakan platform LNP-CRISPR <em>in vivo</em> untuk penyakit genetik lain yang berpusat di hepatosit.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="kuis">
+      <div class="quiz-head">
+        <h2>Kuis Singkat Pemahaman</h2>
+        <div class="quiz-meta">
+          <span class="score-badge" id="quiz-score">Skor: 0 / 3</span>
+          <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer>
+      BioSci Brief &bull; Clinical Dashboard &bull; Sumber: Longhurst et al., New England Journal of Medicine (2024)
+    </footer>
+  </main>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Simulasi Canvas Klinis: Hepatosit (KLKB1) -> Kalikrein/Bradikinin -> Pembuluh Darah
+    const canvas = document.getElementById("clinicalCanvas");
+    const ctx = canvas.getContext("2d");
+    const doseBtns = document.querySelectorAll(".dose-btn");
+    const triggerSlider = document.getElementById("triggerSlider");
+    const triggerVal = document.getElementById("triggerVal");
+    const outKall = document.getElementById("outKall");
+    const outAtk = document.getElementById("outAtk");
+    const clinNote = document.getElementById("clinNote");
+    const simHeaderLabel = document.getElementById("sim-header-label");
+    const simStatusTag = document.getElementById("sim-status-tag");
+
+    const DOSE_DATA = {
+      0: {
+        kallDrop: 0,
+        atkDrop: 0,
+        note: "Tanpa terapi NTLA-2002 (baseline): gen KLKB1 aktif penuh memproduksi kalikrein sehingga pemicu ringan mudah memicu lonjakan bradikinin dan pembengkakan."
+      },
+      25: {
+        kallDrop: 67,
+        atkDrop: 91,
+        note: "Dosis 25 mg (n=3): rata-rata kalikrein plasma turun 67% dan serangan bulanan hingga minggu ke-16 turun 91%."
+      },
+      50: {
+        kallDrop: 84,
+        atkDrop: 97,
+        note: "Dosis 50 mg (n=4): rata-rata kalikrein plasma turun 84% dan serangan bulanan hingga minggu ke-16 turun 97%."
+      },
+      75: {
+        kallDrop: 95,
+        atkDrop: 80,
+        note: "Dosis 75 mg (n=3): rata-rata kalikrein plasma turun terdalam hingga 95% (serangan minggu ke-16 turun 80%, dan rata-rata keseluruhan studi 95%)."
+      }
+    };
+
+    let selectedDose = 75;
+    let tick = 0;
+
+    // Partikel molekul kalikrein/bradikinin di aliran darah
+    const molecules = [];
+    for (let i = 0; i < 36; i++) {
+      molecules.push({
+        x: Math.random() * 600,
+        y: 196 + Math.random() * 54,
+        vx: 1.1 + Math.random() * 1.4,
+        vy: 0,
+        leaked: false
+      });
+    }
+
+    function updateClinicalUI() {
+      const d = DOSE_DATA[selectedDose];
+      const trig = Number(triggerSlider.value);
+      let trigLabel = "Sedang";
+      if (trig < 35) trigLabel = "Rendah";
+      else if (trig > 70) trigLabel = "Tinggi";
+      triggerVal.textContent = trigLabel + " (" + trig + "%)";
+
+      outKall.textContent = selectedDose === 0 ? "0% (Baseline)" : "-" + d.kallDrop + "%";
+      outAtk.textContent = selectedDose === 0 ? "0% (Baseline)" : "-" + d.atkDrop + "%";
+      clinNote.textContent = d.note;
+      simHeaderLabel.textContent = selectedDose === 0
+        ? "LIVE VIEW: KONTROL TANPA TERAPI (0 mg)"
+        : "LIVE VIEW: DOSIS " + selectedDose + " mg NTLA-2002";
+
+      const residual = (100 - d.kallDrop) / 100;
+      const risk = residual * (trig / 100);
+      if (risk > 0.35) {
+        simStatusTag.textContent = "RISIKO EDEMA TINGGI";
+        simStatusTag.style.color = "#f87171";
+      } else if (risk > 0.14) {
+        simStatusTag.textContent = "TERKENDALI SEBAGIAN";
+        simStatusTag.style.color = "#fbbf24";
+      } else {
+        simStatusTag.textContent = "PEMBULUH STABIL";
+        simStatusTag.style.color = "#4ade80";
+      }
+    }
+
+    doseBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        doseBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        selectedDose = Number(btn.dataset.dose);
+        updateClinicalUI();
+      });
+    });
+
+    triggerSlider.addEventListener("input", updateClinicalUI);
+
+    function drawClinicalSim() {
+      const w = canvas.width;
+      const h = canvas.height;
+      tick += 0.04;
+
+      const d = DOSE_DATA[selectedDose];
+      const trig = Number(triggerSlider.value) / 100;
+      const residual = (100 - d.kallDrop) / 100;
+      const leakFactor = residual * trig;
+
+      // Latar gelap klinis
+      ctx.fillStyle = "#0b1220";
+      ctx.fillRect(0, 0, w, h);
+
+      // Zona 1 (Atas): Hepatosit Hati & Gen KLKB1
+      ctx.fillStyle = "#162238";
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(18, 16, w - 36, 118);
+      ctx.strokeRect(18, 16, w - 36, 118);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "bold 11.5px -apple-system, sans-serif";
+      ctx.fillText("HEPATOSIT HATI — TARGET GEN KLKB1", 32, 36);
+
+      // Gambar 6 inti sel hepatosit (sebagian teredit hijau/biru sesuai dosis)
+      const editedCount = Math.round((d.kallDrop / 100) * 6);
+      for (let i = 0; i < 6; i++) {
+        const cx = 74 + i * 90;
+        const cy = 84;
+        const isEdited = i < editedCount;
+
+        ctx.fillStyle = isEdited ? "rgba(13, 148, 136, 0.25)" : "rgba(248, 113, 113, 0.18)";
+        ctx.strokeStyle = isEdited ? "#2dd4bf" : "#f87171";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 26, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "bold 9.5px -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(isEdited ? "KLKB1 OFF" : "KLKB1 ON", cx, cy + 3);
+      }
+      ctx.textAlign = "left";
+
+      // Partikel LNP masuk jika dosis > 0
+      if (selectedDose > 0) {
+        const lnpCount = Math.ceil(selectedDose / 25) * 3;
+        for (let k = 0; k < lnpCount; k++) {
+          const lx = ((tick * 45 + k * 78) % (w - 80)) + 40;
+          const ly = 54 + Math.sin(tick + k) * 6;
+          ctx.fillStyle = "#38bdf8";
+          ctx.beginPath();
+          ctx.arc(lx, ly, 3.5, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // Zona 2 (Bawah): Pembuluh Darah & Jaringan Sekitar (Edema)
+      const swellPx = Math.round(leakFactor * 26);
+
+      // Jaringan interstisial (membengkak saat kebocoran bradikinin tinggi)
+      ctx.fillStyle = leakFactor > 0.3 ? "rgba(239, 68, 68, 0.18)" : "rgba(30, 41, 59, 0.55)";
+      ctx.fillRect(18, 266, w - 36, 44);
+      ctx.fillStyle = leakFactor > 0.3 ? "#fca5a5" : "#94a3b8";
+      ctx.font = "11px -apple-system, sans-serif";
+      ctx.fillText(
+        leakFactor > 0.3
+          ? "JARINGAN SEKITAR: CAIRAN BOCOR (ANGIOEDEMA / PEMBENGKAKAN)"
+          : "JARINGAN SEKITAR: NORMAL (TIDAK ADA PEMBENGKAKAN)",
+        30,
+        292
+      );
+
+      // Lumen Pembuluh Darah
+      ctx.fillStyle = "#2b1620";
+      ctx.fillRect(18, 174, w - 36, 86);
+
+      // Dinding endotel atas & bawah (celah melebar saat bradikinin tinggi)
+      const gapWidth = Math.max(0, Math.round(leakFactor * 18));
+      ctx.fillStyle = "#fb7185";
+      ctx.fillRect(18, 168, w - 36, 7);
+      for (let seg = 0; seg < 7; seg++) {
+        const sx = 18 + seg * 82;
+        const segLen = Math.max(46, 78 - gapWidth);
+        ctx.fillRect(sx, 256, segLen, 8);
+      }
+
+      // Molekul Kalikrein / Bradikinin aktif mengalir
+      const activeMolCount = Math.max(2, Math.round(residual * molecules.length));
+      for (let i = 0; i < activeMolCount; i++) {
+        const m = molecules[i];
+        m.x += m.vx * (1 + trig * 0.6);
+        if (m.x > w - 26) {
+          m.x = 24;
+          m.y = 186 + Math.random() * 58;
+          m.leaked = false;
+        }
+        // Peluang bocor ke jaringan bawah jika celah endotel terbuka
+        if (leakFactor > 0.22 && m.y > 236 && Math.random() < leakFactor * 0.08) {
+          m.leaked = true;
+        }
+        if (m.leaked && m.y < 292) {
+          m.y += 1.4;
+        }
+
+        ctx.fillStyle = m.leaked ? "#f87171" : "#fbbf24";
+        ctx.beginPath();
+        ctx.arc(m.x, m.y, m.leaked ? 4 : 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Label pembuluh
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "bold 11px -apple-system, sans-serif";
+      ctx.fillText("ALIRAN DARAH (KALIKREIN & BRADIKININ)", 30, 160);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "10.5px -apple-system, sans-serif";
+      ctx.fillText("Indeks Permeabilitas Celah Endotel: " + swellPx + " unit", w - 235, 160);
+
+      requestAnimationFrame(drawClinicalSim);
+    }
+
+    updateClinicalUI();
+    drawClinicalSim();
+
+    // 3. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Gen apa yang ditargetkan oleh terapi CRISPR-Cas9 in vivo NTLA-2002 untuk mencegah serangan angioedema herediter?",
+        options: [
+          "Gen KLKB1 di sel hati yang menyandi prekalikrein",
+          "Gen HBB di sumsum tulang yang menyandi hemoglobin",
+          "Gen BRCA1 di jaringan kelenjar payudara"
+        ],
+        correct: 0,
+        okExp: "Benar. NTLA-2002 menonaktifkan gen KLKB1 di hepatosit hati agar produksi kalikrein plasma dan bradikinin berlebih dapat ditekan.",
+        errExp: "Kurang tepat. Target terapi NTLA-2002 adalah gen KLKB1 di sel hati yang mengatur pembentukan enzim kalikrein plasma."
+      },
+      {
+        q: "2. Berapa rata-rata penurunan protein kalikrein plasma pada kelompok dosis tertinggi (75 mg) dalam uji fase 1 Longhurst et al. (2024)?",
+        options: [
+          "25%",
+          "67%",
+          "95%"
+        ],
+        correct: 2,
+        okExp: "Benar. Penurunan kalikrein plasma bersifat bergantung dosis: 67% (25 mg), 84% (50 mg), dan 95% (75 mg).",
+        errExp: "Kurang tepat. Pada dosis 75 mg, rata-rata kadar protein kalikrein plasma turun sebesar 95% (67% terjadi pada dosis 25 mg)."
+      },
+      {
+        q: "3. Bagaimana profil keamanan terapi dosis tunggal NTLA-2002 pada 10 pasien dalam penelitian fase 1 tersebut?",
+        options: [
+          "Menimbulkan kegagalan hati berat pada separuh peserta",
+          "Tidak ada efek samping serius maupun derajat 3 ke atas; efek tersering berupa reaksi infus ringan dan kelelahan",
+          "Membutuhkan transfusi darah setiap dua minggu setelah infus"
+        ],
+        correct: 1,
+        okExp: "Benar. Tidak ditemukan efek samping serius atau derajat 3 ke atas; efek samping tersering bersifat ringan berupa reaksi terkait infus (7/10) dan kelelahan (6/10).",
+        errExp: "Kurang tepat. Studi fase 1 mencatat nol efek samping serius dan nol kejadian buruk derajat 3 ke atas."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-title";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
