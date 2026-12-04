@@ -1,0 +1,1296 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amputasi Medis pada Semut Camponotus floridanus (Current Biology, 2024)</title>
+  <meta name="description" content="Penelitian Frank et al. (2024) di Current Biology mengungkap semut Camponotus floridanus melakukan amputasi kaki pada luka femur dan perawatan luka saja pada luka tibia." />
+  <meta name="category" content="Zoologi" />
+  <meta name="date" content="2026-12-04" />
+  <style>
+    :root {
+      --bg: #f7f3ea;
+      --paper: #fffdf8;
+      --paper-warm: #efe7d6;
+      --ink: #221f1a;
+      --muted: #5c5447;
+      --forest: #264838;
+      --forest-soft: #e2eee7;
+      --terracotta: #b85027;
+      --terracotta-soft: #f9e8df;
+      --ochre: #c68627;
+      --line: #d7ccb8;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    h1, h2, h3, .editorial {
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+      letter-spacing: -0.015em;
+    }
+
+    .topbar {
+      background: var(--paper);
+      border-bottom: 1.5px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .back-link:hover { color: var(--terracotta); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.95rem;
+      font-size: 0.83rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--terracotta); }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 0;
+    }
+
+    /* Field Guide Masthead */
+    .masthead {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-top: 5px solid var(--terracotta);
+      border-radius: var(--radius);
+      padding: 1.95rem;
+      margin-bottom: 1.7rem;
+      box-shadow: 0 6px 22px rgba(34, 31, 26, 0.05);
+    }
+
+    .issue-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+      font-weight: 700;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.7rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .masthead { padding: 1.35rem; }
+    }
+
+    .masthead h1 {
+      font-size: clamp(1.72rem, 3.5vw, 2.38rem);
+      line-height: 1.2;
+      color: var(--forest);
+      margin-bottom: 0.85rem;
+    }
+
+    .lead {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .citation-box {
+      background: var(--paper-warm);
+      border-left: 4px solid var(--terracotta);
+      padding: 0.9rem 1rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.83rem;
+      color: var(--ink);
+    }
+
+    .citation-box p { margin-bottom: 0.65rem; }
+
+    .btn-copy {
+      background: var(--forest);
+      color: #ffffff;
+      border: none;
+      padding: 0.44rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: #1c362a; }
+
+    .specimen-card {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .specimen-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .specimen-latin {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+
+    .stat-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .stat-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .stat-val {
+      font-family: Georgia, serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .stat-desc {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .sec-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-card h2 {
+      font-size: 1.48rem;
+      color: var(--forest);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Asymmetric 2-Column Editorial Block */
+    .asym-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      gap: 1.45rem;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .asym-grid { grid-template-columns: 1fr; }
+    }
+
+    .method-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 0.75rem;
+    }
+
+    .method-list li {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--forest);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+
+    .field-note {
+      background: var(--forest-soft);
+      border: 1px solid #b8d2c3;
+      border-radius: 12px;
+      padding: 1.1rem;
+      font-size: 0.88rem;
+    }
+
+    .field-note h3 {
+      font-size: 1.04rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .field-note p + p { margin-top: 0.6rem; }
+
+    /* Interactive Part 1: Anatomy Hotspots */
+    .anatomy-wrap {
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      gap: 1.3rem;
+      align-items: center;
+      margin-bottom: 1.7rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    @media (max-width: 760px) {
+      .anatomy-wrap { grid-template-columns: 1fr; }
+    }
+
+    .svg-stage {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 0.9rem;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hotspot-dot {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hotspot-dot:hover { transform: scale(1.18); }
+
+    .hotspot-info {
+      background: var(--paper-warm);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .hotspot-tag {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hotspot-info h3 {
+      font-size: 1.18rem;
+      color: var(--forest);
+      margin-bottom: 0.45rem;
+    }
+
+    .hotspot-info p {
+      font-size: 0.89rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hotspot-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .hs-btn {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hs-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    /* Interactive Part 2: Live Canvas Hemolymph & Triage Simulator */
+    .sim-header {
+      margin-bottom: 0.9rem;
+    }
+
+    .sim-header h3 {
+      font-size: 1.2rem;
+      color: var(--forest);
+      margin-bottom: 0.25rem;
+    }
+
+    .sim-header p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .canvas-box {
+      background: #1c221d;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--forest);
+    }
+
+    canvas#triageCanvas {
+      width: 100%;
+      height: 315px;
+      display: block;
+    }
+
+    .sim-controls {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    .btn-row.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .choice-btn {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      padding: 0.48rem 0.4rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .choice-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    .choice-btn.active-terra {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #ffffff;
+    }
+
+    .ctrl-group label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.3rem;
+    }
+
+    .ctrl-group input[type="range"] {
+      width: 100%;
+      accent-color: var(--terracotta);
+      cursor: pointer;
+    }
+
+    .sim-readout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .readout-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.55rem 0.65rem;
+    }
+
+    .readout-label {
+      font-size: 0.72rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .readout-num {
+      font-family: Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .compare-table th, .compare-table td {
+      text-align: left;
+      padding: 0.62rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compare-table th {
+      background: var(--paper-warm);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Benefits */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .benefit-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .benefit-box h3 {
+      font-size: 1.06rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .benefit-box ul {
+      padding-left: 1.15rem;
+    }
+
+    .benefit-box li + li { margin-top: 0.42rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quiz-head h2 {
+      border: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .score-pill {
+      background: var(--forest-soft);
+      color: var(--forest);
+      border: 1.5px solid #9cc0ad;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--paper-warm);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      padding: 0.3rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+    .q-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 0.7rem;
+    }
+
+    .q-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .q-opt {
+      text-align: left;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 9px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--forest); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: #e3f4ea; border-color: #2f855a; color: #1c4d34; font-weight: 700; }
+    .q-opt.wrong { background: #fdeaea; border-color: #c53030; color: #742a2a; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    .q-exp.is-correct { background: #e3f4ea; color: #1c4d34; border-left: 3px solid #2f855a; }
+    .q-exp.is-wrong { background: #fdeaea; color: #742a2a; border-left: 3px solid #c53030; }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <div class="nav-links">
+        <a href="#latar">Latar &amp; Metode</a>
+        <a href="#interaktif">Anatomi &amp; Simulasi</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="masthead">
+      <div class="issue-line">
+        <span>Field Guide Editorial &bull; Zoologi / Entomologi</span>
+        <span>Current Biology (2024)</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <h1>Semut Tukang Kayu Mengamputasi Kaki Rekannya Berdasarkan Diagnosis Lokasi Luka</h1>
+          <p class="lead">Tanpa kelenjar antibiotik metapleura, semut <em>Camponotus floridanus</em> menggigit putus kaki rekan yang terluka di paha (femur) untuk mencegah infeksi mematikan, tetapi hanya menjilati luka jika cedera berada di tungkai bawah (tibia).</p>
+          <div class="citation-box">
+            <p id="citation-text">Frank, E.T., Buffat, D., Liberti, J., Aibekova, L., Economo, E.P. &amp; Keller, L. (2024) 'Wound-dependent leg amputations to combat infections in an ant society', Current Biology, 34(14), pp. 3273–3278.e3. https://doi.org/10.1016/j.cub.2024.06.021</p>
+            <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+          </div>
+        </div>
+
+        <aside class="specimen-card" aria-label="Ringkasan Data Spesimen">
+          <div class="specimen-label">Catatan Spesimen Utama</div>
+          <div class="specimen-latin">Camponotus floridanus</div>
+          <div class="stat-list">
+            <div class="stat-item">
+              <span class="stat-val">90–95%</span>
+              <span class="stat-desc">Kelangsungan hidup luka femur diamputasi</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">~75%</span>
+              <span class="stat-desc">Kelangsungan hidup luka tibia dirawat</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">&ge;40 mnt</span>
+              <span class="stat-desc">Durasi proses amputasi di trochanter</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">0</span>
+              <span class="stat-desc">Kelenjar antimikroba metapleura</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="section-card" id="latar">
+      <div class="sec-kicker">Bagian 01 &bull; Konteks Riset</div>
+      <h2>Latar Belakang &amp; Metode Penelitian</h2>
+      <div class="asym-grid">
+        <div>
+          <p>Banyak spesies semut mengobati luka infeksi menggunakan sekresi antimikroba dari <strong>kelenjar metapleura</strong> di toraksnya. Namun, genus <em>Camponotus</em> telah kehilangan kelenjar tersebut secara evolusioner. Tim peneliti dari Universitas Würzburg dan Universitas Lausanne meneliti strategi pengganti yang digunakan <em>Camponotus floridanus</em> saat pekerjanya terluka.</p>
+          <ul class="method-list">
+            <li><strong>Eksperimen Lokasi Luka:</strong> Pekerja diberi cedera terkontrol di <strong>femur</strong> (paha atas) atau <strong>tibia</strong> (tungkai bawah), lalu dipaparkan patogen <em>Pseudomonas aeruginosa</em> atau dibiarkan steril.</li>
+            <li><strong>Uji Perawatan vs Isolasi:</strong> Peneliti membandingkan kelangsungan hidup semut yang dikembalikan ke rekan koloninya, semut yang diamputasi peneliti secara manual, dan semut yang diisolasi sendiri.</li>
+            <li><strong>Pemindaian Mikro-CT:</strong> Digunakan untuk melihat distribusi otot pemompa hemolimfa di dalam femur dan tibia guna menjelaskan perbedaan kecepatan penyebaran infeksi.</li>
+          </ul>
+        </div>
+        <aside class="field-note">
+          <h3>Mengapa Luka Tibia Tidak Diamputasi?</h3>
+          <p>Amputasi oleh rahang semut bukanlah tindakan instan; memutus pangkal kaki membutuhkan waktu sekitar <strong>40 menit atau lebih</strong>.</p>
+          <p>Pada luka tibia, tidak banyak otot yang rusak sehingga aliran hemolimfa tetap lancar dan bakteri menyebar cepat ke badan. Amputasi yang memakan waktu lama sudah terlambat menyelamatkan nyawa semut, sehingga koloni memilih langsung membersihkan luka secara intensif.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-card" id="interaktif">
+      <div class="sec-kicker">Bagian 02 &bull; Eksplorasi Anatomi &amp; Simulasi</div>
+      <h2>Anatomi Tungkai Semut &amp; Simulator Triase Infeksi</h2>
+
+      <div class="anatomy-wrap">
+        <div class="svg-stage">
+          <svg viewBox="0 0 430 270" role="img" aria-label="Ilustrasi anatomi tungkai semut Camponotus floridanus dengan 4 hotspot interaktif">
+            <rect x="0" y="0" width="430" height="270" fill="#f7f3ea" rx="10" />
+            <text x="16" y="24" fill="#264838" font-size="11" font-family="Georgia, serif" font-weight="bold">SKEMA TUNGKAI — CAMPONOTUS FLORIDANUS (MIKRO-CT)</text>
+
+            <!-- Toraks Semut (Kiri) -->
+            <ellipse cx="64" cy="142" rx="44" ry="52" fill="#4e3424" stroke="#221f1a" stroke-width="2" />
+            <text x="64" y="138" text-anchor="middle" fill="#f7f3ea" font-size="10" font-weight="bold">TORAKS</text>
+            <text x="64" y="152" text-anchor="middle" fill="#e6c8a8" font-size="8.5">(Tanpa Kelenjar</text>
+            <text x="64" y="162" text-anchor="middle" fill="#e6c8a8" font-size="8.5">Metapleura)</text>
+
+            <!-- Coxa & Trochanter (Titik Amputasi) -->
+            <path d="M 105 130 L 136 122 L 136 154 L 105 148 Z" fill="#8b4d2b" stroke="#221f1a" stroke-width="1.8" />
+            <line x1="130" y1="104" x2="130" y2="170" stroke="#b85027" stroke-width="2" stroke-dasharray="4 3" />
+            <text x="130" y="96" text-anchor="middle" fill="#b85027" font-size="9" font-weight="bold">TITIK AMPUTASI</text>
+
+            <!-- Femur (Berotot Tebal) -->
+            <path d="M 136 120 Q 195 102 252 118 L 252 152 Q 195 162 136 154 Z" fill="#a85c32" stroke="#221f1a" stroke-width="2" />
+            <!-- Serat otot di dalam femur -->
+            <path d="M 148 130 Q 195 118 242 130" fill="none" stroke="#f0c8a8" stroke-width="3" stroke-dasharray="6 3" />
+            <path d="M 148 142 Q 195 148 242 140" fill="none" stroke="#f0c8a8" stroke-width="3" stroke-dasharray="6 3" />
+
+            <!-- Tibia (Ramping, sedikit otot) -->
+            <path d="M 252 124 L 352 162 L 346 176 L 252 146 Z" fill="#9a522a" stroke="#221f1a" stroke-width="1.8" />
+
+            <!-- Tarsus (Ujung Kaki) -->
+            <path d="M 350 166 L 404 208 L 398 216 L 346 175 Z" fill="#6f391b" stroke="#221f1a" stroke-width="1.6" />
+
+            <!-- 4 Hotspot Klik -->
+            <g class="hotspot-dot" data-part="thorax" tabindex="0">
+              <circle cx="64" cy="100" r="11" fill="#264838" stroke="#ffffff" stroke-width="2.5" />
+              <text x="64" y="104" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">1</text>
+            </g>
+            <g class="hotspot-dot" data-part="trochanter" tabindex="0">
+              <circle cx="126" cy="138" r="11" fill="#b85027" stroke="#ffffff" stroke-width="2.5" />
+              <text x="126" y="142" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">2</text>
+            </g>
+            <g class="hotspot-dot" data-part="femur" tabindex="0">
+              <circle cx="196" cy="134" r="11" fill="#c68627" stroke="#ffffff" stroke-width="2.5" />
+              <text x="196" y="138" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">3</text>
+            </g>
+            <g class="hotspot-dot" data-part="tibia" tabindex="0">
+              <circle cx="304" cy="154" r="11" fill="#5c5447" stroke="#ffffff" stroke-width="2.5" />
+              <text x="304" y="158" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">4</text>
+            </g>
+
+            <text x="16" y="252" fill="#5c5447" font-size="10">Klik nomor 1–4 pada ilustrasi untuk melihat peran anatomi dalam keputusan medis semut.</text>
+          </svg>
+        </div>
+
+        <div class="hotspot-info">
+          <span class="hotspot-tag" id="hs-tag">Titik 3 &bull; Segmen Berotot</span>
+          <h3 id="hs-title">Femur (Paha Atas)</h3>
+          <p id="hs-desc">Menampung mayoritas otot pemompa hemolimfa di kaki semut. Saat femur terluka, kerusakan otot melambatkan aliran hemolimfa menuju toraks, sehingga patogen tertahan cukup lama untuk diputus lewat amputasi di trochanter.</p>
+          <div class="hotspot-btns" id="hs-btns">
+            <button class="hs-btn" type="button" data-part="thorax">1. Toraks</button>
+            <button class="hs-btn" type="button" data-part="trochanter">2. Trochanter</button>
+            <button class="hs-btn active" type="button" data-part="femur">3. Femur</button>
+            <button class="hs-btn" type="button" data-part="tibia">4. Tibia</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-header">
+        <h3>Simulasi Aliran Hemolimfa &amp; Triase Koloni (Femur vs Tibia)</h3>
+        <p>Pilih lokasi luka, tindakan perawatan koloni, dan atur waktu observasi (0–60 menit) untuk melihat pergerakan patogen <em>Pseudomonas aeruginosa</em> menuju toraks serta peluang hidup semut.</p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="canvas-box">
+          <canvas id="triageCanvas" width="560" height="315"></canvas>
+        </div>
+        <div class="sim-controls">
+          <div>
+            <div style="font-size:0.76rem; font-weight:700; color:var(--forest); text-transform:uppercase; margin-bottom:0.35rem;">1. Lokasi Luka Terinfeksi</div>
+            <div class="btn-row">
+              <button class="choice-btn active" type="button" data-loc="femur">Luka Femur (Atas)</button>
+              <button class="choice-btn" type="button" data-loc="tibia">Luka Tibia (Bawah)</button>
+            </div>
+          </div>
+
+          <div>
+            <div style="font-size:0.76rem; font-weight:700; color:var(--forest); text-transform:uppercase; margin-bottom:0.35rem;">2. Tindakan Koloni</div>
+            <div class="btn-row three">
+              <button class="choice-btn active-terra" type="button" data-act="amputate">Amputasi</button>
+              <button class="choice-btn" type="button" data-act="care">Rawat Luka</button>
+              <button class="choice-btn" type="button" data-act="isolate">Isolasi</button>
+            </div>
+          </div>
+
+          <div class="ctrl-group">
+            <label for="timeSlider">
+              <span>Waktu Pasca-Luka</span>
+              <span id="timeVal">40 menit</span>
+            </label>
+            <input type="range" id="timeSlider" min="0" max="60" step="2" value="40" />
+          </div>
+
+          <div class="sim-readout">
+            <div class="readout-box">
+              <span class="readout-label">Peluang Bertahan Hidup</span>
+              <span class="readout-num" id="outSurv">~90–95%</span>
+            </div>
+            <div class="readout-box">
+              <span class="readout-label">Status Infeksi Toraks</span>
+              <span class="readout-num" id="outStatus" style="font-size:0.95rem;">Terbendung</span>
+            </div>
+          </div>
+
+          <p id="simNote" style="font-size:0.79rem; color:var(--muted); line-height:1.45;">Luka femur melambatkan aliran hemolimfa; amputasi di menit ke-40 berhasil memutus jalur bakteri sebelum mencapai toraks.</p>
+        </div>
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Lokasi Cedera</th>
+            <th>Keputusan Alami Koloni</th>
+            <th>Kelangsungan Hidup (Dirawat vs Isolasi)</th>
+            <th>Penjelasan Fisiologis (Mikro-CT)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Femur (Paha)</strong></td>
+            <td>Perawatan luka + <strong>Amputasi</strong> di trochanter (&ge;40 mnt)</td>
+            <td><strong>~90–95%</strong> (amputasi) vs <strong>~40%</strong> (isolasi)</td>
+            <td>Otot pemompa banyak rusak &rarr; aliran hemolimfa lambat &rarr; amputasi masih sempat mencegah sepsis</td>
+          </tr>
+          <tr>
+            <td><strong>Tibia (Tungkai Bawah)</strong></td>
+            <td><strong>Perawatan luka saja</strong> (tanpa amputasi)</td>
+            <td><strong>~75%</strong> (rawat koloni) vs <strong>~15%</strong> (isolasi)</td>
+            <td>Sedikit otot di tibia &rarr; aliran hemolimfa cepat &rarr; amputasi lambat tidak lagi efektif</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="kesimpulan">
+      <div class="sec-kicker">Bagian 03 &bull; Sintesis Temuan</div>
+      <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+      <div class="two-col">
+        <div class="benefit-box">
+          <h3>Kesimpulan Riset</h3>
+          <p>Semut <em>Camponotus floridanus</em> menerapkan strategi pengobatan berbasis lokasi luka untuk mengkompensasi hilangnya kelenjar metapleura. Koloni mengamputasi kaki pada luka femur yang aliran hemolimfanya melambat dan memilih perawatan luka intensif pada luka tibia yang aliran patogennya berlangsung cepat.</p>
+        </div>
+        <div class="benefit-box">
+          <h3>Manfaat Praktis</h3>
+          <ul>
+            <li><strong>Imunitas Sosial Serangga:</strong> Membuktikan bahwa perilaku bedah kolektif dapat menggantikan hilangnya pertahanan kimia secara evolusioner.</li>
+            <li><strong>Model Triase Bio-inspirasi:</strong> Memberikan contoh aturan keputusan efektif berdasarkan waktu intervensi versus laju penyebaran risiko.</li>
+            <li><strong>Edukasi Zoologi:</strong> Memperlihatkan kecanggihan adaptasi perilaku serangga sosial yang dapat diukur secara kuantitatif di laboratorium.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="kuis">
+      <div class="quiz-head">
+        <h2>Kuis Singkat Pemahaman</h2>
+        <div class="quiz-meta">
+          <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+          <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer>
+      BioSci Brief &bull; Field Guide Editorial &bull; Sumber: Frank et al., Current Biology (2024)
+    </footer>
+  </main>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Hotspot Anatomi Tungkai Semut
+    const PARTS = {
+      thorax: {
+        tag: "Titik 1 • Pusat Sirkulasi",
+        title: "Toraks (Tanpa Kelenjar Metapleura)",
+        desc: "Berbeda dari semut Matabele yang memiliki kelenjar metapleura penghasil antibiotik di toraks, genus Camponotus kehilangan kelenjar ini. Jika bakteri dari kaki mencapai rongga toraks, infeksi sistemik cepat berakibat fatal."
+      },
+      trochanter: {
+        tag: "Titik 2 • Sendi Pemotongan",
+        title: "Trochanter (Titik Amputasi Bedah)",
+        desc: "Sendi sempit di pangkal kaki tempat rekan satu koloni menggigit secara berulang selama 40 menit atau lebih hingga kaki yang cedera pada bagian femur terputus bersih."
+      },
+      femur: {
+        tag: "Titik 3 • Segmen Berotot",
+        title: "Femur (Paha Atas)",
+        desc: "Menampung mayoritas otot pemompa hemolimfa di kaki semut. Saat femur terluka, kerusakan otot melambatkan aliran hemolimfa menuju toraks, sehingga patogen tertahan cukup lama untuk diputus lewat amputasi di trochanter."
+      },
+      tibia: {
+        tag: "Titik 4 • Segmen Ramping",
+        title: "Tibia (Tungkai Bawah)",
+        desc: "Hampir tidak memiliki otot pemompa. Saat tibia terluka, hemolimfa tetap mengalir cepat membawa bakteri ke tubuh, sehingga koloni tidak melakukan amputasi dan memilih perawatan luka intensif."
+      }
+    };
+
+    const hsTag = document.getElementById("hs-tag");
+    const hsTitle = document.getElementById("hs-title");
+    const hsDesc = document.getElementById("hs-desc");
+    const hsBtns = document.querySelectorAll(".hs-btn");
+    const hsDots = document.querySelectorAll(".hotspot-dot");
+
+    function selectPart(key) {
+      const p = PARTS[key];
+      if (!p) return;
+      hsTag.textContent = p.tag;
+      hsTitle.textContent = p.title;
+      hsDesc.textContent = p.desc;
+      hsBtns.forEach(function (b) {
+        b.classList.toggle("active", b.dataset.part === key);
+      });
+    }
+
+    hsBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () { selectPart(btn.dataset.part); });
+    });
+    hsDots.forEach(function (dot) {
+      dot.addEventListener("click", function () { selectPart(dot.dataset.part); });
+    });
+
+    // 3. Simulasi Canvas Aliran Hemolimfa & Triase Infeksi
+    const canvas = document.getElementById("triageCanvas");
+    const ctx = canvas.getContext("2d");
+    const locBtns = document.querySelectorAll("[data-loc]");
+    const actBtns = document.querySelectorAll("[data-act]");
+    const timeSlider = document.getElementById("timeSlider");
+    const timeVal = document.getElementById("timeVal");
+    const outSurv = document.getElementById("outSurv");
+    const outStatus = document.getElementById("outStatus");
+    const simNote = document.getElementById("simNote");
+
+    let curLoc = "femur";
+    let curAct = "amputate";
+    let pulse = 0;
+
+    // Partikel patogen Pseudomonas aeruginosa
+    const germs = [];
+    for (let i = 0; i < 24; i++) {
+      germs.push({
+        offset: i / 24,
+        jitterY: (Math.random() - 0.5) * 26
+      });
+    }
+
+    function updateSimMeta() {
+      const mins = Number(timeSlider.value);
+      timeVal.textContent = mins + " menit";
+
+      if (curLoc === "femur") {
+        if (curAct === "amputate") {
+          outSurv.textContent = "~90–95%";
+          outStatus.textContent = mins >= 40 ? "Jalur Terputus" : "Aliran Lambat";
+          simNote.textContent = "Luka femur melambatkan hemolimfa. Amputasi di trochanter (sekitar menit ke-40) memutus penyebaran bakteri sebelum menembus toraks.";
+        } else if (curAct === "care") {
+          outSurv.textContent = "Sedang";
+          outStatus.textContent = mins > 45 ? "Risiko Menyebar" : "Terkendali Sebagian";
+          simNote.textContent = "Membersihkan luka membantu menurunkan beban bakteri, tetapi pada luka femur yang dalam, koloni alami tetap melanjutkannya dengan amputasi.";
+        } else {
+          outSurv.textContent = "~40%";
+          outStatus.textContent = mins >= 45 ? "Infeksi Toraks" : "Menyebar Pelan";
+          simNote.textContent = "Tanpa perawatan koloni (isolasi), bakteri perlahan mencapai rongga tubuh dan menurunkan kelangsungan hidup hingga sekitar 40%.";
+        }
+      } else {
+        if (curAct === "amputate") {
+          outSurv.textContent = "Rendah (<30%)";
+          outStatus.textContent = mins >= 25 ? "Terlambat / Sepsis" : "Menyebar Cepat";
+          simNote.textContent = "Pada luka tibia, aliran hemolimfa cepat sehingga bakteri sudah mencapai toraks sebelum amputasi 40 menit selesai; itulah sebabnya koloni tidak mengamputasi luka tibia.";
+        } else if (curAct === "care") {
+          outSurv.textContent = "~75%";
+          outStatus.textContent = "Beban Patogen Turun";
+          simNote.textContent = "Keputusan alami koloni untuk luka tibia: perawatan luka intensif langsung di permukaan menekan infeksi dan menaikkan peluang hidup hingga ~75%.";
+        } else {
+          outSurv.textContent = "~15%";
+          outStatus.textContent = mins >= 20 ? "Sepsis Cepat" : "Menyebar Cepat";
+          simNote.textContent = "Luka tibia tanpa perawatan koloni berakibat paling fatal (~15% bertahan hidup) karena patogen cepat terbawa aliran hemolimfa.";
+        }
+      }
+    }
+
+    locBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        locBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        curLoc = btn.dataset.loc;
+        updateSimMeta();
+      });
+    });
+
+    actBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        actBtns.forEach(function (b) { b.classList.remove("active-terra"); });
+        btn.classList.add("active-terra");
+        curAct = btn.dataset.act;
+        updateSimMeta();
+      });
+    });
+
+    timeSlider.addEventListener("input", updateSimMeta);
+
+    function drawTriage() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const mins = Number(timeSlider.value);
+      pulse += 0.05;
+
+      // Latar gelap mikro-CT hangat
+      ctx.fillStyle = "#18201a";
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid halus
+      ctx.strokeStyle = "rgba(255,255,255,0.05)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 28) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 28) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      const isSevered = (curAct === "amputate" && mins >= 40);
+      const severShift = isSevered ? 22 : 0;
+
+      // Rongga Toraks (Kiri)
+      const thoraxInfected = (curLoc === "tibia" && curAct !== "care" && mins >= 24) ||
+                             (curLoc === "femur" && curAct === "isolate" && mins >= 48);
+
+      ctx.fillStyle = thoraxInfected ? "rgba(197, 48, 48, 0.32)" : "rgba(38, 72, 56, 0.45)";
+      ctx.strokeStyle = thoraxInfected ? "#f87171" : "#68a889";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(18, 92, 118, 138, 16);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#f7f3ea";
+      ctx.font = "bold 11px -apple-system, sans-serif";
+      ctx.fillText("RONGGA TORAKS", 32, 118);
+      ctx.fillStyle = thoraxInfected ? "#fca5a5" : "#a7f3d0";
+      ctx.font = "10.5px -apple-system, sans-serif";
+      ctx.fillText(thoraxInfected ? "INFEKSI MASUK" : "AMAN / TERLINDUNGI", 32, 136);
+
+      // Saluran Trochanter (x: 136..172)
+      ctx.fillStyle = "#5c3b28";
+      ctx.fillRect(136, 140, 34, 42);
+
+      // Garis potong amputasi di trochanter
+      if (curAct === "amputate") {
+        ctx.strokeStyle = isSevered ? "#f87171" : "#fbbf24";
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(162, 110);
+        ctx.lineTo(162, 212);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.fillStyle = isSevered ? "#fca5a5" : "#fde68a";
+        ctx.font = "bold 10px -apple-system, sans-serif";
+        ctx.fillText(isSevered ? "TERPUTUS (40 mnt)" : "PROSES AMPUTASI...", 122, 102);
+      }
+
+      // Segmen Femur (x: 170+shift .. 345+shift)
+      ctx.fillStyle = "#7c4728";
+      ctx.strokeStyle = "#d9a679";
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(170 + severShift, 132, 175, 58);
+      ctx.strokeRect(170 + severShift, 132, 175, 58);
+
+      // Garis otot pemompa di dalam femur
+      ctx.strokeStyle = "rgba(247, 224, 198, 0.35)";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(182 + severShift, 146); ctx.lineTo(332 + severShift, 146);
+      ctx.moveTo(182 + severShift, 176); ctx.lineTo(332 + severShift, 176);
+      ctx.stroke();
+
+      // Segmen Tibia (x: 345+shift .. 520+shift)
+      ctx.fillStyle = "#6c3d22";
+      ctx.fillRect(345 + severShift, 144, 172, 34);
+      ctx.strokeRect(345 + severShift, 144, 172, 34);
+
+      // Titik Luka
+      const woundX = (curLoc === "femur" ? 268 : 448) + severShift;
+      const woundY = curLoc === "femur" ? 132 : 144;
+      ctx.fillStyle = "#ef4444";
+      ctx.beginPath();
+      ctx.arc(woundX, woundY, 8 + Math.sin(pulse) * 1.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#fecaca";
+      ctx.font = "bold 10px -apple-system, sans-serif";
+      ctx.fillText(curLoc === "femur" ? "LUKA FEMUR" : "LUKA TIBIA", woundX - 30, woundY - 14);
+
+      // Efek pembersihan luka jika curAct === "care"
+      if (curAct === "care") {
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(woundX, woundY, 16 + Math.sin(pulse * 2) * 3, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.fillStyle = "#7dd3fc";
+        ctx.fillText("PERAWATAN LUKA AKTIF", woundX - 54, woundY + 42);
+      }
+
+      // Simulasi perjalanan partikel patogen dari titik luka ke kiri (menuju toraks)
+      // Femur: lambat (~2.4 px/menit). Tibia: cepat (~13 px/menit).
+      const speedPerMin = curLoc === "femur" ? 2.45 : 13.5;
+      const maxTravel = mins * speedPerMin;
+      const visibleCount = curAct === "care" ? 9 : 22;
+
+      for (let i = 0; i < visibleCount; i++) {
+        const g = germs[i];
+        const dist = (g.offset * maxTravel + (pulse * 12) % Math.max(12, maxTravel)) % Math.max(14, maxTravel + 1);
+        let gx = woundX - dist;
+
+        // Jika sudah terputus di trochanter dan partikel masih di kanan titik potong, hentikan di tepi potongan
+        if (isSevered && gx < 174 + severShift && (curLoc === "femur" || mins < 24)) {
+          gx = 176 + severShift + (i % 8) * 3;
+        }
+        if (gx < 34) gx = 34 + (i % 10) * 6;
+
+        const gy = 161 + g.jitterY * (gx > 345 ? 0.45 : 0.75);
+        ctx.fillStyle = gx < 136 ? "#f87171" : "#facc15";
+        ctx.beginPath();
+        ctx.arc(gx, gy, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Label bagian bawah
+      ctx.fillStyle = "#f7f3ea";
+      ctx.font = "bold 12px Georgia, serif";
+      ctx.fillText("ALIRAN HEMOLIMFA & PENYEBARAN PATOGEN (MENIT KE-" + mins + ")", 16, 26);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "10.5px -apple-system, sans-serif";
+      ctx.fillText("Femur (Otot Pemompa)", 202 + severShift, 208);
+      ctx.fillText("Tibia (Sedikit Otot)", 384 + severShift, 208);
+
+      ctx.fillStyle = "#fde68a";
+      ctx.fillText("● Patogen di kaki    ● Patogen masuk toraks", 16, 296);
+
+      requestAnimationFrame(drawTriage);
+    }
+
+    updateSimMeta();
+    drawTriage();
+
+    // 4. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Mengapa semut Camponotus floridanus mengembangkan perilaku amputasi kaki untuk melawan infeksi luka?",
+        options: [
+          "Karena genus Camponotus tidak memiliki kelenjar metapleura penghasil senyawa antimikroba",
+          "Karena kaki semut yang diamputasi dapat tumbuh kembali dalam waktu 24 jam",
+          "Karena bakteri Pseudomonas aeruginosa hanya menyerang semut yang memiliki 6 kaki"
+        ],
+        correct: 0,
+        okExp: "Benar. Secara evolusioner genus Camponotus kehilangan kelenjar metapleura, sehingga mereka mengandalkan perawatan luka dan amputasi bedah untuk mencegah infeksi fatal.",
+        errExp: "Kurang tepat. Alasan utamanya adalah ketiadaan kelenjar metapleura penghasil antimikroba pada genus Camponotus."
+      },
+      {
+        q: "2. Bagaimana perbandingan tindakan koloni Camponotus floridanus saat menghadapi luka femur versus luka tibia?",
+        options: [
+          "Luka tibia selalu diamputasi, sedangkan luka femur dibiarkan sembuh sendiri",
+          "Luka femur ditangani dengan perawatan luka dan amputasi, sedangkan luka tibia hanya diberi perawatan luka tanpa amputasi",
+          "Kedua jenis luka langsung diamputasi dalam waktu kurang dari 2 menit"
+        ],
+        correct: 1,
+        okExp: "Benar. Koloni melakukan amputasi di trochanter pada luka femur, tetapi hanya memberikan perawatan luka intensif pada luka tibia.",
+        errExp: "Kurang tepat. Koloni hanya mengamputasi luka femur (sekitar 40 menit atau lebih), sedangkan luka tibia ditangani lewat pembersihan luka tanpa amputasi."
+      },
+      {
+        q: "3. Apa temuan pemindaian mikro-CT yang menjelaskan alasan amputasi efektif pada luka femur tetapi tidak pada luka tibia?",
+        options: [
+          "Femur tidak dialiri hemolimfa sama sekali",
+          "Tibia jauh lebih keras daripada femur sehingga tidak bisa digigit semut",
+          "Femur menampung mayoritas otot pemompa hemolimfa sehingga cederanya melambatkan aliran infeksi, memberi cukup waktu bagi amputasi"
+        ],
+        correct: 2,
+        okExp: "Benar. Kerusakan otot pemompa di femur melambatkan aliran hemolimfa menuju toraks, sehingga amputasi (~40 menit) masih sempat memutus penyebaran bakteri.",
+        errExp: "Kurang tepat. Pemindaian mikro-CT menunjukkan bahwa femur kaya otot pemompa hemolimfa; cedera pada femur melambatkan penyebaran patogen sehingga amputasi sempat menyelamatkan semut."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
