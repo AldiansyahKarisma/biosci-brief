@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suara Ultrasonik Tumbuhan Saat Stres (Cell, 2023)</title>
+  <meta name="description" content="Penelitian Khait et al. (2023) di Cell membuktikan tanaman tomat dan tembakau yang kekeringan atau dipotong memancarkan suara klik ultrasonik 40-80 kHz melalui udara." />
+  <meta name="category" content="Botani" />
+  <meta name="date" content="2026-12-05" />
+  <style>
+    :root {
+      --paper: #f7f3e8;
+      --sheet: #fffdf7;
+      --sheet-tint: #f0ead8;
+      --ink: #1e241b;
+      --muted: #565d4f;
+      --forest: #1f4529;
+      --forest-soft: #e6efe6;
+      --olive: #637338;
+      --pollen: #c99418;
+      --pollen-soft: #fbf3d9;
+      --rule: #cfc7b2;
+      --rule-strong: #9fa68f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(31, 69, 41, 0.04) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    h1, h2, h3, .serif { font-family: Georgia, "Times New Roman", Cambria, serif; }
+
+    .topbar {
+      background: var(--sheet);
+      border-bottom: 1px solid var(--rule);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link { text-decoration: none; color: var(--forest); font-weight: 700; font-size: 0.88rem; }
+    .back-link:hover { color: var(--pollen); }
+    .herbarium-id { font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--olive); font-weight: 700; }
+
+    .page-grid {
+      max-width: 1080px;
+      margin: 1.6rem auto 0;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) { .page-grid { grid-template-columns: 1fr; } }
+
+    .toc-rail {
+      position: sticky;
+      top: 4.2rem;
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 1.1rem;
+    }
+
+    @media (max-width: 860px) { .toc-rail { position: static; } }
+
+    .toc-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--olive);
+      font-weight: 700;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+    .toc-list a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.25rem 0.35rem;
+      border-left: 2px solid transparent;
+    }
+    .toc-list a:hover { color: var(--forest); border-left-color: var(--pollen); background: var(--paper); }
+    .toc-num { font-family: Georgia, serif; font-weight: 700; color: var(--olive); }
+
+    .voucher-stamp {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--rule);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .voucher-stamp strong { display: block; color: var(--forest); margin-bottom: 0.2rem; }
+
+    .monograph-col { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .sheet {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 1.75rem;
+      position: relative;
+    }
+
+    .sheet::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(207, 199, 178, 0.55);
+      pointer-events: none;
+    }
+
+    .sheet-inner { position: relative; z-index: 1; }
+    @media (max-width: 600px) { .sheet { padding: 1.25rem; } }
+
+    .folio-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--olive);
+      font-weight: 700;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-title { font-size: clamp(1.62rem, 3.4vw, 2.22rem); line-height: 1.22; color: var(--forest); margin-bottom: 0.75rem; }
+    .hero-sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 1.15rem; }
+
+    .citation-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--pollen);
+      padding: 0.9rem 1rem;
+      font-size: 0.83rem;
+      margin-bottom: 1.25rem;
+    }
+    .citation-box p { margin-bottom: 0.6rem; }
+
+    .btn-copy {
+      background: var(--forest);
+      color: #ffffff;
+      border: none;
+      padding: 0.42rem 0.9rem;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-copy:hover { background: #16331e; }
+
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+    @media (max-width: 680px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+
+    .kpi-box { background: var(--paper); border: 1px solid var(--rule); padding: 0.75rem 0.85rem; }
+    .kpi-val { display: block; font-family: Georgia, serif; font-size: 1.24rem; font-weight: 700; color: var(--forest); line-height: 1.2; }
+    .kpi-lbl { font-size: 0.75rem; color: var(--muted); }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+    .sec-num { font-family: Georgia, serif; font-size: 1.05rem; font-weight: 700; color: var(--pollen); }
+    .sec-head h2 { font-size: 1.38rem; color: var(--forest); }
+
+    .method-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.25rem; }
+    @media (max-width: 720px) { .method-grid { grid-template-columns: 1fr; } }
+
+    .note-box { background: var(--forest-soft); border: 1px solid #bfd1bf; padding: 1rem; font-size: 0.89rem; }
+    .note-box h3 { font-size: 1rem; color: var(--forest); margin-bottom: 0.45rem; }
+
+    .method-ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.7rem; font-size: 0.9rem; }
+    .method-ul li { padding: 0.55rem 0.8rem; background: var(--paper); border: 1px solid var(--rule); border-left: 3px solid var(--olive); }
+
+    .sim-grid { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 1.2rem; align-items: start; }
+    @media (max-width: 760px) { .sim-grid { grid-template-columns: 1fr; } }
+
+    .canvas-wrap { border: 1px solid var(--forest); background: #142117; overflow: hidden; }
+    canvas#xylemCanvas { width: 100%; height: 320px; display: block; }
+
+    .sim-panel {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.9rem;
+    }
+
+    .ctrl-label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; color: var(--forest); margin-bottom: 0.3rem; }
+    .sim-panel select { width: 100%; padding: 0.5rem 0.65rem; border: 1px solid var(--rule-strong); background: var(--sheet); color: var(--ink); font-size: 0.86rem; }
+    .sim-panel input[type="range"] { width: 100%; accent-color: var(--forest); cursor: pointer; }
+
+    .readout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+    .readout-cell { background: var(--sheet); border: 1px solid var(--rule); padding: 0.55rem 0.65rem; }
+    .readout-cell span { display: block; font-size: 0.72rem; color: var(--muted); }
+    .readout-cell strong { font-family: Georgia, serif; font-size: 1.05rem; color: var(--forest); }
+
+    .taxon-table { width: 100%; border-collapse: collapse; margin-top: 1.25rem; font-size: 0.85rem; }
+    .taxon-table th, .taxon-table td { text-align: left; padding: 0.6rem 0.7rem; border-bottom: 1px solid var(--rule); }
+    .taxon-table th { background: var(--sheet-tint); color: var(--forest); font-weight: 700; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; }
+    @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+    .box-botany { background: var(--paper); border: 1px solid var(--rule); padding: 1.05rem; font-size: 0.9rem; }
+    .box-botany h3 { font-size: 1.04rem; color: var(--forest); margin-bottom: 0.5rem; }
+    .box-botany ul { padding-left: 1.1rem; }
+    .box-botany li + li { margin-top: 0.42rem; }
+
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1rem;
+    }
+    .quiz-meta { display: flex; align-items: center; gap: 0.55rem; }
+    .score-pill { background: var(--forest-soft); color: var(--forest); border: 1px solid var(--olive); padding: 0.28rem 0.8rem; font-size: 0.82rem; font-weight: 700; }
+    .reset-btn { background: var(--paper); color: var(--ink); border: 1px solid var(--rule-strong); padding: 0.28rem 0.78rem; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .reset-btn:hover { border-color: var(--forest); color: var(--forest); }
+
+    .q-card { background: var(--paper); border: 1px solid var(--rule); padding: 1rem; margin-bottom: 0.85rem; }
+    .q-text { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.65rem; }
+    .q-opts { display: flex; flex-direction: column; gap: 0.45rem; }
+    .q-opt { text-align: left; background: var(--sheet); border: 1px solid var(--rule-strong); padding: 0.62rem 0.85rem; font-size: 0.87rem; color: var(--ink); cursor: pointer; }
+    .q-opt:hover:not(:disabled) { border-color: var(--forest); background: var(--forest-soft); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: #e1f2e6; border-color: #266c3a; color: #164424; font-weight: 700; }
+    .q-opt.wrong { background: #fae8e8; border-color: #b53a3a; color: #741f1f; }
+    .q-exp { display: none; margin-top: 0.6rem; padding: 0.62rem 0.85rem; font-size: 0.83rem; }
+    .q-exp.is-correct { background: #e1f2e6; color: #164424; border-left: 3px solid #266c3a; }
+    .q-exp.is-wrong { background: #fae8e8; color: #741f1f; border-left: 3px solid #b53a3a; }
+
+    footer { text-align: center; font-size: 0.79rem; color: var(--muted); margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <span class="herbarium-id">Monograf Herbarium Modern &bull; Botani</span>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+    <aside class="toc-rail" aria-label="Daftar Isi Monograf">
+      <div class="toc-title">Alur Monograf</div>
+      <ol class="toc-list">
+        <li><a href="#hero"><span class="toc-num">01</span> Identitas Riset</a></li>
+        <li><a href="#metode"><span class="toc-num">02</span> Latar &amp; Metode</a></li>
+        <li><a href="#interaktif"><span class="toc-num">03</span> Simulator Kavitasi</a></li>
+        <li><a href="#kesimpulan"><span class="toc-num">04</span> Kesimpulan &amp; Manfaat</a></li>
+        <li><a href="#kuis"><span class="toc-num">05</span> Kuis Pemahaman</a></li>
+      </ol>
+      <div class="voucher-stamp">
+        <strong>Rujukan Utama</strong>
+        <em>Cell</em>, Vol. 186, Issue 7 (2023)<br />
+        Model: <em>Solanum lycopersicum</em> &amp; <em>Nicotiana tabacum</em>
+      </div>
+    </aside>
+
+    <main class="monograph-col">
+      <section class="sheet" id="hero">
+        <div class="sheet-inner">
+          <div class="folio-meta">
+            <span>Lembar 01 &bull; Bioakustik &amp; Fisiologi Tumbuhan</span>
+            <span>Cell (2023)</span>
+          </div>
+          <h1 class="hero-title">Tumbuhan Stres Memancarkan Suara Klik Ultrasonik yang Merambat di Udara</h1>
+          <p class="hero-sub">Perekaman akustik di kotak kedap suara dan rumah kaca membuktikan bahwa tanaman tomat dan tembakau yang mengalami dehidrasi atau luka fisik memancarkan puluhan klik ultrasonik (40–80 kHz) setiap jam.</p>
+
+          <div class="citation-box">
+            <p id="citation-text">Khait, I., Lewin-Epstein, O., Sharon, R., Saban, K., Goldstein, R., Anikster, Y., Zeron, Y., Agassy, C., Nizan, S., Sharabi, G., Perelman, R., Boonman, A., Sade, N., Yovel, Y. &amp; Hadany, L. (2023) 'Sounds emitted by plants under stress are airborne and informative', Cell, 186(7), pp. 1328–1336.e10. https://doi.org/10.1016/j.cell.2023.03.009</p>
+            <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <span class="kpi-val">40–80 kHz</span>
+              <span class="kpi-lbl">Frekuensi klik ultrasonik</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">~35 / jam</span>
+              <span class="kpi-lbl">Rata-rata suara tomat kering</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">3–5 m</span>
+              <span class="kpi-lbl">Jarak rambat di udara</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">70–84%</span>
+              <span class="kpi-lbl">Akurasi klasifikasi AI</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="metode">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2>Latar Belakang &amp; Metode Penelitian</h2>
+          </div>
+          <div class="method-grid">
+            <div>
+              <p>Tumbuhan diketahui merespons stres kekeringan dan luka melalui perubahan warna, bentuk, serta pelepasan senyawa volatil. Sebelumnya, getaran ultrasonik hanya diukur dengan sensor yang ditempel langsung ke batang. Tim Tel Aviv University menguji apakah suara tersebut merambat bebas di udara dan membawa informasi status fisiologis tanaman.</p>
+              <ul class="method-ul">
+                <li><strong>Subjek Uji:</strong> Tanaman tomat (<em>Solanum lycopersicum</em>) dan tembakau (<em>Nicotiana tabacum</em>) pada tiga perlakuan: kontrol sehat, tidak disiram (dehidrasi), dan batang dipotong.</li>
+                <li><strong>Perekaman Akustik:</strong> Mikrofon ultrasonik ditempatkan 10 cm dari tanaman di dalam kotak kedap suara serta di lingkungan rumah kaca yang bising.</li>
+                <li><strong>Pemelajaran Mesin:</strong> Fitur frekuensi dan intensitas sinyal diolah dengan algoritma klasifikasi untuk memprediksi jenis stres dan spesies.</li>
+              </ul>
+            </div>
+            <aside class="note-box">
+              <h3>Mekanisme Fisik: Kavitasi Xilem</h3>
+              <p>Saat tanah mengering, tarikan transpirasi daun menciptakan tekanan negatif tinggi di dalam pembuluh kayu (xilem).</p>
+              <p style="margin-top:0.55rem;">Tekanan ini memicu terbentuk dan pecahnya gelembung udara (<strong>kavitasi</strong>) di kolom air xilem, yang menghasilkan gelombang getaran pendek serupa letupan halus pada rentang ultrasonik 40–80 kHz.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="interaktif">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2>Simulator Kavitasi Xilem &amp; Detektor Ultrasonik</h2>
+          </div>
+          <p style="font-size:0.87rem; color:var(--muted); margin-bottom:1rem;">Pilih spesies tanaman dan atur tingkat kelembapan tanah untuk mengamati kemunculan gelembung kavitasi di pembuluh xilem serta gelombang klik ultrasonik (40–80 kHz) yang tertangkap mikrofon.</p>
+
+          <div class="sim-grid">
+            <div class="canvas-wrap">
+              <canvas id="xylemCanvas" width="560" height="320"></canvas>
+            </div>
+            <div class="sim-panel">
+              <div>
+                <label class="ctrl-label" for="spSelect"><span>Spesies &amp; Perlakuan</span></label>
+                <select id="spSelect">
+                  <option value="tomato-dry">Tomat — Stres Kekeringan</option>
+                  <option value="tomato-cut">Tomat — Batang Dipotong</option>
+                  <option value="tobacco-dry">Tembakau — Stres Kekeringan</option>
+                  <option value="tobacco-cut">Tembakau — Batang Dipotong</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="ctrl-label" for="moistSlider">
+                  <span>Kelembapan Tanah</span>
+                  <span id="moistVal">15% (Kering)</span>
+                </label>
+                <input type="range" id="moistSlider" min="5" max="90" step="5" value="15" />
+              </div>
+
+              <div class="readout-grid">
+                <div class="readout-cell">
+                  <span>Estimasi Emisi Suara</span>
+                  <strong id="outRate">~35 / jam</strong>
+                </div>
+                <div class="readout-cell">
+                  <span>Puncak Frekuensi</span>
+                  <strong id="outFreq">~50 kHz</strong>
+                </div>
+              </div>
+
+              <p id="simCaption" style="font-size:0.79rem; color:var(--muted); line-height:1.45;">Kelembapan tanah rendah memicu kavitasi intensif di pembuluh xilem tomat, menghasilkan klik ultrasonik yang merambat di udara.</p>
+            </div>
+          </div>
+
+          <table class="taxon-table">
+            <thead>
+              <tr>
+                <th>Kelompok Uji</th>
+                <th>Rata-Rata Emisi Suara</th>
+                <th>Rentang Frekuensi Dominan</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Tomat Kekeringan</strong></td>
+                <td>~35 suara / jam</td>
+                <td>~49–58 kHz</td>
+              </tr>
+              <tr>
+                <td><strong>Tomat Dipotong</strong></td>
+                <td>~25 suara / jam</td>
+                <td>~50–60 kHz</td>
+              </tr>
+              <tr>
+                <td><strong>Tembakau Kekeringan</strong></td>
+                <td>~11 suara / jam</td>
+                <td>~50–55 kHz</td>
+              </tr>
+              <tr>
+                <td><strong>Tembakau Dipotong</strong></td>
+                <td>~15 suara / jam</td>
+                <td>~55–60 kHz</td>
+              </tr>
+              <tr>
+                <td><strong>Kontrol Sehat (Tomat &amp; Tembakau)</strong></td>
+                <td>&lt;1 suara / jam</td>
+                <td>Hampir senyap</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sheet" id="kesimpulan">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">04</span>
+            <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+          </div>
+          <div class="two-col">
+            <div class="box-botany">
+              <h3>Kesimpulan Penelitian</h3>
+              <p>Tumbuhan stres memancarkan klik ultrasonik 40–80 kHz melalui udara yang dapat dibedakan jenis stresnya oleh algoritma pemelajaran mesin. Fenomena ini menunjukkan adanya saluran sinyal akustik baru dalam ekologi tumbuhan.</p>
+            </div>
+            <div class="box-botany">
+              <h3>Manfaat Praktis</h3>
+              <ul>
+                <li><strong>Irigasi Berbasis Sensor Suara:</strong> Pemantauan kekeringan tanaman secara non-invasif di rumah kaca untuk menghemat air.</li>
+                <li><strong>Riset Ekologi Akustik:</strong> Membuka studi tentang interaksi serangga dan mamalia kecil terhadap sinyal ultrasonik tanaman.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="kuis">
+        <div class="sheet-inner">
+          <div class="quiz-head">
+            <div style="display:flex; align-items:baseline; gap:0.65rem;">
+              <span class="sec-num">05</span>
+              <h2 class="serif" style="color:var(--forest); font-size:1.38rem;">Kuis Singkat Pemahaman</h2>
+            </div>
+            <div class="quiz-meta">
+              <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+              <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+            </div>
+          </div>
+          <div id="quiz-container"></div>
+        </div>
+      </section>
+
+      <footer>
+        BioSci Brief &bull; Monograf Herbarium Modern &bull; Sumber: Khait et al., Cell (2023)
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () { copyCitBtn.textContent = "Salin Sitasi Harvard"; }, 2000);
+      });
+    });
+
+    const canvas = document.getElementById("xylemCanvas");
+    const ctx = canvas.getContext("2d");
+    const spSelect = document.getElementById("spSelect");
+    const moistSlider = document.getElementById("moistSlider");
+    const moistVal = document.getElementById("moistVal");
+    const outRate = document.getElementById("outRate");
+    const outFreq = document.getElementById("outFreq");
+    const simCaption = document.getElementById("simCaption");
+
+    let waves = [];
+    let bubbles = [];
+    let tick = 0;
+
+    function getParams() {
+      const sp = spSelect.value;
+      const moist = Number(moistSlider.value);
+      const isCut = sp.indexOf("cut") !== -1;
+      const isTomato = sp.indexOf("tomato") !== -1;
+
+      let rate = 1;
+      if (isCut) {
+        rate = isTomato ? 25 : 15;
+      } else {
+        const dryFactor = Math.max(0, (70 - moist) / 65);
+        rate = Math.round((isTomato ? 35 : 11) * dryFactor);
+        if (moist >= 70) rate = 0;
+      }
+      const freq = isTomato ? 52 : 55;
+      return { sp: sp, moist: moist, isCut: isCut, rate: rate, freq: freq };
+    }
+
+    function updateMeta() {
+      const p = getParams();
+      let mLabel = p.moist + "%";
+      if (p.moist < 30) mLabel += " (Kering)";
+      else if (p.moist < 65) mLabel += " (Sedang)";
+      else mLabel += " (Lembap)";
+      moistVal.textContent = mLabel;
+
+      outRate.textContent = p.rate === 0 ? "<1 / jam" : "~" + p.rate + " / jam";
+      outFreq.textContent = p.rate === 0 ? "Senyap" : "~" + p.freq + " kHz";
+
+      if (p.rate === 0) {
+        simCaption.textContent = "Tanah cukup lembap: aliran air xilem lancar tanpa kavitasi, sehingga tanaman hampir tidak memancarkan suara (<1/jam).";
+      } else if (p.isCut) {
+        simCaption.textContent = "Pemotongan batang langsung mengganggu tekanan kolom air xilem dan memicu emisi klik ultrasonik secara beruntun.";
+      } else {
+        simCaption.textContent = "Stres kekeringan memicu gelembung kavitasi pecah di pembuluh xilem, memancarkan klik ultrasonik 40–80 kHz ke udara.";
+      }
+    }
+
+    spSelect.addEventListener("change", updateMeta);
+    moistSlider.addEventListener("input", updateMeta);
+
+    function drawSim() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const p = getParams();
+      tick += 0.05;
+
+      // Peluang muncul gelembung kavitasi & gelombang suara
+      if (p.rate > 0 && Math.random() < (p.rate / 35) * 0.08) {
+        const bx = 135 + (Math.random() - 0.5) * 44;
+        const by = 90 + Math.random() * 140;
+        bubbles.push({ x: bx, y: by, r: 2, maxR: 9 + Math.random() * 5, life: 1 });
+        waves.push({ x: 180, y: by, r: 6, life: 1 });
+      }
+
+      ctx.fillStyle = "#142117";
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid
+      ctx.strokeStyle = "rgba(247, 243, 232, 0.05)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 28) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke(); }
+      for (let gy = 0; gy < h; gy += 28) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke(); }
+
+      // Pembuluh Xilem (kiri)
+      ctx.fillStyle = "#223b29";
+      ctx.strokeStyle = "#86a873";
+      ctx.lineWidth = 2;
+      ctx.fillRect(88, 52, 92, 224);
+      ctx.strokeRect(88, 52, 92, 224);
+
+      // Kolom air di dalam xilem
+      ctx.fillStyle = p.moist < 30 ? "rgba(56, 189, 248, 0.14)" : "rgba(56, 189, 248, 0.3)";
+      ctx.fillRect(98, 58, 72, 212);
+
+      // Gelembung kavitasi
+      for (let i = bubbles.length - 1; i >= 0; i--) {
+        const b = bubbles[i];
+        b.r += 0.35;
+        b.life -= 0.03;
+        if (b.life <= 0) { bubbles.splice(i, 1); continue; }
+        ctx.strokeStyle = "rgba(250, 204, 21, " + b.life.toFixed(2) + ")";
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Gelombang ultrasonik merambat ke mikrofon (kanan)
+      for (let i = waves.length - 1; i >= 0; i--) {
+        const wv = waves[i];
+        wv.r += 3.2;
+        wv.life -= 0.015;
+        if (wv.life <= 0) { waves.splice(i, 1); continue; }
+        ctx.strokeStyle = "rgba(250, 204, 21, " + (wv.life * 0.85).toFixed(2) + ")";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(wv.x, wv.y, wv.r, -0.55, 0.55);
+        ctx.stroke();
+      }
+
+      // Mikrofon Ultrasonik (kanan)
+      ctx.fillStyle = "#334155";
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(435, 138, 70, 42);
+      ctx.strokeRect(435, 138, 70, 42);
+      ctx.fillStyle = "#facc15";
+      ctx.beginPath();
+      ctx.arc(435, 159, 10, Math.PI / 2, (Math.PI * 3) / 2);
+      ctx.fill();
+
+      // Label
+      ctx.fillStyle = "#f7f3e8";
+      ctx.font = "bold 12px Georgia, serif";
+      ctx.fillText("PEMBULUH XILEM & RAMBATAN ULTRASONIK (40–80 kHz)", 16, 26);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "10.5px -apple-system, sans-serif";
+      ctx.fillText("Pembuluh Xilem", 94, 294);
+      ctx.fillText("Mikrofon Ultrasonik", 422, 202);
+      ctx.fillStyle = "#facc15";
+      ctx.fillText("Udara (Jarak 3–5 meter)", 230, 294);
+
+      requestAnimationFrame(drawSim);
+    }
+
+    updateMeta();
+    drawSim();
+
+    const QUIZ_DATA = [
+      {
+        q: "1. Pada rentang frekuensi berapakah suara klik yang dipancarkan tanaman tomat dan tembakau saat stres?",
+        options: [
+          "40–80 kHz (ultrasonik, di atas pendengaran manusia)",
+          "100–500 Hz (suara bas yang terdengar jelas oleh telinga manusia)",
+          "Di bawah 5 Hz (infrasonik)"
+        ],
+        correct: 0,
+        okExp: "Benar. Tumbuhan stres memancarkan klik ultrasonik pada frekuensi 40–80 kHz yang dapat didengar serangga atau mamalia kecil.",
+        errExp: "Kurang tepat. Suara tumbuhan stres berada pada rentang ultrasonik 40–80 kHz sehingga tidak terdengar oleh telinga manusia."
+      },
+      {
+        q: "2. Berapa rata-rata emisi suara per jam pada tanaman tomat yang mengalami kekeringan dibandingkan kontrol sehat?",
+        options: [
+          "~35 suara/jam (kering) vs <1 suara/jam (sehat)",
+          "~2 suara/jam (kering) vs ~50 suara/jam (sehat)",
+          "Sama persis, yaitu ~10 suara/jam"
+        ],
+        correct: 0,
+        okExp: "Benar. Tomat yang mengalami kekeringan memancarkan rata-rata ~35 suara/jam, sedangkan tanaman sehat kurang dari 1 suara/jam.",
+        errExp: "Kurang tepat. Tomat kering memancarkan sekitar 35 suara/jam, jauh lebih tinggi dibandingkan tanaman kontrol sehat (<1 suara/jam)."
+      },
+      {
+        q: "3. Proses fisik apa di dalam pembuluh xilem yang diduga kuat memicu suara klik ultrasonik saat tumbuhan kekurangan air?",
+        options: [
+          "Kavitasi (terbentuk dan pecahnya gelembung udara di kolom air xilem)",
+          "Pembelahan sel serbuk sari di kepala putik",
+          "Pelepasan pigmen klorofil dari akar ke tanah"
+        ],
+        correct: 0,
+        okExp: "Benar. Tekanan negatif tinggi saat kekeringan memicu kavitasi gelembung udara di xilem yang menghasilkan getaran klik ultrasonik.",
+        errExp: "Kurang tepat. Mekanisme fisik utamanya adalah kavitasi gelembung udara di dalam pembuluh xilem."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+          optsWrap.appendChild(btn);
+        });
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
