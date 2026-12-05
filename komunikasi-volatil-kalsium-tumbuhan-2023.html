@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Komunikasi Volatil &amp; Gelombang Kalsium Tumbuhan (Nature Communications, 2023)</title>
+  <meta name="description" content="Penelitian Aratani et al. (2023) di Nature Communications memvisualisasikan gelombang sinyal kalsium (Ca2+) pada Arabidopsis saat menerima senyawa volatil dari tanaman terluka." />
+  <meta name="category" content="Botani" />
+  <meta name="date" content="2026-12-05" />
+  <style>
+    :root {
+      --paper: #f7f3e8;
+      --sheet: #fffdf7;
+      --sheet-tint: #f0ead8;
+      --ink: #1e241b;
+      --muted: #565d4f;
+      --forest: #1f4529;
+      --forest-soft: #e6efe6;
+      --olive: #637338;
+      --pollen: #c99418;
+      --rule: #cfc7b2;
+      --rule-strong: #9fa68f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(31, 69, 41, 0.04) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    h1, h2, h3, .serif { font-family: Georgia, "Times New Roman", Cambria, serif; }
+
+    .topbar { background: var(--sheet); border-bottom: 1px solid var(--rule); position: sticky; top: 0; z-index: 20; }
+    .topbar-inner { max-width: 1080px; margin: 0 auto; padding: 0.72rem 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; }
+    .back-link { text-decoration: none; color: var(--forest); font-weight: 700; font-size: 0.88rem; }
+    .back-link:hover { color: var(--pollen); }
+    .herbarium-id { font-size: 0.76rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--olive); font-weight: 700; }
+
+    .page-grid { max-width: 1080px; margin: 1.6rem auto 0; padding: 0 1.25rem; display: grid; grid-template-columns: 220px 1fr; gap: 1.6rem; align-items: start; }
+    @media (max-width: 860px) { .page-grid { grid-template-columns: 1fr; } }
+
+    .toc-rail { position: sticky; top: 4.2rem; background: var(--sheet); border: 1px solid var(--rule); padding: 1.1rem; }
+    @media (max-width: 860px) { .toc-rail { position: static; } }
+    .toc-title { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.09em; color: var(--olive); font-weight: 700; border-bottom: 1px solid var(--rule); padding-bottom: 0.45rem; margin-bottom: 0.75rem; }
+    .toc-list { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+    .toc-list a { text-decoration: none; color: var(--muted); font-size: 0.84rem; display: flex; gap: 0.5rem; padding: 0.25rem 0.35rem; border-left: 2px solid transparent; }
+    .toc-list a:hover { color: var(--forest); border-left-color: var(--pollen); background: var(--paper); }
+    .toc-num { font-family: Georgia, serif; font-weight: 700; color: var(--olive); }
+
+    .voucher-stamp { margin-top: 1rem; padding-top: 0.85rem; border-top: 1px dashed var(--rule); font-size: 0.76rem; color: var(--muted); }
+    .voucher-stamp strong { display: block; color: var(--forest); margin-bottom: 0.2rem; }
+
+    .monograph-col { display: flex; flex-direction: column; gap: 1.5rem; }
+
+    .sheet { background: var(--sheet); border: 1px solid var(--rule); padding: 1.75rem; position: relative; }
+    .sheet::before { content: ""; position: absolute; inset: 6px; border: 1px solid rgba(207, 199, 178, 0.55); pointer-events: none; }
+    .sheet-inner { position: relative; z-index: 1; }
+    @media (max-width: 600px) { .sheet { padding: 1.25rem; } }
+
+    .folio-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--olive); font-weight: 700; border-bottom: 1px solid var(--rule); padding-bottom: 0.55rem; margin-bottom: 1.1rem; }
+    .hero-title { font-size: clamp(1.62rem, 3.4vw, 2.22rem); line-height: 1.22; color: var(--forest); margin-bottom: 0.75rem; }
+    .hero-sub { color: var(--muted); font-size: 0.96rem; margin-bottom: 1.15rem; }
+
+    .citation-box { background: var(--paper); border: 1px solid var(--rule); border-left: 4px solid var(--pollen); padding: 0.9rem 1rem; font-size: 0.83rem; margin-bottom: 1.25rem; }
+    .citation-box p { margin-bottom: 0.6rem; }
+    .btn-copy { background: var(--forest); color: #ffffff; border: none; padding: 0.42rem 0.9rem; font-size: 0.79rem; font-weight: 700; cursor: pointer; }
+    .btn-copy:hover { background: #16331e; }
+
+    .kpi-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.75rem; }
+    @media (max-width: 680px) { .kpi-strip { grid-template-columns: repeat(2, 1fr); } }
+    .kpi-box { background: var(--paper); border: 1px solid var(--rule); padding: 0.75rem 0.85rem; }
+    .kpi-val { display: block; font-family: Georgia, serif; font-size: 1.2rem; font-weight: 700; color: var(--forest); line-height: 1.2; }
+    .kpi-lbl { font-size: 0.75rem; color: var(--muted); }
+
+    .sec-head { display: flex; align-items: baseline; gap: 0.65rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.5rem; margin-bottom: 1rem; }
+    .sec-num { font-family: Georgia, serif; font-size: 1.05rem; font-weight: 700; color: var(--pollen); }
+    .sec-head h2 { font-size: 1.38rem; color: var(--forest); }
+
+    .method-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 1.25rem; }
+    @media (max-width: 720px) { .method-grid { grid-template-columns: 1fr; } }
+    .note-box { background: var(--forest-soft); border: 1px solid #bfd1bf; padding: 1rem; font-size: 0.89rem; }
+    .note-box h3 { font-size: 1rem; color: var(--forest); margin-bottom: 0.45rem; }
+    .method-ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.7rem; font-size: 0.9rem; }
+    .method-ul li { padding: 0.55rem 0.8rem; background: var(--paper); border: 1px solid var(--rule); border-left: 3px solid var(--olive); }
+
+    .sim-grid { display: grid; grid-template-columns: 1.35fr 0.95fr; gap: 1.2rem; align-items: start; }
+    @media (max-width: 760px) { .sim-grid { grid-template-columns: 1fr; } }
+    .canvas-wrap { border: 1px solid var(--forest); background: #0f1c13; overflow: hidden; }
+    canvas#glvCanvas { width: 100%; height: 320px; display: block; }
+
+    .sim-panel { background: var(--paper); border: 1px solid var(--rule); padding: 1rem; display: flex; flex-direction: column; gap: 0.9rem; }
+    .ctrl-label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; color: var(--forest); margin-bottom: 0.3rem; }
+    .sim-panel input[type="range"] { width: 100%; accent-color: var(--forest); cursor: pointer; }
+    .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .btn-preset { background: var(--sheet); border: 1px solid var(--forest); color: var(--forest); padding: 0.48rem 0.6rem; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .btn-preset.active { background: var(--forest); color: #ffffff; }
+
+    .readout-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.55rem; }
+    .readout-cell { background: var(--sheet); border: 1px solid var(--rule); padding: 0.55rem 0.65rem; }
+    .readout-cell span { display: block; font-size: 0.72rem; color: var(--muted); }
+    .readout-cell strong { font-family: Georgia, serif; font-size: 1.05rem; color: var(--forest); }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 1.15rem; }
+    @media (max-width: 700px) { .two-col { grid-template-columns: 1fr; } }
+    .box-botany { background: var(--paper); border: 1px solid var(--rule); padding: 1.05rem; font-size: 0.9rem; }
+    .box-botany h3 { font-size: 1.04rem; color: var(--forest); margin-bottom: 0.5rem; }
+    .box-botany ul { padding-left: 1.1rem; }
+    .box-botany li + li { margin-top: 0.42rem; }
+
+    .quiz-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; border-bottom: 1px solid var(--rule); padding-bottom: 0.55rem; margin-bottom: 1rem; }
+    .quiz-meta { display: flex; align-items: center; gap: 0.55rem; }
+    .score-pill { background: var(--forest-soft); color: var(--forest); border: 1px solid var(--olive); padding: 0.28rem 0.8rem; font-size: 0.82rem; font-weight: 700; }
+    .reset-btn { background: var(--paper); color: var(--ink); border: 1px solid var(--rule-strong); padding: 0.28rem 0.78rem; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    .reset-btn:hover { border-color: var(--forest); color: var(--forest); }
+
+    .q-card { background: var(--paper); border: 1px solid var(--rule); padding: 1rem; margin-bottom: 0.85rem; }
+    .q-text { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.65rem; }
+    .q-opts { display: flex; flex-direction: column; gap: 0.45rem; }
+    .q-opt { text-align: left; background: var(--sheet); border: 1px solid var(--rule-strong); padding: 0.62rem 0.85rem; font-size: 0.87rem; color: var(--ink); cursor: pointer; }
+    .q-opt:hover:not(:disabled) { border-color: var(--forest); background: var(--forest-soft); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: #e1f2e6; border-color: #266c3a; color: #164424; font-weight: 700; }
+    .q-opt.wrong { background: #fae8e8; border-color: #b53a3a; color: #741f1f; }
+    .q-exp { display: none; margin-top: 0.6rem; padding: 0.62rem 0.85rem; font-size: 0.83rem; }
+    .q-exp.is-correct { background: #e1f2e6; color: #164424; border-left: 3px solid #266c3a; }
+    .q-exp.is-wrong { background: #fae8e8; color: #741f1f; border-left: 3px solid #b53a3a; }
+
+    footer { text-align: center; font-size: 0.79rem; color: var(--muted); margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <span class="herbarium-id">Monograf Herbarium Modern &bull; Botani</span>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+    <aside class="toc-rail" aria-label="Daftar Isi Monograf">
+      <div class="toc-title">Alur Monograf</div>
+      <ol class="toc-list">
+        <li><a href="#hero"><span class="toc-num">01</span> Identitas Riset</a></li>
+        <li><a href="#metode"><span class="toc-num">02</span> Latar &amp; Metode</a></li>
+        <li><a href="#interaktif"><span class="toc-num">03</span> Simulator Sinyal Ca<sup>2+</sup></a></li>
+        <li><a href="#kesimpulan"><span class="toc-num">04</span> Kesimpulan &amp; Manfaat</a></li>
+        <li><a href="#kuis"><span class="toc-num">05</span> Kuis Pemahaman</a></li>
+      </ol>
+      <div class="voucher-stamp">
+        <strong>Rujukan Utama</strong>
+        <em>Nature Communications</em>, 14, 6236 (2023)<br />
+        Model: <em>Arabidopsis thaliana</em> (GCaMP3)
+      </div>
+    </aside>
+
+    <main class="monograph-col">
+      <section class="sheet" id="hero">
+        <div class="sheet-inner">
+          <div class="folio-meta">
+            <span>Lembar 01 &bull; Komunikasi Kimia &amp; Sinyal Tumbuhan</span>
+            <span>Nature Communications (2023)</span>
+          </div>
+          <h1 class="hero-title">Bagaimana Tumbuhan "Mencium" Bahaya Tetangganya Lewat Stomata dan Gelombang Kalsium</h1>
+          <p class="hero-sub">Pencitraan fluoresensi <em>real-time</em> merekam detik-detik daun <em>Arabidopsis</em> menerima senyawa volatil dari tanaman yang dimakan ulat, lalu menyalakan gelombang sinyal kalsium (Ca<sup>2+</sup>) melalui sel penjaga stomata.</p>
+
+          <div class="citation-box">
+            <p id="citation-text">Aratani, Y., Uemura, T., Hagihara, T., Matsui, K. &amp; Toyota, M. (2023) 'Green leaf volatile sensory calcium transduction in Arabidopsis', Nature Communications, 14, 6236. https://doi.org/10.1038/s41467-023-41589-9</p>
+            <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <span class="kpi-val">GLVs</span>
+              <span class="kpi-lbl">(Z)-3-hexenal &amp; (E)-2-hexenal</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">Stomata</span>
+              <span class="kpi-lbl">Pintu masuk sinyal volatil</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">~1 menit</span>
+              <span class="kpi-lbl">Respons awal Ca<sup>2+</sup> sel penjaga</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">GCaMP3</span>
+              <span class="kpi-lbl">Biosensor fluoresen Ca<sup>2+</sup></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="metode">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2>Latar Belakang &amp; Metode Penelitian</h2>
+          </div>
+          <div class="method-grid">
+            <div>
+              <p>Tumbuhan yang dilukai serangga melepaskan aroma khas berupa <em>Green Leaf Volatiles</em> (GLVs). Meski telah lama diketahui mampu memicu pertahanan pada tumbuhan tetangga, cara jaringan daun menangkap senyawa udara tersebut dan mengubahnya menjadi sinyal intraseluler sebelumnya belum pernah divisualisasikan secara langsung.</p>
+              <ul class="method-ul">
+                <li><strong>Subjek:</strong> <em>Arabidopsis thaliana</em> transgenik pembawa sensor kalsium fluoresen (GCaMP3) sebagai penerima sinyal, dipasangkan dengan tanaman yang digigit ulat <em>Spodoptera litura</em>.</li>
+                <li><strong>Pencitraan Langsung:</strong> Mikroskop fluoresensi merekam nyala hijau Ca<sup>2+</sup> secara <em>real-time</em> di sel penjaga stomata, mesofil, dan epidermis.</li>
+                <li><strong>Uji Penutupan Stomata:</strong> Hormon asam absisat (ABA) diberikan untuk menutup stomata guna membuktikan jalur masuk GLVs.</li>
+              </ul>
+            </div>
+            <aside class="note-box">
+              <h3>Urutan Aktivasi Jaringan Daun</h3>
+              <p>Senyawa volatil <strong>(Z)-3-hexenal</strong> dan <strong>(E)-2-hexenal</strong> berdifusi masuk lewat pori stomata yang terbuka.</p>
+              <p style="margin-top:0.55rem;">Sel penjaga stomata menjadi sel pertama yang merespons dengan lonjakan Ca<sup>2+</sup>, kemudian sinyal merambat ke sel mesofil dan memicu ekspresi gen pertahanan terhadap herbivora.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="interaktif">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2>Simulator Stomata &amp; Gelombang Kalsium (GCaMP3)</h2>
+          </div>
+          <p style="font-size:0.87rem; color:var(--muted); margin-bottom:1rem;">Atur bukaan stomata (normal vs ditutup ABA) dan intensitas pelepasan senyawa volatil (GLVs) dari tanaman tetangga untuk mengamati respons fluoresensi Ca<sup>2+</sup> pada daun penerima.</p>
+
+          <div class="sim-grid">
+            <div class="canvas-wrap">
+              <canvas id="glvCanvas" width="560" height="320"></canvas>
+            </div>
+            <div class="sim-panel">
+              <div>
+                <div style="font-size:0.78rem; font-weight:700; color:var(--forest); text-transform:uppercase; margin-bottom:0.4rem;">Kondisi Stomata Penerima</div>
+                <div class="btn-row">
+                  <button class="btn-preset active" type="button" data-stomata="open">Terbuka (Normal)</button>
+                  <button class="btn-preset" type="button" data-stomata="closed">Tertutup (ABA)</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="ctrl-label" for="glvSlider">
+                  <span>Konsentrasi GLVs Udara</span>
+                  <span id="glvVal">80% (Serangan Ulat)</span>
+                </label>
+                <input type="range" id="glvSlider" min="0" max="100" step="10" value="80" />
+              </div>
+
+              <div class="readout-grid">
+                <div class="readout-cell">
+                  <span>Intensitas Ca<sup>2+</sup></span>
+                  <strong id="outCa">Kuat (80%)</strong>
+                </div>
+                <div class="readout-cell">
+                  <span>Gen Pertahanan</span>
+                  <strong id="outDef">Aktif</strong>
+                </div>
+              </div>
+
+              <p id="simCaption" style="font-size:0.79rem; color:var(--muted); line-height:1.45;">Stomata terbuka memungkinkan (Z)-3-hexenal masuk ke ruang antar sel, memicu gelombang fluoresensi Ca2+ dari sel penjaga ke mesofil.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="kesimpulan">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">04</span>
+            <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+          </div>
+          <div class="two-col">
+            <div class="box-botany">
+              <h3>Kesimpulan Penelitian</h3>
+              <p>Tumbuhan menangkap senyawa volatil peringatan bahaya dari tetangganya melalui stomata, lalu mengubahnya menjadi gelombang sinyal kalsium (Ca<sup>2+</sup>) yang menyebar cepat dari sel penjaga ke sel mesofil untuk menyalakan pertahanan terhadap herbivora.</p>
+            </div>
+            <div class="box-botany">
+              <h3>Manfaat Praktis</h3>
+              <ul>
+                <li><strong>Pertanian Rendah Pestisida:</strong> Pemanfaatan GLVs untuk memicu kesiagaan imun tanaman secara alami sebelum serangan hama meluas.</li>
+                <li><strong>Pemuliaan Tanaman:</strong> Dasar pengembangan kultivar dengan sistem deteksi dini herbivora yang lebih efektif.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="kuis">
+        <div class="sheet-inner">
+          <div class="quiz-head">
+            <div style="display:flex; align-items:baseline; gap:0.65rem;">
+              <span class="sec-num">05</span>
+              <h2 class="serif" style="color:var(--forest); font-size:1.38rem;">Kuis Singkat Pemahaman</h2>
+            </div>
+            <div class="quiz-meta">
+              <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+              <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+            </div>
+          </div>
+          <div id="quiz-container"></div>
+        </div>
+      </section>
+
+      <footer>
+        BioSci Brief &bull; Monograf Herbarium Modern &bull; Sumber: Aratani et al., Nature Communications (2023)
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () { copyCitBtn.textContent = "Salin Sitasi Harvard"; }, 2000);
+      });
+    });
+
+    const canvas = document.getElementById("glvCanvas");
+    const ctx = canvas.getContext("2d");
+    const stBtns = document.querySelectorAll("[data-stomata]");
+    const glvSlider = document.getElementById("glvSlider");
+    const glvVal = document.getElementById("glvVal");
+    const outCa = document.getElementById("outCa");
+    const outDef = document.getElementById("outDef");
+    const simCaption = document.getElementById("simCaption");
+
+    let stomataOpen = true;
+    let tick = 0;
+    const glvParticles = [];
+    for (let i = 0; i < 24; i++) {
+      glvParticles.push({ x: Math.random() * 560, y: 20 + Math.random() * 80, vx: 0.6 + Math.random() * 0.6, vy: 0.7 + Math.random() * 0.5 });
+    }
+
+    function updateMeta() {
+      const glv = Number(glvSlider.value);
+      glvVal.textContent = glv + "%" + (glv >= 60 ? " (Serangan Ulat)" : glv > 0 ? " (Luka Ringan)" : " (Aman)");
+      const effectiveCa = stomataOpen ? glv : Math.round(glv * 0.12);
+
+      if (effectiveCa >= 50) {
+        outCa.textContent = "Kuat (" + effectiveCa + "%)";
+        outDef.textContent = "Aktif";
+        simCaption.textContent = "Stomata terbuka memungkinkan (Z)-3-hexenal masuk ke ruang antar sel, memicu gelombang fluoresensi Ca2+ dari sel penjaga ke mesofil.";
+      } else if (effectiveCa > 10) {
+        outCa.textContent = "Lemah (" + effectiveCa + "%)";
+        outDef.textContent = "Parsial";
+        simCaption.textContent = stomataOpen
+          ? "Konsentrasi GLVs rendah hanya memicu respons kalsium ringan di sekitar sel penjaga."
+          : "Stomata tertutup akibat perlakuan ABA menghalangi masuknya GLVs, sehingga gelombang Ca2+ tertekan drastis.";
+      } else {
+        outCa.textContent = "Nol (" + effectiveCa + "%)";
+        outDef.textContent = "Siaga / Diam";
+        simCaption.textContent = stomataOpen
+          ? "Tidak ada pelepasan senyawa volatil dari tanaman tetangga; daun tetap dalam kondisi tenang."
+          : "Stomata tertutup rapat oleh ABA memblokir jalur masuk senyawa volatil.";
+      }
+    }
+
+    stBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        stBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        stomataOpen = btn.dataset.stomata === "open";
+        updateMeta();
+      });
+    });
+    glvSlider.addEventListener("input", updateMeta);
+
+    function drawGLV() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const glv = Number(glvSlider.value) / 100;
+      const caStrength = stomataOpen ? glv : glv * 0.12;
+      tick += 0.05;
+
+      ctx.fillStyle = "#0e1a12";
+      ctx.fillRect(0, 0, w, h);
+
+      // Lapisan Epidermis (tengah)
+      ctx.fillStyle = "#1f3d28";
+      ctx.fillRect(0, 122, w, 34);
+
+      // Pori Stomata di tengah (x = 280)
+      const poreW = stomataOpen ? 28 : 4;
+      ctx.fillStyle = "#0e1a12";
+      ctx.fillRect(280 - poreW / 2, 120, poreW, 38);
+
+      // Sel Penjaga (Guard Cells) menyala hijau neon GCaMP3 sesuai caStrength
+      const guardGlow = Math.round(80 + caStrength * 175);
+      ctx.fillStyle = "rgb(40, " + guardGlow + ", 90)";
+      ctx.strokeStyle = "#d9f99d";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.ellipse(280 - poreW / 2 - 14, 139, 14, 18, 0, 0, Math.PI * 2);
+      ctx.ellipse(280 + poreW / 2 + 14, 139, 14, 18, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Sel-sel Mesofil di bawah epidermis
+      for (let row = 0; row < 2; row++) {
+        for (let col = 0; col < 7; col++) {
+          const cx = 64 + col * 72;
+          const cy = 198 + row * 58;
+          const dist = Math.hypot(cx - 280, cy - 140);
+          const wavePulse = Math.max(0, Math.sin(tick - dist * 0.025)) * caStrength;
+          const gVal = Math.round(65 + wavePulse * 185);
+          ctx.fillStyle = "rgb(28, " + gVal + ", 65)";
+          ctx.strokeStyle = "rgba(187, 247, 208, 0.35)";
+          ctx.lineWidth = 1.4;
+          ctx.beginPath();
+          ctx.roundRect(cx - 26, cy - 20, 52, 40, 12);
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+
+      // Partikel GLVs (kuning serbuk sari) melayang di udara atas & masuk lewat stomata
+      const activeCount = Math.round(glv * glvParticles.length);
+      for (let i = 0; i < activeCount; i++) {
+        const pt = glvParticles[i];
+        pt.y += pt.vy;
+        pt.x += Math.sin(tick + i) * 0.6;
+        if (pt.y > 118) {
+          if (stomataOpen && Math.abs(pt.x - 280) < 24) {
+            if (pt.y > 200) { pt.y = 24; pt.x = 220 + Math.random() * 120; }
+          } else {
+            pt.y = 24;
+            pt.x = 60 + Math.random() * 440;
+          }
+        }
+        ctx.fillStyle = "#facc15";
+        ctx.beginPath();
+        ctx.arc(pt.x, pt.y, 3.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Label
+      ctx.fillStyle = "#f7f3e8";
+      ctx.font = "bold 12px Georgia, serif";
+      ctx.fillText("PENCITRAAN FLUORESENSI GCaMP3 (SINYAL Ca2+)", 16, 24);
+      ctx.fillStyle = "#facc15";
+      ctx.font = "10.5px -apple-system, sans-serif";
+      ctx.fillText("● Senyawa Volatil GLVs di Udara", 16, 44);
+      ctx.fillStyle = "#bbf7d0";
+      ctx.fillText("Sel Penjaga Stomata (" + (stomataOpen ? "Terbuka" : "Tertutup ABA") + ")", 325, 114);
+      ctx.fillText("Jaringan Mesofil Daun (Gelombang Kalsium)", 16, 304);
+
+      requestAnimationFrame(drawGLV);
+    }
+
+    updateMeta();
+    drawGLV();
+
+    const QUIZ_DATA = [
+      {
+        q: "1. Struktur anatomi daun manakah yang menjadi pintu masuk utama senyawa volatil daun hijau (GLVs) pada Arabidopsis?",
+        options: [
+          "Stomata (sel penjaga)",
+          "Rambut akar di dalam tanah",
+          "Pembuluh floem pada batang kayu"
+        ],
+        correct: 0,
+        okExp: "Benar. Senyawa volatil masuk melalui pori stomata dan pertama kali memicu lonjakan Ca2+ pada sel penjaga stomata.",
+        errExp: "Kurang tepat. Studi Aratani et al. (2023) membuktikan stomata merupakan pintu masuk utama sinyal GLVs."
+      },
+      {
+        q: "2. Dua senyawa volatil utama apa yang terbukti paling kuat memicu gelombang sinyal kalsium pada tanaman penerima?",
+        options: [
+          "Oksigen murni dan gas nitrogen",
+          "(Z)-3-hexenal dan (E)-2-hexenal",
+          "Asam klorida dan amonia"
+        ],
+        correct: 1,
+        okExp: "Benar. (Z)-3-hexenal dan (E)-2-hexenal merupakan senyawa GLVs utama yang memicu sinyal Ca2+ cepat.",
+        errExp: "Kurang tepat. Senyawa aktif utamanya adalah (Z)-3-hexenal dan (E)-2-hexenal."
+      },
+      {
+        q: "3. Apa yang terjadi pada respons sinyal Ca2+ ketika stomata daun ditutup menggunakan hormon asam absisat (ABA)?",
+        options: [
+          "Respons sinyal Ca2+ meningkat sepuluh kali lipat",
+          "Respons sinyal Ca2+ menurun drastis karena senyawa volatil terhalang masuk",
+          "Daun langsung berubah menjadi bunga"
+        ],
+        correct: 1,
+        okExp: "Benar. Penutupan stomata oleh ABA menekan lonjakan Ca2+ secara drastis, membuktikan peran stomata sebagai jalur masuk sinyal.",
+        errExp: "Kurang tepat. Penutupan stomata dengan ABA menghambat masuknya GLVs sehingga respons Ca2+ menurun tajam."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+          optsWrap.appendChild(btn);
+        });
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
