@@ -1,0 +1,1062 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Obelisk: Kelas Baru RNA Sirkuler Penghuni Mikrobioma Manusia (Cell, 2024)</title>
+  <meta name="description" content="Penelitian Zheludev et al. (2024) di Cell menemukan 29.959 sekuens Obelisk, elemen RNA sirkuler ~1 kb penyandi protein Oblin yang hidup di mikrobioma mulut dan usus manusia." />
+  <meta name="category" content="Mikrobiologi" />
+  <meta name="date" content="2026-12-08" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-panel: #0e1628;
+      --bg-card: #131f38;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --neon: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 14% 10%, rgba(34, 211, 238, 0.08), transparent 36%),
+        radial-gradient(circle at 86% 22%, rgba(167, 139, 250, 0.08), transparent 38%);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.78rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .back-link:hover { color: var(--neon); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.83rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 0;
+    }
+
+    /* Hero Dark Microscope Lab */
+    .hero {
+      background: var(--bg-panel);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: var(--radius);
+      padding: 1.9rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 0 36px rgba(34, 211, 238, 0.06);
+    }
+
+    .lab-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--neon);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.58rem, 3.4vw, 2.28rem);
+      line-height: 1.22;
+      color: #f8fafc;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-lead {
+      color: var(--muted);
+      font-size: 0.97rem;
+      max-width: 810px;
+      margin-bottom: 1.25rem;
+    }
+
+    .citation-box {
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--violet);
+      border-radius: 0 12px 12px 0;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.35rem;
+      font-size: 0.83rem;
+      color: #cbd5e1;
+    }
+
+    .citation-box p { margin-bottom: 0.65rem; }
+
+    .btn-copy {
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      padding: 0.42rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: rgba(34, 211, 238, 0.25); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+    }
+
+    @media (max-width: 760px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 1.35rem; }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem;
+    }
+
+    .kpi-val {
+      display: block;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--cyan);
+      line-height: 1.2;
+      margin-bottom: 0.2rem;
+    }
+
+    .kpi-card:nth-child(2) .kpi-val { color: var(--violet); }
+    .kpi-card:nth-child(3) .kpi-val { color: var(--neon); }
+    .kpi-card:nth-child(4) .kpi-val { color: var(--warn); }
+
+    .kpi-label {
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    /* Section Panels */
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .sec-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--violet);
+      margin-bottom: 0.25rem;
+    }
+
+    .panel h2 {
+      font-size: 1.42rem;
+      color: #f8fafc;
+      margin-bottom: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.3rem;
+    }
+
+    @media (max-width: 760px) {
+      .method-grid { grid-template-columns: 1fr; }
+    }
+
+    .method-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      font-size: 0.9rem;
+    }
+
+    .method-card h3 {
+      font-size: 1rem;
+      color: var(--cyan);
+      margin-bottom: 0.55rem;
+    }
+
+    .method-card ul {
+      padding-left: 1.15rem;
+      color: #cbd5e1;
+    }
+
+    .method-card li + li { margin-top: 0.45rem; }
+
+    /* Interactive Microscope & Petri Dish Lab */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    .scope-frame {
+      background: #04070e;
+      border: 1.5px solid rgba(34, 211, 238, 0.35);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: inset 0 0 28px rgba(34, 211, 238, 0.08);
+    }
+
+    .scope-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0.9rem;
+      background: rgba(19, 31, 56, 0.85);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    canvas#obeliskCanvas {
+      width: 100%;
+      height: 335px;
+      display: block;
+    }
+
+    .petri-console {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .niche-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .niche-btn {
+      background: rgba(7, 11, 20, 0.75);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.54rem 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .niche-btn.active {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .slider-block label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+    }
+
+    .slider-block input[type="range"] {
+      width: 100%;
+      accent-color: var(--neon);
+      cursor: pointer;
+    }
+
+    .toggle-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+
+    .petri-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem;
+    }
+
+    canvas#petriCanvas {
+      width: 126px;
+      height: 126px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(52, 211, 153, 0.5);
+      background: #050c12;
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.14);
+    }
+
+    .petri-stats {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+
+    .petri-stats strong {
+      color: var(--neon);
+      font-size: 0.94rem;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.35rem;
+      font-size: 0.86rem;
+    }
+
+    .compare-table th, .compare-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compare-table th {
+      background: var(--bg-card);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Practical */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .info-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .info-box h3 {
+      color: var(--neon);
+      font-size: 1.02rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .info-box ul {
+      padding-left: 1.15rem;
+      color: #cbd5e1;
+    }
+
+    .info-box li + li { margin-top: 0.45rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-head h2 { border: none; margin: 0; padding: 0; }
+    .quiz-meta { display: flex; align-items: center; gap: 0.6rem; }
+
+    .score-pill {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--neon);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.32rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #f8fafc;
+      margin-bottom: 0.7rem;
+    }
+
+    .q-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .q-opt {
+      text-align: left;
+      background: rgba(7, 11, 20, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.68rem 0.9rem;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--cyan); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: rgba(16, 185, 129, 0.18); border-color: #34d399; color: #a7f3d0; font-weight: 700; }
+    .q-opt.wrong { background: rgba(248, 113, 113, 0.16); border-color: #f87171; color: #fecaca; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    .q-exp.is-correct { background: rgba(16, 185, 129, 0.14); color: #a7f3d0; border-left: 3px solid #34d399; }
+    .q-exp.is-wrong { background: rgba(248, 113, 113, 0.14); color: #fecaca; border-left: 3px solid #f87171; }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <div class="nav-links">
+        <a href="#latar">Latar &amp; Metode</a>
+        <a href="#simulasi">Lab Mikroskop</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="lab-badge">Dark Microscope Lab &bull; Mikrobiologi &amp; Metatranskriptomik</div>
+      <h1>Obelisk: Kelas Baru Elemen RNA Sirkuler Penghuni Mikrobioma Mulut dan Usus Manusia</h1>
+      <p class="hero-lead">Penapisan 5,4 juta dataset RNA publik mengungkap 29.959 sekuens entitas mirip viroid berbentuk batang (~1 kb) yang menyandi protein baru bernama Oblin dan menghuni bakteri mulut <em>Streptococcus sanguinis</em>.</p>
+
+      <div class="citation-box">
+        <p id="citation-text">Zheludev, I.N., Edgar, R.C., Lopez-Galiano, M.J., de la Peña, M., Babaian, A., Bhatt, A.S. &amp; Fire, A.Z. (2024) 'Viroid-like colonists of human microbiomes', Cell, 187(23), pp. 6521–6536.e18. https://doi.org/10.1016/j.cell.2024.09.033</p>
+        <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-val">29.959</span>
+          <span class="kpi-label">Sekuens Obelisk teridentifikasi</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">~1.000 nt</span>
+          <span class="kpi-label">Genom RNA sirkuler berbentuk batang</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">~50%</span>
+          <span class="kpi-label">Prevalensi pada sampel mulut</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">~7%</span>
+          <span class="kpi-label">Prevalensi pada sampel usus</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel" id="latar">
+      <div class="sec-tag">Bagian 01 &bull; Latar Belakang &amp; Desain Riset</div>
+      <h2>Bagaimana Entitas Sub-Virus Baru Ini Ditemukan?</h2>
+      <div class="method-grid">
+        <div class="method-card">
+          <h3>Masalah Riset &amp; Subjek</h3>
+          <p style="color:#cbd5e1; margin-bottom:0.65rem;">Viroid adalah lingkaran RNA telanjang kecil tanpa kapsid protein yang selama ini dikenal menginfeksi tumbuhan. Tim Stanford University dan University of Valencia meneliti apakah elemen RNA sirkuler serupa juga menghuni mikrobioma tubuh manusia.</p>
+          <p style="color:#cbd5e1;">Penapisan skala besar menemukan kelas baru bernama <strong>Obelisk</strong>—dinamai demikian karena lipatan RNA-nya memanjang menyerupai tugu obelisk—yang ternyata membawa gen penyandi superfamili protein baru bernama <strong>Oblin</strong>.</p>
+        </div>
+        <div class="method-card">
+          <h3>Metode Penelitian</h3>
+          <ul>
+            <li><strong>Penapisan 5,4 Juta Dataset:</strong> Pencarian komputasional RNA sirkuler terlipat batang pada repositori metatranskriptom publik global.</li>
+            <li><strong>Analisis Kohort Manusia:</strong> Pemetaan distribusi dan ketahanan jangka panjang Obelisk pada data mikrobioma rongga mulut serta tinja manusia.</li>
+            <li><strong>Validasi Inang Bakteri:</strong> Konfirmasi eksperimental pada kultur <em>Streptococcus sanguinis</em> galur SK36 yang membawa <em>Obelisk-S.s</em> (1.137 nukleotida).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="simulasi">
+      <div class="sec-tag">Bagian 02 &bull; Panel Eksperimen Fluoresen</div>
+      <h2>Simulasi Struktur RNA Obelisk &amp; Cawan Kultur <em>Streptococcus sanguinis</em></h2>
+
+      <div class="lab-grid">
+        <div class="scope-frame">
+          <div class="scope-bar">
+            <span id="scope-title">FLUORESCENCE VIEW: OBELISK-S.s (1.137 nt) DI S. SANGUINIS</span>
+            <span id="scope-status">LIPATAN BATANG STABIL</span>
+          </div>
+          <canvas id="obeliskCanvas" width="600" height="335"></canvas>
+        </div>
+
+        <div class="petri-console">
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--cyan); text-transform:uppercase; margin-bottom:0.45rem;">Pilih Kohort Mikrobioma Manusia</div>
+            <div class="niche-group">
+              <button class="niche-btn active" type="button" data-niche="oral">Rongga Mulut (~50%)</button>
+              <button class="niche-btn" type="button" data-niche="gut">Saluran Usus (~7%)</button>
+            </div>
+          </div>
+
+          <div class="slider-block">
+            <label for="foldSlider">
+              <span>Stabilitas Pasangan Basa Batang</span>
+              <span id="foldVal">95% (Rapat)</span>
+            </label>
+            <input type="range" id="foldSlider" min="30" max="100" step="5" value="95" />
+          </div>
+
+          <label class="toggle-box" for="oblinToggle">
+            <span>Tampilkan Ekspresi Protein Oblin-1</span>
+            <input type="checkbox" id="oblinToggle" checked />
+          </label>
+
+          <label class="toggle-box" for="riboToggle">
+            <span>Aktifkan Ribozim Hammerhead (HHR)</span>
+            <input type="checkbox" id="riboToggle" />
+          </label>
+
+          <div class="petri-wrap">
+            <canvas id="petriCanvas" width="126" height="126"></canvas>
+            <div class="petri-stats">
+              <div>Koloni <em>S. sanguinis</em> + Obelisk: <strong id="outPrev">50%</strong></div>
+              <div>Pertumbuhan Kultur Inang: <strong id="outGrowth">Normal</strong></div>
+              <div id="petriNote" style="font-size:0.75rem; line-height:1.4;">Pada rongga mulut, sekitar 50% sampel membawa Obelisk. Koloni dengan maupun tanpa Obelisk tetap tumbuh normal di cawan.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Karakteristik</th>
+            <th>Obelisk (Zheludev et al., 2024)</th>
+            <th>Viroid Klasik Tumbuhan</th>
+            <th>Virus RNA Standar</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ukuran &amp; Bentuk Genom</strong></td>
+            <td>~1.000 nt, RNA sirkuler terlipat batang</td>
+            <td>~250–400 nt, RNA sirkuler batang/bercabang</td>
+            <td>Umumnya &gt;3.000 nt, linear atau tersegmentasi</td>
+          </tr>
+          <tr>
+            <td><strong>Menyandi Protein?</strong></td>
+            <td>Ya (superfamili protein <strong>Oblin</strong>)</td>
+            <td>Tidak menyandi protein</td>
+            <td>Ya (kapsid, polimerase, protein struktural)</td>
+          </tr>
+          <tr>
+            <td><strong>Inang Terkonfirmasi</strong></td>
+            <td>Bakteri mulut (<em>Streptococcus sanguinis</em>)</td>
+            <td>Tumbuhan berpembuluh</td>
+            <td>Eukariota, bakteri (fag), arkea</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="kesimpulan">
+      <div class="sec-tag">Bagian 03 &bull; Sintesis &amp; Aplikasi</div>
+      <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+      <div class="two-col">
+        <div class="info-box">
+          <h3>Kesimpulan Riset</h3>
+          <p style="color:#cbd5e1;">Obelisk mewakili kelas elemen genetik RNA sirkuler baru berukuran ~1 kb yang menyandi protein Oblin dan tersebar luas pada mikrobioma mulut serta usus manusia. Konfirmasi inang pada <em>Streptococcus sanguinis</em> membuktikan keberadaan elemen mirip viroid di dalam bakteri komensal tubuh manusia.</p>
+        </div>
+        <div class="info-box">
+          <h3>Manfaat Praktis</h3>
+          <ul>
+            <li><strong>Ekologi Mikrobioma:</strong> Membuka kajian peran elemen RNA sub-virus terhadap keseimbangan bakteri mulut dan saluran cerna.</li>
+            <li><strong>Alat Deteksi Bioinformatika:</strong> Metode pencarian RNA sirkuler dapat dipakai menapis elemen genetik tak dikenal pada sampel klinis dan lingkungan.</li>
+            <li><strong>Biologi Evolusi RNA:</strong> Menjadi model unik antara viroid non-penyandi dan virus penyandi protein.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="kuis">
+      <div class="quiz-head">
+        <h2>Kuis Singkat Pemahaman</h2>
+        <div class="quiz-meta">
+          <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+          <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer>
+      BioSci Brief &bull; Dark Microscope Lab &bull; Sumber: Zheludev et al., Cell (2024)
+    </footer>
+  </main>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Simulasi Mikroskop Fluoresen Obelisk & Cawan Kultur S. sanguinis
+    const obCanvas = document.getElementById("obeliskCanvas");
+    const ctx = obCanvas.getContext("2d");
+    const petriCanvas = document.getElementById("petriCanvas");
+    const pCtx = petriCanvas.getContext("2d");
+
+    const nicheBtns = document.querySelectorAll(".niche-btn");
+    const foldSlider = document.getElementById("foldSlider");
+    const foldVal = document.getElementById("foldVal");
+    const oblinToggle = document.getElementById("oblinToggle");
+    const riboToggle = document.getElementById("riboToggle");
+    const scopeTitle = document.getElementById("scope-title");
+    const scopeStatus = document.getElementById("scope-status");
+    const outPrev = document.getElementById("outPrev");
+    const petriNote = document.getElementById("petriNote");
+
+    let curNiche = "oral";
+    let tick = 0;
+
+    // 40 koloni S. sanguinis pada cawan petri
+    const colonies = [];
+    for (let i = 0; i < 40; i++) {
+      const angle = (i * 2.39996) % (Math.PI * 2);
+      const radius = 10 + Math.sqrt(i / 40) * 44;
+      colonies.push({
+        x: 63 + Math.cos(angle) * radius,
+        y: 63 + Math.sin(angle) * radius,
+        r: 2.6 + (i % 3) * 0.65
+      });
+    }
+
+    // Partikel protein Oblin-1 yang disintesis di dalam sel bakteri
+    const oblins = [];
+    for (let i = 0; i < 16; i++) {
+      oblins.push({
+        x: 110 + Math.random() * 380,
+        y: 85 + Math.random() * 160,
+        vx: (Math.random() - 0.5) * 1.2,
+        vy: (Math.random() - 0.5) * 1.2
+      });
+    }
+
+    function updateUI() {
+      const fold = Number(foldSlider.value);
+      foldVal.textContent = fold + "%" + (fold >= 80 ? " (Rapat)" : fold >= 55 ? " (Longgar)" : " (Terbuka)");
+
+      if (curNiche === "oral") {
+        scopeTitle.textContent = "FLUORESCENCE VIEW: OBELISK-S.s (1.137 nt) DI S. SANGUINIS";
+        outPrev.textContent = "~50%";
+        petriNote.textContent = "Pada sampel rongga mulut, sekitar 50% membawa Obelisk. Koloni S. sanguinis dengan (cyan) maupun tanpa (hijau) Obelisk tetap tumbuh normal.";
+      } else {
+        scopeTitle.textContent = "FLUORESCENCE VIEW: OBELISK MIKROBIOMA USUS (~1 kb)";
+        outPrev.textContent = "~7%";
+        petriNote.textContent = "Pada sampel tinja/usus, Obelisk terdeteksi pada sekitar 7% donor manusia dengan komposisi sekuens yang berbeda dari rongga mulut.";
+      }
+
+      if (riboToggle.checked) {
+        scopeStatus.textContent = "RIBOZIM HHR AKTIF (PEMOTONGAN DIRI)";
+        scopeStatus.style.color = "#fbbf24";
+      } else if (fold >= 80) {
+        scopeStatus.textContent = "LIPATAN BATANG STABIL";
+        scopeStatus.style.color = "#34d399";
+      } else {
+        scopeStatus.textContent = "STRUKTUR LINGKARAN TERBUKA";
+        scopeStatus.style.color = "#22d3ee";
+      }
+
+      drawPetri();
+    }
+
+    function drawPetri() {
+      pCtx.clearRect(0, 0, 126, 126);
+      const grad = pCtx.createRadialGradient(63, 63, 6, 63, 63, 62);
+      grad.addColorStop(0, "#0b1a24");
+      grad.addColorStop(1, "#040910");
+      pCtx.fillStyle = grad;
+      pCtx.beginPath();
+      pCtx.arc(63, 63, 61, 0, Math.PI * 2);
+      pCtx.fill();
+
+      const ratio = curNiche === "oral" ? 0.5 : 0.075;
+      const positiveCount = Math.max(3, Math.round(colonies.length * ratio));
+
+      colonies.forEach(function (c, idx) {
+        const hasObelisk = idx < positiveCount;
+        pCtx.beginPath();
+        pCtx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        if (hasObelisk) {
+          pCtx.fillStyle = "#22d3ee";
+          pCtx.shadowColor = "#22d3ee";
+          pCtx.shadowBlur = 7;
+        } else {
+          pCtx.fillStyle = "#34d399";
+          pCtx.shadowBlur = 0;
+        }
+        pCtx.fill();
+      });
+      pCtx.shadowBlur = 0;
+    }
+
+    function drawObeliskScope() {
+      const w = obCanvas.width;
+      const h = obCanvas.height;
+      const fold = Number(foldSlider.value) / 100;
+      const showOblin = oblinToggle.checked;
+      const hasRibo = riboToggle.checked;
+      tick += 0.045;
+
+      // Latar gelap mikroskop
+      ctx.fillStyle = "#050912";
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid koordinat
+      ctx.strokeStyle = "rgba(34, 211, 238, 0.05)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 30) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 30) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      // Dinding sel bakteri inang (Streptococcus sanguinis berbentuk kokus/oval)
+      ctx.fillStyle = "rgba(19, 31, 56, 0.65)";
+      ctx.strokeStyle = "rgba(52, 211, 153, 0.48)";
+      ctx.lineWidth = 2.5;
+      ctx.beginPath();
+      ctx.roundRect(46, 54, w - 92, 224, 96);
+      ctx.fill();
+      ctx.stroke();
+
+      // Geometri RNA Sirkuler Obelisk (dari batang rapat hingga lingkaran longgar sesuai slider)
+      const cx = w / 2;
+      const cy = 166;
+      const rx = 115 + fold * 78;
+      const ry = 82 - fold * 64; // saat fold=1 -> ry=18 (bentuk batang ramping), saat fold=0.3 -> ry=63 (bulat)
+
+      // Pasangan basa internal (tangga hidrogen antar sisi untai batang)
+      const rungs = 14;
+      ctx.strokeStyle = "rgba(167, 139, 250, " + (0.2 + fold * 0.65).toFixed(2) + ")";
+      ctx.lineWidth = 2;
+      for (let i = 1; i < rungs; i++) {
+        const frac = -0.82 + (i / rungs) * 1.64;
+        const xPos = cx + frac * rx;
+        const ySpan = ry * Math.sqrt(Math.max(0.05, 1 - frac * frac));
+        ctx.beginPath();
+        ctx.moveTo(xPos, cy - ySpan + 2);
+        ctx.lineTo(xPos, cy + ySpan - 2);
+        ctx.stroke();
+      }
+
+      // Rangka RNA sirkuler Obelisk (cyan menyala)
+      ctx.strokeStyle = "#22d3ee";
+      ctx.lineWidth = 4.2;
+      ctx.shadowColor = "#22d3ee";
+      ctx.shadowBlur = 10;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      // Highlight regio penyandi gen Oblin-1 (ungu terang) di sepanjang batang atas
+      ctx.strokeStyle = "#a78bfa";
+      ctx.lineWidth = 6.5;
+      ctx.beginPath();
+      ctx.ellipse(cx, cy, rx, ry, 0, Math.PI * 1.15, Math.PI * 1.82);
+      ctx.stroke();
+
+      // Ribozim Hammerhead (HHR) pemotong diri di ujung kanan bila diaktifkan
+      if (hasRibo) {
+        const riboX = cx + rx - 6;
+        const riboY = cy;
+        ctx.fillStyle = "#fbbf24";
+        ctx.shadowColor = "#fbbf24";
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(riboX, riboY, 9 + Math.sin(tick * 3) * 2.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "bold 10px -apple-system, sans-serif";
+        ctx.fillText("HHR", riboX - 11, riboY - 15);
+      }
+
+      // Animasi molekul protein Oblin-1 di sitoplasma bakteri
+      if (showOblin) {
+        oblins.forEach(function (ob) {
+          ob.x += ob.vx;
+          ob.y += ob.vy;
+          if (ob.x < 95 || ob.x > w - 95) ob.vx *= -1;
+          if (ob.y < 80 || ob.y > 250) ob.vy *= -1;
+
+          ctx.fillStyle = "#c4b5fd";
+          ctx.beginPath();
+          ctx.arc(ob.x, ob.y, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.strokeStyle = "rgba(167, 139, 250, 0.5)";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.arc(ob.x, ob.y, 7, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+      }
+
+      // Label mikroskop
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 11.5px -apple-system, sans-serif";
+      ctx.fillText("SEL INANG BAKTERI (" + (curNiche === "oral" ? "Streptococcus sanguinis SK36" : "Bakteri Komensal Usus") + ")", 24, 32);
+
+      ctx.fillStyle = "#22d3ee";
+      ctx.font = "10.5px -apple-system, sans-serif";
+      ctx.fillText("— Rangka RNA Sirkuler (~1 kb)", 24, 312);
+      ctx.fillStyle = "#a78bfa";
+      ctx.fillText("— Regio Gen & Protein Oblin-1", 215, 312);
+      if (hasRibo) {
+        ctx.fillStyle = "#fbbf24";
+        ctx.fillText("● Ribozim HHR", 415, 312);
+      }
+
+      requestAnimationFrame(drawObeliskScope);
+    }
+
+    nicheBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        nicheBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        curNiche = btn.dataset.niche;
+        updateUI();
+      });
+    });
+
+    foldSlider.addEventListener("input", updateUI);
+    oblinToggle.addEventListener("change", updateUI);
+    riboToggle.addEventListener("change", updateUI);
+
+    updateUI();
+    drawObeliskScope();
+
+    // 3. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Apa perbedaan utama antara Obelisk dengan viroid tumbuhan klasik?",
+        options: [
+          "Obelisk menyandi superfamili protein baru bernama Oblin, sedangkan viroid klasik tidak menyandi protein",
+          "Obelisk memiliki genom DNA untai ganda yang sangat besar",
+          "Obelisk hanya bisa hidup di luar sel tanpa memerlukan inang mikroba"
+        ],
+        correct: 0,
+        okExp: "Benar. Meskipun sama-sama berupa RNA sirkuler terlipat batang, Obelisk berukuran ~1 kb dan menyandi protein Oblin.",
+        errExp: "Kurang tepat. Ciri khas Obelisk dibanding viroid klasik adalah keberadaannya sebagai RNA sirkuler ~1 kb yang menyandi superfamili protein baru (Oblin)."
+      },
+      {
+        q: "2. Spesies bakteri rongga mulut manakah yang terkonfirmasi menjadi inang alami bagi Obelisk-S.s (1.137 nukleotida) dalam penelitian Zheludev et al. (2024)?",
+        options: [
+          "Mycobacterium tuberculosis",
+          "Streptococcus sanguinis (galur SK36)",
+          "Vibrio cholerae"
+        ],
+        correct: 1,
+        okExp: "Benar. Bakteri komensal mulut Streptococcus sanguinis galur SK36 terkonfirmasi membawa Obelisk sepanjang 1.137 nukleotida.",
+        errExp: "Kurang tepat. Inang bakteri yang terkonfirmasi secara eksperimental dalam studi ini adalah Streptococcus sanguinis galur SK36."
+      },
+      {
+        q: "3. Bagaimana perbandingan prevalensi Obelisk pada sampel metatranskriptom rongga mulut dan usus manusia dalam kohort yang diteliti?",
+        options: [
+          "Sekitar 50% pada sampel rongga mulut dan sekitar 7% pada sampel usus (tinja)",
+          "100% pada sampel darah dan 0% pada sampel rongga mulut",
+          "Hanya ditemukan pada kurang dari 0,1% sampel manusia"
+        ],
+        correct: 0,
+        okExp: "Benar. Obelisk sangat umum di rongga mulut (~50% sampel) dan juga terdeteksi pada sekitar 7% sampel usus manusia.",
+        errExp: "Kurang tepat. Peneliti mendeteksi Obelisk pada sekitar 50% sampel rongga mulut dan sekitar 7% sampel tinja manusia."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
