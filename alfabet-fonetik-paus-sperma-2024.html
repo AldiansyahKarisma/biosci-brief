@@ -1,0 +1,1258 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Alfabet Fonetik Paus Sperma: Ritme, Tempo, Rubato &amp; Ornamentasi (Nature Communications, 2024)</title>
+  <meta name="description" content="Penelitian Sharma et al. (2024) di Nature Communications menganalisis 8.719 koda paus sperma dan mengungkap sistem vokal kombinatorial berbasis ritme, tempo, rubato, dan ornamentasi." />
+  <meta name="category" content="Zoologi" />
+  <meta name="date" content="2026-12-07" />
+  <style>
+    :root {
+      --bg: #f8f4ec;
+      --paper: #fffdf8;
+      --paper-warm: #efe7d6;
+      --ink: #221f1a;
+      --muted: #5b5346;
+      --forest: #244738;
+      --forest-soft: #e2eee7;
+      --terracotta: #b85027;
+      --terracotta-soft: #f9e8df;
+      --ochre: #c68627;
+      --line: #d7ccb8;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    h1, h2, h3, .editorial {
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+      letter-spacing: -0.015em;
+    }
+
+    .topbar {
+      background: var(--paper);
+      border-bottom: 1.5px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .back-link:hover { color: var(--terracotta); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.95rem;
+      font-size: 0.83rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--terracotta); }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 0;
+    }
+
+    /* Field Guide Editorial Masthead */
+    .masthead {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-top: 5px solid var(--forest);
+      border-radius: var(--radius);
+      padding: 1.95rem;
+      margin-bottom: 1.7rem;
+      box-shadow: 0 6px 22px rgba(34, 31, 26, 0.05);
+    }
+
+    .issue-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      font-weight: 700;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.7rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .masthead { padding: 1.35rem; }
+    }
+
+    .masthead h1 {
+      font-size: clamp(1.72rem, 3.5vw, 2.38rem);
+      line-height: 1.2;
+      color: var(--forest);
+      margin-bottom: 0.85rem;
+    }
+
+    .lead {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .citation-box {
+      background: var(--paper-warm);
+      border-left: 4px solid var(--terracotta);
+      padding: 0.9rem 1rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.83rem;
+      color: var(--ink);
+    }
+
+    .citation-box p { margin-bottom: 0.65rem; }
+
+    .btn-copy {
+      background: var(--forest);
+      color: #ffffff;
+      border: none;
+      padding: 0.44rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: #1a3529; }
+
+    .specimen-card {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .specimen-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .specimen-latin {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+
+    .stat-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .stat-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .stat-val {
+      font-family: Georgia, serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .stat-desc {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .sec-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-card h2 {
+      font-size: 1.48rem;
+      color: var(--forest);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Asymmetric 2-Column Editorial Method Block */
+    .asym-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      gap: 1.45rem;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .asym-grid { grid-template-columns: 1fr; }
+    }
+
+    .method-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 0.75rem;
+    }
+
+    .method-list li {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--forest);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+
+    .field-note {
+      background: var(--forest-soft);
+      border: 1px solid #b8d2c3;
+      border-radius: 12px;
+      padding: 1.1rem;
+      font-size: 0.88rem;
+    }
+
+    .field-note h3 {
+      font-size: 1.04rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .field-note p + p { margin-top: 0.6rem; }
+
+    /* Interactive Part 1: Acoustic Anatomy Hotspots */
+    .anatomy-wrap {
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      gap: 1.3rem;
+      align-items: center;
+      margin-bottom: 1.7rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    @media (max-width: 760px) {
+      .anatomy-wrap { grid-template-columns: 1fr; }
+    }
+
+    .svg-stage {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 0.9rem;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hotspot-dot {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hotspot-dot:hover { transform: scale(1.18); }
+
+    .hotspot-info {
+      background: var(--paper-warm);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .hotspot-tag {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hotspot-info h3 {
+      font-size: 1.18rem;
+      color: var(--forest);
+      margin-bottom: 0.45rem;
+    }
+
+    .hotspot-info p {
+      font-size: 0.89rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hotspot-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .hs-btn {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hs-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    /* Interactive Part 2: Live Canvas Coda Phonetic Synthesizer */
+    .sim-header {
+      margin-bottom: 0.9rem;
+    }
+
+    .sim-header h3 {
+      font-size: 1.2rem;
+      color: var(--forest);
+      margin-bottom: 0.25rem;
+    }
+
+    .sim-header p {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .canvas-box {
+      background: #142228;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--forest);
+    }
+
+    canvas#codaCanvas {
+      width: 100%;
+      height: 320px;
+      display: block;
+    }
+
+    .sim-controls {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.3rem;
+    }
+
+    .sim-controls select {
+      width: 100%;
+      padding: 0.48rem 0.65rem;
+      border: 1.5px solid var(--line);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.85rem;
+    }
+
+    .sim-controls input[type="range"] {
+      width: 100%;
+      accent-color: var(--terracotta);
+      cursor: pointer;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .btn-sim-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .btn-sim {
+      background: var(--terracotta);
+      color: #ffffff;
+      border: none;
+      padding: 0.56rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-sim.alt {
+      background: var(--forest);
+    }
+
+    .sim-readout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .readout-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.52rem 0.65rem;
+    }
+
+    .readout-label {
+      font-size: 0.71rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .readout-num {
+      font-family: Georgia, serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .compare-table th, .compare-table td {
+      text-align: left;
+      padding: 0.62rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compare-table th {
+      background: var(--paper-warm);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Benefits */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .benefit-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .benefit-box h3 {
+      font-size: 1.06rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .benefit-box ul { padding-left: 1.15rem; }
+    .benefit-box li + li { margin-top: 0.42rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quiz-head h2 { border: none; margin: 0; padding: 0; }
+    .quiz-meta { display: flex; align-items: center; gap: 0.6rem; }
+
+    .score-pill {
+      background: var(--forest-soft);
+      color: var(--forest);
+      border: 1.5px solid #9cc0ad;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--paper-warm);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      padding: 0.3rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+    .q-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .q-text { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.7rem; }
+    .q-opts { display: flex; flex-direction: column; gap: 0.45rem; }
+
+    .q-opt {
+      text-align: left;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 9px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--forest); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: #e3f4ea; border-color: #2f855a; color: #1c4d34; font-weight: 700; }
+    .q-opt.wrong { background: #fdeaea; border-color: #c53030; color: #742a2a; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    .q-exp.is-correct { background: #e3f4ea; color: #1c4d34; border-left: 3px solid #2f855a; }
+    .q-exp.is-wrong { background: #fdeaea; color: #742a2a; border-left: 3px solid #c53030; }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <div class="nav-links">
+        <a href="#latar">Latar &amp; Metode</a>
+        <a href="#interaktif">Anatomi &amp; Simulasi</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="masthead">
+      <div class="issue-line">
+        <span>Field Guide Editorial &bull; Zoologi / Mamalia Laut</span>
+        <span>Nature Communications (2024)</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <h1>"Alfabet Fonetik" Paus Sperma: Empat Elemen Kombinatorial di Balik Koda Laut Dalam</h1>
+          <p class="lead">Analisis 8.719 koda dari sekitar 60 individu paus sperma (<em>Physeter macrocephalus</em>) di Karibia Timur membuktikan bahwa suara klik mereka memadukan ritme, tempo, rubato, dan ornamentasi secara kontekstual.</p>
+          <div class="citation-box">
+            <p id="citation-text">Sharma, P., Gero, S., Payne, R., Gruber, D.F., Rus, D., Torralba, A. &amp; Andreas, J. (2024) 'Contextual and combinatorial structure in sperm whale vocalisations', Nature Communications, 15, 3617. https://doi.org/10.1038/s41467-024-47221-8</p>
+            <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+          </div>
+        </div>
+
+        <aside class="specimen-card" aria-label="Ringkasan Data Spesimen">
+          <div class="specimen-label">Catatan Spesimen Utama</div>
+          <div class="specimen-latin">Physeter macrocephalus</div>
+          <div class="stat-list">
+            <div class="stat-item">
+              <span class="stat-val">8.719</span>
+              <span class="stat-desc">Koda dianalisis (2005–2018)</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">~60 paus</span>
+              <span class="stat-desc">Klan Karibia Timur</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">18 &times; 5</span>
+              <span class="stat-desc">Tipe ritme &amp; tipe tempo</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">4 Fitur</span>
+              <span class="stat-desc">Ritme, Tempo, Rubato, Ornamen</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="section-card" id="latar">
+      <div class="sec-kicker">Bagian 01 &bull; Konteks Riset</div>
+      <h2>Latar Belakang &amp; Metode Penelitian</h2>
+      <div class="asym-grid">
+        <div>
+          <p>Paus sperma hidup dalam kelompok matrilineal yang erat dan berkomunikasi menggunakan rangkaian klik cepat bernama <strong>koda</strong>. Selama puluhan tahun, peneliti mengira paus sperma di Karibia Timur hanya memakai sekitar 21 jenis koda tetap. Tim Project CETI dan MIT CSAIL menguji apakah jeda klik di dalam koda menyimpan struktur kombinatorial yang berubah sesuai konteks percakapan.</p>
+          <ul class="method-list">
+            <li><strong>Sampel &amp; Lokasi:</strong> 8.719 rekaman koda dari ~60 individu paus sperma klan Karibia Timur di lepas pantai Dominika (2005–2018).</li>
+            <li><strong>Perekaman Akustik:</strong> Tag perekam suara sementara (<em>D-tags</em>) yang menempel di tubuh paus serta hidrofon bawah air untuk memisahkan suara individu yang saling bersahutan.</li>
+            <li><strong>Analisis Struktur Percakapan:</strong> Pengelompokan matematis pola jeda antar-klik (<em>inter-click intervals</em>/ICI), durasi total koda, dan perubahan sinyal selama duet antar-paus.</li>
+          </ul>
+        </div>
+        <aside class="field-note">
+          <h3>Apa Bedanya Rubato dan Ornamentasi?</h3>
+          <p><strong>Rubato</strong> adalah pergeseran durasi koda secara halus (memanjang atau memendek sedikit demi sedikit) sepanjang dialog. Saat satu paus memperlambat kodanya, paus lawan bicara ikut menyesuaikan tempo.</p>
+          <p><strong>Ornamentasi</strong> adalah klik tambahan di ujung koda yang tidak muncul pada bentuk dasarnya, kerap terdengar saat memulai atau mengakhiri giliran bicara dalam kelompok.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-card" id="interaktif">
+      <div class="sec-kicker">Bagian 02 &bull; Eksplorasi Anatomi &amp; Simulasi</div>
+      <h2>Organ Akustik Kepala Paus Sperma &amp; Simulator Koda</h2>
+
+      <div class="anatomy-wrap">
+        <div class="svg-stage">
+          <svg viewBox="0 0 430 250" role="img" aria-label="Ilustrasi penampang kepala paus sperma dan 4 hotspot organ penghasil koda">
+            <rect x="0" y="0" width="430" height="250" fill="#f8f4ec" rx="10" />
+            <text x="16" y="22" fill="#244738" font-size="11" font-family="Georgia, serif" font-weight="bold">PENAMPANG AKUSTIK KEPALA — PHYSETER MACROCEPHALUS</text>
+
+            <!-- Siluet Kepala Paus Sperma (menghadap kanan) -->
+            <path d="M 24 62 L 325 56 Q 388 58 394 118 Q 394 166 346 174 L 222 178 L 222 198 L 352 194 Q 362 204 345 212 L 155 212 L 24 205 Z" fill="#4f5b66" stroke="#221f1a" stroke-width="2" />
+
+            <!-- Organ Spermaceti (kantung minyak besar atas) -->
+            <path d="M 74 78 Q 220 68 352 84 Q 364 106 345 118 L 80 120 Z" fill="#e6cf9c" stroke="#8a6c2d" stroke-width="1.5" />
+
+            <!-- Junk / Lensa Akustik Bawah -->
+            <path d="M 110 126 L 348 124 Q 354 152 325 160 L 118 162 Z" fill="#d9a87c" stroke="#8c542b" stroke-width="1.5" />
+
+            <!-- Phonic Lips (Bibir Fonik di ujung depan atas) -->
+            <ellipse cx="356" cy="94" rx="12" ry="16" fill="#b85027" stroke="#ffffff" stroke-width="1.5" />
+
+            <!-- Gelombang Klik Keluar ke Laut -->
+            <path d="M 382 115 Q 398 135 382 155" fill="none" stroke="#244738" stroke-width="2" />
+            <path d="M 396 105 Q 416 135 396 165" fill="none" stroke="#244738" stroke-width="2" stroke-dasharray="4 3" />
+
+            <!-- 4 Hotspot Klik -->
+            <g class="hotspot-dot" data-part="phonic" tabindex="0">
+              <circle cx="356" cy="94" r="11" fill="#b85027" stroke="#ffffff" stroke-width="2.5" />
+              <text x="356" y="98" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">1</text>
+            </g>
+            <g class="hotspot-dot" data-part="spermaceti" tabindex="0">
+              <circle cx="215" cy="98" r="11" fill="#c68627" stroke="#ffffff" stroke-width="2.5" />
+              <text x="215" y="102" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">2</text>
+            </g>
+            <g class="hotspot-dot" data-part="junk" tabindex="0">
+              <circle cx="242" cy="144" r="11" fill="#244738" stroke="#ffffff" stroke-width="2.5" />
+              <text x="242" y="148" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">3</text>
+            </g>
+            <g class="hotspot-dot" data-part="jaw" tabindex="0">
+              <circle cx="272" cy="202" r="11" fill="#5b5346" stroke="#ffffff" stroke-width="2.5" />
+              <text x="272" y="206" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">4</text>
+            </g>
+
+            <text x="16" y="238" fill="#5b5346" font-size="10">Klik titik 1–4 pada penampang kepala untuk melihat mekanisme produksi dan penerimaan koda.</text>
+          </svg>
+        </div>
+
+        <div class="hotspot-info">
+          <span class="hotspot-tag" id="hs-tag">Titik 1 &bull; Sumber Klik</span>
+          <h3 id="hs-title">Bibir Fonik (<em>Phonic Lips</em>)</h3>
+          <p id="hs-desc">Struktur jaringan di ujung depan saluran hidung kanan yang bergetar saat udara bertekanan didorong melewatinya, menghasilkan pulsa klik koda yang sangat kuat bahkan di kedalaman laut.</p>
+          <div class="hotspot-btns" id="hs-btns">
+            <button class="hs-btn active" type="button" data-part="phonic">1. Bibir Fonik</button>
+            <button class="hs-btn" type="button" data-part="spermaceti">2. Spermaceti</button>
+            <button class="hs-btn" type="button" data-part="junk">3. Lensa Junk</button>
+            <button class="hs-btn" type="button" data-part="jaw">4. Rahang Bawah</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-header">
+        <h3>Simulator Alfabet Fonetik Koda (Ritme, Tempo, Rubato &amp; Ornamentasi)</h3>
+        <p>Rakit kombinasi empat elemen koda paus sperma untuk melihat pola jeda antar-klik (ICI) pada osilogram duet Paus A dan Paus B secara langsung. Klik tombol <strong>Putar Klik</strong> untuk mendengarkan pola ritmenya.</p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="canvas-box">
+          <canvas id="codaCanvas" width="560" height="320"></canvas>
+        </div>
+        <div class="sim-controls">
+          <div>
+            <label class="ctrl-label" for="rhythmSelect"><span>1. Ritme Dasar (18 Tipe)</span></label>
+            <select id="rhythmSelect">
+              <option value="1+1+3">Koda 1+1+3 (Khas Klan Karibia Timur)</option>
+              <option value="5R">Koda 5R (5 Klik Berjarak Reguler)</option>
+              <option value="2+3">Koda 2+3 (Dua Cepat + Tiga Reguler)</option>
+              <option value="4R">Koda 4R (4 Klik Berjarak Reguler)</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="ctrl-label" for="tempoSlider">
+              <span>2. Tempo (Durasi Total Koda)</span>
+              <span id="tempoVal">0.75 detik</span>
+            </label>
+            <input type="range" id="tempoSlider" min="0.35" max="1.25" step="0.05" value="0.75" />
+          </div>
+
+          <div>
+            <label class="ctrl-label" for="rubatoSlider">
+              <span>3. Rubato (Pergeseran Durasi Duet)</span>
+              <span id="rubatoVal">+12%</span>
+            </label>
+            <input type="range" id="rubatoSlider" min="-20" max="25" step="5" value="10" />
+          </div>
+
+          <label class="toggle-row" for="ornToggle">
+            <span>4. Ornamentasi (+1 Klik Ekstra)</span>
+            <input type="checkbox" id="ornToggle" checked />
+          </label>
+
+          <div class="btn-sim-row">
+            <button class="btn-sim" id="btnPlayClick" type="button">Putar Klik Audio</button>
+            <button class="btn-sim alt" id="btnReplayAnim" type="button">Ulangi Duet</button>
+          </div>
+
+          <div class="sim-readout">
+            <div class="readout-box">
+              <span class="readout-label">Jumlah Klik / Koda</span>
+              <span class="readout-num" id="outClicks">6 klik</span>
+            </div>
+            <div class="readout-box">
+              <span class="readout-label">Durasi Paus B (Rubato)</span>
+              <span class="readout-num" id="outDurB">0.83 dtk</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Elemen Alfabet Koda</th>
+            <th>Sifat Akustik</th>
+            <th>Peran dalam Komunikasi Paus Sperma (Sharma et al., 2024)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ritme (18 tipe)</strong></td>
+            <td>Pola rasio jarak antar-klik</td>
+            <td>Membentuk kerangka dasar identitas koda dan penanda klan sosial</td>
+          </tr>
+          <tr>
+            <td><strong>Tempo (5 tipe)</strong></td>
+            <td>Kecepatan/durasi total koda</td>
+            <td>Dikombinasikan secara bebas dengan ritme untuk memperbanyak variasi</td>
+          </tr>
+          <tr>
+            <td><strong>Rubato</strong></td>
+            <td>Variasi durasi kontinu antar-giliran</td>
+            <td>Diselaraskan secara timbal balik antara paus yang sedang berduet</td>
+          </tr>
+          <tr>
+            <td><strong>Ornamentasi</strong></td>
+            <td>Klik ekstra di akhir koda</td>
+            <td>Muncul secara kontekstual saat memulai atau mengakhiri pertukaran suara</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="kesimpulan">
+      <div class="sec-kicker">Bagian 03 &bull; Sintesis Temuan</div>
+      <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+      <div class="two-col">
+        <div class="benefit-box">
+          <h3>Kesimpulan Riset</h3>
+          <p>Paus sperma tidak hanya mengulang beberapa puluh koda tetap, melainkan membangun sistem vokal kombinatorial dengan menggabungkan ritme, tempo, rubato, dan ornamentasi. Temuan ini menunjukkan bahwa prinsip penyusunan elemen suara secara kontekstual juga berevolusi pada mamalia laut dalam.</p>
+        </div>
+        <div class="benefit-box">
+          <h3>Manfaat Praktis</h3>
+          <ul>
+            <li><strong>Konservasi Laut Dalam:</strong> Memetakan identitas klan paus sperma dan menilai gangguan kebisingan kapal terhadap percakapan mereka.</li>
+            <li><strong>Metodologi Bioakustik:</strong> Memberi kerangka analisis baru untuk mempelajari struktur komunikasi vokal pada spesies cetacea lain.</li>
+            <li><strong>Pemantauan Non-Invasif:</strong> Mendukung survei populasi pasif menggunakan hidrofon tanpa perlu mengganggu satwa di habitat aslinya.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="kuis">
+      <div class="quiz-head">
+        <h2>Kuis Singkat Pemahaman</h2>
+        <div class="quiz-meta">
+          <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+          <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer>
+      BioSci Brief &bull; Field Guide Editorial &bull; Sumber: Sharma et al., Nature Communications (2024)
+    </footer>
+  </main>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Hotspot Anatomi Akustik Kepala Paus Sperma
+    const PARTS = {
+      phonic: {
+        tag: "Titik 1 • Sumber Klik",
+        title: "Bibir Fonik (Phonic Lips)",
+        desc: "Struktur jaringan di ujung depan saluran hidung kanan yang bergetar saat udara bertekanan didorong melewatinya, menghasilkan pulsa klik koda yang sangat kuat bahkan di kedalaman laut."
+      },
+      spermaceti: {
+        tag: "Titik 2 • Resonator Minyak",
+        title: "Organ Spermaceti",
+        desc: "Kantung berisi lilin cair yang memantulkan dan meresonansikan gelombang klik dari bibir fonik menuju bagian belakang kepala sebelum diteruskan ke depan."
+      },
+      junk: {
+        tag: "Titik 3 • Pemfokus Gelombang",
+        title: "Lensa Akustik (Junk)",
+        desc: "Serangkaian kompartemen lemak di bawah organ spermaceti yang memfokuskan dan mengarahkan berkas suara klik ke perairan di depan paus."
+      },
+      jaw: {
+        tag: "Titik 4 • Penerima Suara",
+        title: "Rahang Bawah & Lemak Akustik",
+        desc: "Saluran lemak khusus di rahang bawah menangkap getaran koda dari paus lain di laut dalam dan menghantarkannya langsung menuju telinga bagian dalam."
+      }
+    };
+
+    const hsTag = document.getElementById("hs-tag");
+    const hsTitle = document.getElementById("hs-title");
+    const hsDesc = document.getElementById("hs-desc");
+    const hsBtns = document.querySelectorAll(".hs-btn");
+    const hsDots = document.querySelectorAll(".hotspot-dot");
+
+    function selectPart(key) {
+      const p = PARTS[key];
+      if (!p) return;
+      hsTag.textContent = p.tag;
+      hsTitle.textContent = p.title;
+      hsDesc.textContent = p.desc;
+      hsBtns.forEach(function (b) {
+        b.classList.toggle("active", b.dataset.part === key);
+      });
+    }
+
+    hsBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () { selectPart(btn.dataset.part); });
+    });
+    hsDots.forEach(function (dot) {
+      dot.addEventListener("click", function () { selectPart(dot.dataset.part); });
+    });
+
+    // 3. Simulasi Canvas Osilogram Koda & Audio Klik
+    const canvas = document.getElementById("codaCanvas");
+    const ctx = canvas.getContext("2d");
+    const rhythmSelect = document.getElementById("rhythmSelect");
+    const tempoSlider = document.getElementById("tempoSlider");
+    const rubatoSlider = document.getElementById("rubatoSlider");
+    const ornToggle = document.getElementById("ornToggle");
+    const tempoVal = document.getElementById("tempoVal");
+    const rubatoVal = document.getElementById("rubatoVal");
+    const outClicks = document.getElementById("outClicks");
+    const outDurB = document.getElementById("outDurB");
+    const btnPlayClick = document.getElementById("btnPlayClick");
+    const btnReplayAnim = document.getElementById("btnReplayAnim");
+
+    // Rasio waktu klik relatif (0 sampai 1) untuk masing-masing ritme
+    const RHYTHM_MAP = {
+      "1+1+3": [0.0, 0.34, 0.68, 0.79, 0.90],
+      "5R": [0.0, 0.25, 0.50, 0.75, 1.0],
+      "2+3": [0.0, 0.14, 0.56, 0.78, 1.0],
+      "4R": [0.0, 0.33, 0.66, 1.0]
+    };
+
+    let scanX = 0;
+    let audioCtx = null;
+
+    function getClickTimes(dur, hasOrn) {
+      const base = RHYTHM_MAP[rhythmSelect.value] || RHYTHM_MAP["1+1+3"];
+      const list = base.map(function (r) { return r * dur; });
+      if (hasOrn) {
+        list.push(dur + 0.16);
+      }
+      return list;
+    }
+
+    function updateReadouts() {
+      const tempo = parseFloat(tempoSlider.value);
+      const rubato = Number(rubatoSlider.value);
+      const hasOrn = ornToggle.checked;
+      const durB = Math.max(0.25, tempo * (1 + rubato / 100));
+
+      tempoVal.textContent = tempo.toFixed(2) + " detik";
+      rubatoVal.textContent = (rubato >= 0 ? "+" : "") + rubato + "%";
+      const baseCount = RHYTHM_MAP[rhythmSelect.value].length;
+      outClicks.textContent = (baseCount + (hasOrn ? 1 : 0)) + " klik";
+      outDurB.textContent = durB.toFixed(2) + " dtk";
+    }
+
+    function playAcousticClicks() {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          audioCtx = new AC();
+        }
+        if (audioCtx.state === "suspended") audioCtx.resume();
+
+        const tempo = parseFloat(tempoSlider.value);
+        const times = getClickTimes(tempo, ornToggle.checked);
+        const now = audioCtx.currentTime + 0.05;
+
+        times.forEach(function (t, idx) {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          const isOrn = ornToggle.checked && idx === times.length - 1;
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(isOrn ? 1450 : 950, now + t);
+          osc.frequency.exponentialRampToValueAtTime(240, now + t + 0.03);
+          gain.gain.setValueAtTime(0.32, now + t);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + t + 0.035);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + t);
+          osc.stop(now + t + 0.04);
+        });
+        scanX = 0;
+      } catch (e) {}
+    }
+
+    rhythmSelect.addEventListener("change", updateReadouts);
+    tempoSlider.addEventListener("input", updateReadouts);
+    rubatoSlider.addEventListener("input", updateReadouts);
+    ornToggle.addEventListener("change", updateReadouts);
+    btnPlayClick.addEventListener("click", playAcousticClicks);
+    btnReplayAnim.addEventListener("click", function () { scanX = 0; });
+
+    function drawCodaSim() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const tempo = parseFloat(tempoSlider.value);
+      const rubato = Number(rubatoSlider.value);
+      const hasOrn = ornToggle.checked;
+      const durB = Math.max(0.25, tempo * (1 + rubato / 100));
+
+      scanX += 2.2;
+      if (scanX > w) scanX = 0;
+
+      // Latar laut dalam gelap
+      ctx.fillStyle = "#0e1d24";
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid waktu (sumbu X: 0 s sampai 1.8 s)
+      ctx.strokeStyle = "rgba(186, 230, 253, 0.07)";
+      ctx.lineWidth = 1;
+      for (let gx = 40; gx < w; gx += 40) {
+        ctx.beginPath(); ctx.moveTo(gx, 36); ctx.lineTo(gx, h - 26); ctx.stroke();
+      }
+
+      // Garis dasar osilogram Paus A (atas) dan Paus B (bawah)
+      const yA = 122;
+      const yB = 236;
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+      ctx.beginPath();
+      ctx.moveTo(30, yA); ctx.lineTo(w - 24, yA);
+      ctx.moveTo(30, yB); ctx.lineTo(w - 24, yB);
+      ctx.stroke();
+
+      const pxPerSec = 265;
+      const startX = 52;
+
+      function drawTrack(times, baseY, color, ornColor) {
+        times.forEach(function (t, idx) {
+          const cx = startX + t * pxPerSec;
+          const isOrn = hasOrn && idx === times.length - 1;
+          const nearScan = Math.abs(scanX - cx) < 22;
+          const amp = (nearScan ? 44 : 30) * (isOrn ? 0.85 : 1);
+
+          // Pulsa akustik osilogram
+          ctx.strokeStyle = isOrn ? ornColor : color;
+          ctx.lineWidth = nearScan ? 3.2 : 2.2;
+          ctx.beginPath();
+          ctx.moveTo(cx - 7, baseY);
+          ctx.lineTo(cx - 3, baseY - amp * 0.6);
+          ctx.lineTo(cx, baseY + amp);
+          ctx.lineTo(cx + 3, baseY - amp);
+          ctx.lineTo(cx + 7, baseY);
+          ctx.stroke();
+
+          // Titik puncak klik
+          ctx.fillStyle = isOrn ? ornColor : color;
+          ctx.beginPath();
+          ctx.arc(cx, baseY - amp - 7, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (isOrn) {
+            ctx.fillStyle = ornColor;
+            ctx.font = "bold 9.5px -apple-system, sans-serif";
+            ctx.fillText("ORNAMEN", cx - 22, baseY + 26);
+          }
+        });
+      }
+
+      const timesA = getClickTimes(tempo, hasOrn);
+      const timesB = getClickTimes(durB, hasOrn);
+      drawTrack(timesA, yA, "#38bdf8", "#fbbf24");
+      drawTrack(timesB, yB, "#34d399", "#fbbf24");
+
+      // Garis pemindai berjalan (playhead)
+      ctx.strokeStyle = "rgba(251, 191, 36, 0.55)";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.moveTo(scanX, 38);
+      ctx.lineTo(scanX, h - 26);
+      ctx.stroke();
+
+      // Label
+      ctx.fillStyle = "#f8f4ec";
+      ctx.font = "bold 12px Georgia, serif";
+      ctx.fillText("OSILOGRAM DUET KODA — RITME " + rhythmSelect.value, 16, 24);
+
+      ctx.fillStyle = "#38bdf8";
+      ctx.font = "bold 10.5px -apple-system, sans-serif";
+      ctx.fillText("PAUS A (Durasi Dasar: " + tempo.toFixed(2) + " dtk)", 30, 66);
+
+      ctx.fillStyle = "#34d399";
+      ctx.fillText("PAUS B (Penyesuaian Rubato " + (rubato >= 0 ? "+" : "") + rubato + "%: " + durB.toFixed(2) + " dtk)", 30, 180);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "10px -apple-system, sans-serif";
+      ctx.fillText("0.0 dtk", 46, h - 10);
+      ctx.fillText("0.5 dtk", startX + 0.5 * pxPerSec - 14, h - 10);
+      ctx.fillText("1.0 dtk", startX + 1.0 * pxPerSec - 14, h - 10);
+      ctx.fillText("1.5 dtk", startX + 1.5 * pxPerSec - 14, h - 10);
+
+      requestAnimationFrame(drawCodaSim);
+    }
+
+    updateReadouts();
+    drawCodaSim();
+
+    // 4. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Apa empat elemen dasar pembentuk sistem vokal kombinatorial ('alfabet fonetik') paus sperma menurut Sharma et al. (2024)?",
+        options: [
+          "Ritme, tempo, rubato, dan ornamentasi",
+          "Nada tinggi, siulan ultrasonik, gema pasir, dan gelembung air",
+          "Kibasan ekor, lompatan permukaan, warna kulit, dan kedalaman menyelam"
+        ],
+        correct: 0,
+        okExp: "Benar. Keempat komponen akustik tersebut adalah ritme (18 tipe), tempo (5 tipe), rubato, dan ornamentasi.",
+        errExp: "Kurang tepat. Studi Sharma et al. (2024) mengidentifikasi empat fitur koda: ritme, tempo, rubato, dan ornamentasi."
+      },
+      {
+        q: "2. Apa yang dimaksud dengan fitur 'rubato' dalam percakapan duet paus sperma?",
+        options: [
+          "Penghentian total suara selama beberapa hari",
+          "Pemanjangan atau pemendekan durasi koda secara halus yang ikut diselaraskan oleh paus lawan bicara",
+          "Pengulangan satu klik tunggal dengan volume tetap"
+        ],
+        correct: 1,
+        okExp: "Benar. Rubato adalah variasi durasi koda secara bertahap dan kontekstual yang saling diikuti oleh paus saat berinteraksi.",
+        errExp: "Kurang tepat. Rubato merujuk pada pemanjangan atau pemendekan durasi koda secara bertahap yang diselaraskan oleh pasangan duet."
+      },
+      {
+        q: "3. Kapan fitur 'ornamentasi' (penambahan klik ekstra di akhir koda) paling sering muncul dalam interaksi kelompok paus sperma?",
+        options: [
+          "Secara acak tanpa kaitan dengan perilaku sosial",
+          "Hanya ketika paus sedang tidur di permukaan air",
+          "Pada konteks percakapan tertentu, seperti saat memulai atau mengakhiri pertukaran vokal"
+        ],
+        correct: 2,
+        okExp: "Benar. Ornamentasi bersifat kontekstual dan sering muncul pada titik transisi percakapan, misalnya saat memulai atau mengakhiri giliran vokal.",
+        errExp: "Kurang tepat. Klik ornamentasi muncul secara kontekstual dalam dialog, terutama di awal atau akhir sesi pertukaran koda."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
