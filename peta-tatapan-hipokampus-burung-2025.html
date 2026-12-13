@@ -1,0 +1,1323 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peta Tatapan Hipokampus Burung Chickadee (Nature, 2025)</title>
+  <meta name="description" content="Penelitian Payne &amp; Aronov (2025) di Nature membuktikan tatapan mata kontralateral pada burung Poecile atricapillus mengaktifkan langsung 75% sel tempat di hipokampus dari jarak jauh." />
+  <meta name="category" content="Zoologi" />
+  <meta name="date" content="2026-12-11" />
+  <style>
+    :root {
+      --bg: #f8f4ec;
+      --paper: #fffdf8;
+      --paper-warm: #efe7d6;
+      --ink: #221f1a;
+      --muted: #5b5346;
+      --forest: #244738;
+      --forest-soft: #e2eee7;
+      --terracotta: #b85027;
+      --terracotta-soft: #f9e8df;
+      --ochre: #c68627;
+      --line: #d7ccb8;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    h1, h2, h3, .editorial {
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+      letter-spacing: -0.015em;
+    }
+
+    .topbar {
+      background: var(--paper);
+      border-bottom: 1.5px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .back-link:hover { color: var(--terracotta); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.95rem;
+      font-size: 0.83rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--terracotta); }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 0;
+    }
+
+    /* Field Guide Editorial Masthead */
+    .masthead {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-top: 5px solid var(--forest);
+      border-radius: var(--radius);
+      padding: 1.95rem;
+      margin-bottom: 1.7rem;
+      box-shadow: 0 6px 22px rgba(34, 31, 26, 0.05);
+    }
+
+    .issue-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      font-weight: 700;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.7rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .masthead { padding: 1.35rem; }
+    }
+
+    .masthead h1 {
+      font-size: clamp(1.72rem, 3.5vw, 2.38rem);
+      line-height: 1.2;
+      color: var(--forest);
+      margin-bottom: 0.85rem;
+    }
+
+    .lead {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .citation-box {
+      background: var(--paper-warm);
+      border-left: 4px solid var(--terracotta);
+      padding: 0.9rem 1rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.83rem;
+      color: var(--ink);
+    }
+
+    .citation-box p { margin-bottom: 0.65rem; }
+
+    .btn-copy {
+      background: var(--forest);
+      color: #ffffff;
+      border: none;
+      padding: 0.44rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: #1a3529; }
+
+    .specimen-card {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .specimen-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .specimen-latin {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+
+    .stat-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .stat-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .stat-val {
+      font-family: Georgia, serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .stat-desc {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .sec-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-card h2 {
+      font-size: 1.48rem;
+      color: var(--forest);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Asymmetric 2-Column Editorial Method Block */
+    .asym-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      gap: 1.45rem;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .asym-grid { grid-template-columns: 1fr; }
+    }
+
+    .method-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 0.75rem;
+    }
+
+    .method-list li {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--forest);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+
+    .field-note {
+      background: var(--forest-soft);
+      border: 1px solid #b8d2c3;
+      border-radius: 12px;
+      padding: 1.1rem;
+      font-size: 0.88rem;
+    }
+
+    .field-note h3 {
+      font-size: 1.04rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .field-note p + p { margin-top: 0.6rem; }
+
+    /* Interactive Part 1: Anatomy Hotspots */
+    .anatomy-wrap {
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      gap: 1.3rem;
+      align-items: center;
+      margin-bottom: 1.7rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    @media (max-width: 760px) {
+      .anatomy-wrap { grid-template-columns: 1fr; }
+    }
+
+    .svg-stage {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 0.9rem;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hotspot-dot {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hotspot-dot:hover { transform: scale(1.18); }
+
+    .hotspot-info {
+      background: var(--paper-warm);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .hotspot-tag {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hotspot-info h3 {
+      font-size: 1.18rem;
+      color: var(--forest);
+      margin-bottom: 0.45rem;
+    }
+
+    .hotspot-info p {
+      font-size: 0.89rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hotspot-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .hs-btn {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hs-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    /* Interactive Part 2: Live Canvas Gaze & Place Cell Simulator */
+    .sim-header { margin-bottom: 0.9rem; }
+    .sim-header h3 { font-size: 1.2rem; color: var(--forest); margin-bottom: 0.25rem; }
+    .sim-header p { font-size: 0.88rem; color: var(--muted); }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .canvas-box {
+      background: #16221c;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--forest);
+    }
+
+    canvas#gazeCanvas {
+      width: 100%;
+      height: 330px;
+      display: block;
+    }
+
+    .sim-controls {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.88rem;
+    }
+
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.3rem;
+    }
+
+    .sim-controls input[type="range"] {
+      width: 100%;
+      accent-color: var(--terracotta);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    .choice-btn {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      padding: 0.48rem 0.4rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .choice-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    .choice-btn.active-terra {
+      background: var(--terracotta);
+      border-color: var(--terracotta);
+      color: #ffffff;
+    }
+
+    .sim-readout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .readout-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.52rem 0.65rem;
+    }
+
+    .readout-label {
+      font-size: 0.71rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .readout-num {
+      font-family: Georgia, serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .compare-table th, .compare-table td {
+      text-align: left;
+      padding: 0.62rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compare-table th {
+      background: var(--paper-warm);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Benefits */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .benefit-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .benefit-box h3 {
+      font-size: 1.06rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .benefit-box ul { padding-left: 1.15rem; }
+    .benefit-box li + li { margin-top: 0.42rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quiz-head h2 { border: none; margin: 0; padding: 0; }
+    .quiz-meta { display: flex; align-items: center; gap: 0.6rem; }
+
+    .score-pill {
+      background: var(--forest-soft);
+      color: var(--forest);
+      border: 1.5px solid #9cc0ad;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--paper-warm);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      padding: 0.3rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+    .q-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .q-text { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.7rem; }
+    .q-opts { display: flex; flex-direction: column; gap: 0.45rem; }
+
+    .q-opt {
+      text-align: left;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 9px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--forest); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: #e3f4ea; border-color: #2f855a; color: #1c4d34; font-weight: 700; }
+    .q-opt.wrong { background: #fdeaea; border-color: #c53030; color: #742a2a; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    .q-exp.is-correct { background: #e3f4ea; color: #1c4d34; border-left: 3px solid #2f855a; }
+    .q-exp.is-wrong { background: #fdeaea; color: #742a2a; border-left: 3px solid #c53030; }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <div class="nav-links">
+        <a href="#latar">Latar &amp; Metode</a>
+        <a href="#interaktif">Anatomi &amp; Simulasi</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="masthead">
+      <div class="issue-line">
+        <span>Field Guide Editorial &bull; Zoologi / Ornitologi &amp; Neurobiologi</span>
+        <span>Nature (2025)</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <h1>Tatapan Mata Burung Mengaktifkan Peta Lokasi di Hipokampus dari Jarak Jauh</h1>
+          <p class="lead">Perekaman 1.929 neuron hipokampus pada burung penimbun biji <em>Poecile atricapillus</em> membuktikan bahwa 75% sel tempat ikut menyala saat burung sekadar melirik lokasi target dari kejauhan lewat mata kontralateralnya.</p>
+          <div class="citation-box">
+            <p id="citation-text">Payne, H.L. &amp; Aronov, D. (2025) 'Remote activation of place codes by gaze in a highly visual animal', Nature, 643(8073), pp. 1037–1043. https://doi.org/10.1038/s41586-025-09101-z</p>
+            <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+          </div>
+        </div>
+
+        <aside class="specimen-card" aria-label="Ringkasan Data Spesimen">
+          <div class="specimen-label">Catatan Spesimen Utama</div>
+          <div class="specimen-latin">Poecile atricapillus</div>
+          <div class="stat-list">
+            <div class="stat-item">
+              <span class="stat-val">1.929</span>
+              <span class="stat-desc">Neuron hipokampus direkam</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">62%</span>
+              <span class="stat-desc">Sel tempat (<em>place cells</em>)</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">57%</span>
+              <span class="stat-desc">Sel peka tatapan (<em>gaze</em>)</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">75%</span>
+              <span class="stat-desc">Sel tempat aktif oleh tatapan</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="section-card" id="latar">
+      <div class="sec-kicker">Bagian 01 &bull; Konteks Riset</div>
+      <h2>Latar Belakang &amp; Metode Penelitian</h2>
+      <div class="asym-grid">
+        <div>
+          <p>Burung <em>black-capped chickadee</em> (<em>Poecile atricapillus</em>) terkenal karena kemampuannya menyembunyikan dan mengingat kembali ribuan biji di hutan. Di otak vertebrata, <strong>hipokampus</strong> menyimpan peta ruang melalui <em>place cells</em> yang menyala saat hewan berdiri di lokasi tertentu. Tim peneliti Columbia University menguji apakah burung yang sangat mengandalkan penglihatan dapat mengaktifkan sel tempat tersebut dari jarak jauh hanya lewat arah pandang mata.</p>
+          <ul class="method-list">
+            <li><strong>Subjek Penelitian:</strong> 9 ekor <em>Poecile atricapillus</em> dewasa, dengan analisis perekaman listrik terhadap 1.929 neuron eksitatori hipokampus dari 7 individu.</li>
+            <li><strong>Pelacakan Kepala &amp; Mata:</strong> Empat kamera inframerah melacak penanda reflektif di kepala secara 3D (dikalibrasi dengan dua kamera pupil) untuk memetakan arah pandang mata kiri dan mata kanan secara presisi.</li>
+            <li><strong>Tugas Pencarian Visual:</strong> Burung bertengger di tengah arena untuk memindai 4 titik pakan, lalu meluncur cepat (<em>dash</em>) mengambil biji bunga matahari saat target yang tepat menyala.</li>
+          </ul>
+        </div>
+        <aside class="field-note">
+          <h3>Mengapa Mata Kontralateral Menjadi Kunci?</h3>
+          <p>Burung memindai lingkungan dengan gerakan kepala cepat (<em>head saccades</em>) memakai satu mata ke samping (<em>lateral gaze</em>) sebelum menghadap lurus ke target.</p>
+          <p>Perekaman menunjukkan hipokampus belahan <strong>kanan</strong> hanya menyala saat <strong>mata kiri</strong> menatap lokasi target—dan sebaliknya. Sinyal mata ipsilateral (sesisi) hampir tidak memicu respons sel tempat tersebut.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-card" id="interaktif">
+      <div class="sec-kicker">Bagian 02 &bull; Eksplorasi Anatomi &amp; Simulasi</div>
+      <h2>Jalur Visual Kontralateral &amp; Simulator Sel Tempat–Tatapan</h2>
+
+      <div class="anatomy-wrap">
+        <div class="svg-stage">
+          <svg viewBox="0 0 430 250" role="img" aria-label="Skema kepala burung chickadee tampak atas dengan jalur visual kontralateral menuju hipokampus">
+            <rect x="0" y="0" width="430" height="250" fill="#f8f4ec" rx="10" />
+            <text x="16" y="22" fill="#244738" font-size="11" font-family="Georgia, serif" font-weight="bold">SKEMA NEUROANATOMI (TAMPAK ATAS) — P. ATRICAPILLUS</text>
+
+            <!-- Medan Pandang Mata Kiri & Kanan -->
+            <path d="M 155 110 L 35 45 L 35 165 Z" fill="rgba(184, 80, 39, 0.14)" stroke="#b85027" stroke-width="1.2" stroke-dasharray="4 3" />
+            <path d="M 275 110 L 395 45 L 395 165 Z" fill="rgba(36, 71, 56, 0.12)" stroke="#244738" stroke-width="1.2" stroke-dasharray="4 3" />
+
+            <!-- Kepala Burung & Paruh (menghadap atas) -->
+            <polygon points="215,32 200,68 230,68" fill="#3a352f" />
+            <ellipse cx="215" cy="138" rx="68" ry="74" fill="#e6dcc8" stroke="#221f1a" stroke-width="2" />
+            <!-- Topi hitam khas black-capped chickadee -->
+            <path d="M 164 95 Q 215 58 266 95 Q 250 112 215 106 Q 180 112 164 95 Z" fill="#2c2a27" />
+
+            <!-- Mata Kiri & Mata Kanan -->
+            <circle cx="156" cy="112" r="10" fill="#1e1b18" stroke="#ffffff" stroke-width="2" />
+            <circle cx="274" cy="112" r="10" fill="#1e1b18" stroke="#ffffff" stroke-width="2" />
+
+            <!-- Hipokampus Kiri & Kanan di dalam otak -->
+            <ellipse cx="195" cy="166" rx="16" ry="26" fill="#9fb9aa" stroke="#244738" stroke-width="1.8" />
+            <ellipse cx="235" cy="166" rx="16" ry="26" fill="#df9b7a" stroke="#b85027" stroke-width="1.8" />
+
+            <!-- Jalur Saraf Menyilang (Kontralateral) -->
+            <path d="M 164 118 Q 204 138 232 152" fill="none" stroke="#b85027" stroke-width="2.6" />
+            <path d="M 266 118 Q 226 138 198 152" fill="none" stroke="#244738" stroke-width="2.2" stroke-dasharray="4 2" />
+
+            <!-- 4 Hotspot Klik -->
+            <g class="hotspot-dot" data-part="lateral" tabindex="0">
+              <circle cx="88" cy="108" r="11" fill="#b85027" stroke="#ffffff" stroke-width="2.5" />
+              <text x="88" y="112" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">1</text>
+            </g>
+            <g class="hotspot-dot" data-part="saccade" tabindex="0">
+              <circle cx="215" cy="54" r="11" fill="#c68627" stroke="#ffffff" stroke-width="2.5" />
+              <text x="215" y="58" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">2</text>
+            </g>
+            <g class="hotspot-dot" data-part="contra" tabindex="0">
+              <circle cx="215" cy="136" r="11" fill="#244738" stroke="#ffffff" stroke-width="2.5" />
+              <text x="215" y="140" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">3</text>
+            </g>
+            <g class="hotspot-dot" data-part="hippo" tabindex="0">
+              <circle cx="240" cy="176" r="11" fill="#5b5346" stroke="#ffffff" stroke-width="2.5" />
+              <text x="240" y="180" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">4</text>
+            </g>
+
+            <text x="16" y="238" fill="#5b5346" font-size="10">Klik nomor 1–4 pada diagram kepala burung untuk melihat peran tiap struktur.</text>
+          </svg>
+        </div>
+
+        <div class="hotspot-info">
+          <span class="hotspot-tag" id="hs-tag">Titik 3 &bull; Jalur Menyilang</span>
+          <h3 id="hs-title">Pemrosesan Kontralateral</h3>
+          <p id="hs-desc">Sinyal visual dari mata kiri dikirim menyilang menuju hipokampus kanan, dan sebaliknya. Dalam perekaman, neuron hipokampus hanya menembakkan sinyal tatapan ketika mata kontralateral mengarah ke titik target pilihannya.</p>
+          <div class="hotspot-btns" id="hs-btns">
+            <button class="hs-btn" type="button" data-part="lateral">1. Tatapan Lateral</button>
+            <button class="hs-btn" type="button" data-part="saccade">2. Head Saccade</button>
+            <button class="hs-btn active" type="button" data-part="contra">3. Jalur Kontralateral</button>
+            <button class="hs-btn" type="button" data-part="hippo">4. Hipokampus</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-header">
+        <h3>Simulator Arena Pencarian Visual &amp; Perekaman Hipokampus Kanan</h3>
+        <p>Putar sudut kepala burung <em>chickadee</em> atau pilih mode <strong>Meluncur Fisik (Dash)</strong> untuk melihat respons neuron hipokampus kanan (sel tempat &amp; sel tatapan yang peka terhadap <strong>Titik Pakan A</strong>).</p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="canvas-box">
+          <canvas id="gazeCanvas" width="560" height="330"></canvas>
+        </div>
+        <div class="sim-controls">
+          <div>
+            <div style="font-size:0.76rem; font-weight:700; color:var(--forest); text-transform:uppercase; margin-bottom:0.35rem;">Mode Perilaku Burung</div>
+            <div class="btn-row">
+              <button class="choice-btn active" type="button" data-mode="gaze">Memindai (Tatapan)</button>
+              <button class="choice-btn" type="button" data-mode="dash">Meluncur ke Target A</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="ctrl-label" for="angleSlider">
+              <span>Arah Hadap Kepala (Head Saccade)</span>
+              <span id="angleVal">90&deg; (Mata Kiri -> A)</span>
+            </label>
+            <input type="range" id="angleSlider" min="0" max="360" step="5" value="90" />
+          </div>
+
+          <div>
+            <div style="font-size:0.76rem; font-weight:700; color:var(--forest); text-transform:uppercase; margin-bottom:0.35rem;">Pilih Titik Pakan Cepat</div>
+            <div class="btn-row">
+              <button class="choice-btn active-terra" type="button" data-snap="90">Mata Kiri &rarr; Target A</button>
+              <button class="choice-btn" type="button" data-snap="270">Mata Kanan &rarr; Target A</button>
+            </div>
+          </div>
+
+          <div class="sim-readout">
+            <div class="readout-box">
+              <span class="readout-label">Laju Tembak Hipokampus Kanan</span>
+              <span class="readout-num" id="outRate">28 Hz (Aktif)</span>
+            </div>
+            <div class="readout-box">
+              <span class="readout-label">Mata yang Melihat A</span>
+              <span class="readout-num" id="outEye" style="font-size:0.95rem;">Mata Kiri</span>
+            </div>
+          </div>
+
+          <p id="simNote" style="font-size:0.79rem; color:var(--muted); line-height:1.45;">Mata kiri (kontralateral terhadap hipokampus kanan) menatap tepat ke Target A: neuron peta lokasi A menyala kuat meski burung masih bertengger di tengah arena.</p>
+        </div>
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Kategori Neuron Hipokampus (n = 1.929)</th>
+            <th>Proporsi</th>
+            <th>Karakteristik Utama (Payne &amp; Aronov, 2025)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Sel Tempat (<em>Place Cells</em>)</strong></td>
+            <td><strong>62%</strong></td>
+            <td>Aktif ketika burung meluncur (<em>dash</em>) dan berada secara fisik di lokasi target</td>
+          </tr>
+          <tr>
+            <td><strong>Sel Peka Tatapan (<em>Gaze-tuned</em>)</strong></td>
+            <td><strong>57%</strong></td>
+            <td>Aktif ketika mata kontralateral memandang titik target dari pusat arena</td>
+          </tr>
+          <tr>
+            <td><strong>Sel Tempat yang Juga Peka Tatapan</strong></td>
+            <td><strong>75%</strong> dari sel tempat</td>
+            <td>Membuktikan kode lokasi yang sama diaktifkan secara lokal maupun jarak jauh</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="kesimpulan">
+      <div class="sec-kicker">Bagian 03 &bull; Sintesis Temuan</div>
+      <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+      <div class="two-col">
+        <div class="benefit-box">
+          <h3>Kesimpulan Riset</h3>
+          <p>Pada burung penimbun makanan <em>Poecile atricapillus</em>, mayoritas sel tempat di hipokampus (75%) juga diaktifkan dari jarak jauh oleh arah tatapan mata kontralateral. Koordinasi antara gerakan kepala cepat (<em>head saccades</em>) dan hipokampus memungkinkan pemanggilan memori ruang tanpa harus bergerak secara fisik ke lokasi tersebut.</p>
+        </div>
+        <div class="benefit-box">
+          <h3>Manfaat Praktis</h3>
+          <ul>
+            <li><strong>Neurobiologi Kognitif:</strong> Membuka pemahaman baru tentang bagaimana otak visual menggabungkan persepsi jarak jauh dan peta memori spasial.</li>
+            <li><strong>Bio-inspirasi Navigasi AI:</strong> Menjadi acuan perancangan sistem pemetaan visual efisien berbasis pemindaian pandang aktif.</li>
+            <li><strong>Ekologi Satwa:</strong> Memperjelas mekanisme ingatan ruang pada burung penyebar biji yang menjaga regenerasi hutan.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="kuis">
+      <div class="quiz-head">
+        <h2>Kuis Singkat Pemahaman</h2>
+        <div class="quiz-meta">
+          <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+          <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer>
+      BioSci Brief &bull; Field Guide Editorial &bull; Sumber: Payne &amp; Aronov, Nature (2025)
+    </footer>
+  </main>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Hotspot Anatomi Visual-Hipokampus
+    const PARTS = {
+      lateral: {
+        tag: "Titik 1 • Strategi Pemindaian",
+        title: "Tatapan Lateral (Satu Mata Bergantian)",
+        desc: "Karena mata burung terletak di sisi samping kepala, chickadee memindai titik pakan satu per satu dengan mengarahkan pupil mata kiri atau kanan secara bergantian sebelum terbang mendekat."
+      },
+      saccade: {
+        tag: "Titik 2 • Gerak Kepala Cepat",
+        title: "Head Saccades",
+        desc: "Berbeda dari manusia yang banyak menggerakkan bola mata, burung mengubah arah pandang terutama lewat sentakan kepala cepat beberapa kali per detik untuk mengoordinasikan aktivitas neuron hipokampus."
+      },
+      contra: {
+        tag: "Titik 3 • Jalur Menyilang",
+        title: "Pemrosesan Kontralateral",
+        desc: "Sinyal visual dari mata kiri dikirim menyilang menuju hipokampus kanan, dan sebaliknya. Dalam perekaman, neuron hipokampus hanya menembakkan sinyal tatapan ketika mata kontralateral mengarah ke titik target pilihannya."
+      },
+      hippo: {
+        tag: "Titik 4 • Peta Kognitif",
+        title: "Hipokampus (Sel Tempat & Tatapan)",
+        desc: "Dari 1.929 neuron eksitatori yang direkam, 62% merupakan sel tempat dan 75% di antaranya juga peka terhadap arah tatapan—memungkinkan pemanggilan memori lokasi biji dari kejauhan."
+      }
+    };
+
+    const hsTag = document.getElementById("hs-tag");
+    const hsTitle = document.getElementById("hs-title");
+    const hsDesc = document.getElementById("hs-desc");
+    const hsBtns = document.querySelectorAll(".hs-btn");
+    const hsDots = document.querySelectorAll(".hotspot-dot");
+
+    function selectPart(key) {
+      const p = PARTS[key];
+      if (!p) return;
+      hsTag.textContent = p.tag;
+      hsTitle.textContent = p.title;
+      hsDesc.textContent = p.desc;
+      hsBtns.forEach(function (b) {
+        b.classList.toggle("active", b.dataset.part === key);
+      });
+    }
+
+    hsBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () { selectPart(btn.dataset.part); });
+    });
+    hsDots.forEach(function (dot) {
+      dot.addEventListener("click", function () { selectPart(dot.dataset.part); });
+    });
+
+    // 3. Simulasi Canvas Arena Visual & Spike Train Hipokampus Kanan
+    const canvas = document.getElementById("gazeCanvas");
+    const ctx = canvas.getContext("2d");
+    const angleSlider = document.getElementById("angleSlider");
+    const angleVal = document.getElementById("angleVal");
+    const modeBtns = document.querySelectorAll("[data-mode]");
+    const snapBtns = document.querySelectorAll("[data-snap]");
+    const outRate = document.getElementById("outRate");
+    const outEye = document.getElementById("outEye");
+    const simNote = document.getElementById("simNote");
+
+    let curMode = "gaze"; // "gaze" atau "dash"
+    let dashProgress = 0;
+    let spikes = [];
+    let tick = 0;
+
+    // 4 Titik pakan di sekitar pusat arena (cx=205, cy=165): A (Atas), B (Kanan), C (Bawah), D (Kiri)
+    const arenaCX = 205;
+    const arenaCY = 165;
+    const feeders = [
+      { id: "A", x: arenaCX, y: 58, angleToTarget: 270, label: "Target A (Peta Neuron)" },
+      { id: "B", x: arenaCX + 108, y: arenaCY, angleToTarget: 0, label: "Target B" },
+      { id: "C", x: arenaCX, y: 272, angleToTarget: 90, label: "Target C" },
+      { id: "D", x: arenaCX - 108, y: arenaCY, angleToTarget: 180, label: "Target D" }
+    ];
+
+    function angDiff(a, b) {
+      let d = Math.abs(a - b) % 360;
+      return d > 180 ? 360 - d : d;
+    }
+
+    function getNeuralState() {
+      const headDeg = Number(angleSlider.value) % 360;
+      // Di sistem koordinat kanvas: 0 = kanan, 90 = bawah, 180 = kiri, 270 = atas (Target A).
+      // Jika paruh mengarah ke headDeg:
+      // Mata Kiri menghadap (headDeg - 90 + 360) % 360
+      // Mata Kanan menghadap (headDeg + 90) % 360
+      // Agar Mata Kiri melihat ke Atas (270 deg = Target A), paruh mengarah ke 0 deg (Kanan).
+      // Agar konsisten dengan slider intuitif (0=Utara/Atas, 90=Timur/Kanan, 180=Selatan/Bawah, 270=Barat/Kiri):
+      // Mari konversi headDeg (kompas: 0=Atas, 90=Kanan, 180=Bawah, 270=Kiri)
+      // Target A berada di kompas 0 deg (Atas).
+      // Mata Kiri menghadap (headDeg - 90 + 360) % 360. Jadi saat headDeg=90 (Kanan), Mata Kiri menghadap 0 deg (Target A)!
+      // Mata Kanan menghadap (headDeg + 90) % 360. Jadi saat headDeg=270 (Kiri), Mata Kanan menghadap 0 deg (Target A)!
+      const leftEyeCompass = (headDeg - 90 + 360) % 360;
+      const rightEyeCompass = (headDeg + 90) % 360;
+
+      const diffLeftToA = angDiff(leftEyeCompass, 0);
+      const diffRightToA = angDiff(rightEyeCompass, 0);
+
+      let rate = 2; // baseline 2 Hz
+      let eyeSeeingA = "Tidak Ada";
+
+      if (curMode === "dash") {
+        rate = 30;
+        eyeSeeingA = "Lokasi Fisik A";
+      } else {
+        if (diffLeftToA <= 25) {
+          // Mata kiri (kontralateral hipokampus kanan) menatap Target A -> respons kuat!
+          rate = Math.round(28 - (diffLeftToA / 25) * 14);
+          eyeSeeingA = "Mata Kiri (Kontralateral)";
+        } else if (diffRightToA <= 25) {
+          // Mata kanan (ipsilateral hipokampus kanan) menatap Target A -> respons sangat lemah!
+          rate = 3;
+          eyeSeeingA = "Mata Kanan (Ipsilateral)";
+        } else if (angDiff(headDeg, 0) <= 20) {
+          rate = 10;
+          eyeSeeingA = "Frontal (Kedua Mata)";
+        }
+      }
+
+      return { headDeg: headDeg, leftEyeCompass: leftEyeCompass, rightEyeCompass: rightEyeCompass, rate: rate, eyeSeeingA: eyeSeeingA };
+    }
+
+    function updateMeta() {
+      const st = getNeuralState();
+      angleVal.textContent = st.headDeg + "°";
+      outRate.textContent = st.rate + " Hz" + (st.rate >= 18 ? " (Aktif Kuat)" : " (Baseline)");
+      outEye.textContent = st.eyeSeeingA;
+
+      if (curMode === "dash") {
+        simNote.textContent = "Mode Dash (Lokasi Fisik): Burung tiba di Target A, mengaktifkan sel tempat secara lokal (~30 Hz).";
+      } else if (st.eyeSeeingA.indexOf("Kontralateral") !== -1) {
+        simNote.textContent = "Mata kiri (kontralateral terhadap hipokampus kanan) menatap Target A: sel tempat yang sama menyala kuat dari jarak jauh!";
+      } else if (st.eyeSeeingA.indexOf("Ipsilateral") !== -1) {
+        simNote.textContent = "Mata kanan (ipsilateral) menatap Target A: hipokampus kanan hampir tidak merespons (~3 Hz) karena sinyal visual diproses menyilang.";
+      } else {
+        simNote.textContent = "Tatapan mata kiri tidak mengarah ke Target A: neuron peta lokasi A tetap tenang pada laju baseline (~2 Hz).";
+      }
+    }
+
+    modeBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        modeBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        curMode = btn.dataset.mode;
+        dashProgress = 0;
+        updateMeta();
+      });
+    });
+
+    snapBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        snapBtns.forEach(function (b) { b.classList.remove("active-terra"); });
+        btn.classList.add("active-terra");
+        curMode = "gaze";
+        modeBtns.forEach(function (b) { b.classList.toggle("active", b.dataset.mode === "gaze"); });
+        angleSlider.value = btn.dataset.snap;
+        updateMeta();
+      });
+    });
+
+    angleSlider.addEventListener("input", updateMeta);
+
+    function drawGazeSim() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const st = getNeuralState();
+      tick += 0.05;
+
+      if (curMode === "dash") {
+        dashProgress = Math.min(1, dashProgress + 0.02);
+      } else {
+        dashProgress = Math.max(0, dashProgress - 0.05);
+      }
+
+      // Latar arena eksperimen gelap hangat
+      ctx.fillStyle = "#14201a";
+      ctx.fillRect(0, 0, w, h);
+
+      // Arena lingkaran di kiri (pusat arenaCX, arenaCY)
+      ctx.fillStyle = "#1d2e25";
+      ctx.strokeStyle = "#486b57";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(arenaCX, arenaCY, 128, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Gambar 4 titik pakan
+      feeders.forEach(function (f) {
+        const isA = f.id === "A";
+        ctx.fillStyle = isA ? "#c68627" : "#4b5e53";
+        ctx.strokeStyle = isA ? "#fde68a" : "#8ba395";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(f.x, f.y, isA ? 14 : 11, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 11px -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(f.id, f.x, f.y + 4);
+      });
+      ctx.textAlign = "left";
+
+      // Posisi burung (bergeser ke Target A saat mode dash)
+      const birdX = arenaCX;
+      const birdY = arenaCY - dashProgress * 90;
+      const radHead = ((st.headDeg - 90) * Math.PI) / 180; // konversi kompas ke radian kanvas
+
+      // Kerucut tatapan Mata Kiri (kontralateral -> oranye terang) & Mata Kanan (hijau pudar)
+      if (curMode === "gaze") {
+        const radLeft = ((st.leftEyeCompass - 90) * Math.PI) / 180;
+        const radRight = ((st.rightEyeCompass - 90) * Math.PI) / 180;
+
+        ctx.fillStyle = "rgba(217, 91, 38, 0.28)";
+        ctx.beginPath();
+        ctx.moveTo(birdX, birdY);
+        ctx.arc(birdX, birdY, 122, radLeft - 0.24, radLeft + 0.24);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "rgba(134, 239, 172, 0.14)";
+        ctx.beginPath();
+        ctx.moveTo(birdX, birdY);
+        ctx.arc(birdX, birdY, 112, radRight - 0.22, radRight + 0.22);
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      // Gambar tubuh & kepala burung
+      ctx.save();
+      ctx.translate(birdX, birdY);
+      ctx.rotate(radHead);
+      // Paruh
+      ctx.fillStyle = "#e2e8f0";
+      ctx.beginPath();
+      ctx.moveTo(22, 0);
+      ctx.lineTo(10, -5);
+      ctx.lineTo(10, 5);
+      ctx.closePath();
+      ctx.fill();
+      // Kepala & badan
+      ctx.fillStyle = "#2b2825";
+      ctx.strokeStyle = "#f8f4ec";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 14, 10, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      // Mata kiri (atas saat hadap kanan)
+      ctx.fillStyle = "#f97316";
+      ctx.beginPath();
+      ctx.arc(5, -7, 3, 0, Math.PI * 2);
+      ctx.fill();
+      // Mata kanan
+      ctx.fillStyle = "#86efac";
+      ctx.beginPath();
+      ctx.arc(5, 7, 3, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Panel Kanan: Rekaman Spike Train Hipokampus Kanan (Real-time)
+      const px = 360;
+      const py = 52;
+      const pw = 184;
+      const ph = 228;
+
+      ctx.fillStyle = "#0e1713";
+      ctx.strokeStyle = "#3f5f4e";
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(px, py, pw, ph);
+      ctx.strokeRect(px, py, pw, ph);
+
+      ctx.fillStyle = "#f8f4ec";
+      ctx.font = "bold 10.5px -apple-system, sans-serif";
+      ctx.fillText("HIPOKAMPUS KANAN", px + 12, py + 22);
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "9.5px -apple-system, sans-serif";
+      ctx.fillText("Sel Tempat Target A (Spike Train)", px + 12, py + 38);
+
+      // Tambah spike baru sesuai laju tembak (rate Hz)
+      if (Math.random() < st.rate / 55) {
+        spikes.push({ x: px + pw - 10, amp: 18 + Math.random() * 20 });
+      }
+      for (let i = spikes.length - 1; i >= 0; i--) {
+        spikes[i].x -= 2.4;
+        if (spikes[i].x < px + 10) {
+          spikes.splice(i, 1);
+        }
+      }
+
+      // Garis dasar osiloskop
+      const midY = py + 124;
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.3)";
+      ctx.beginPath();
+      ctx.moveTo(px + 10, midY);
+      ctx.lineTo(px + pw - 10, midY);
+      ctx.stroke();
+
+      // Gambar pulsa listrik (spikes)
+      ctx.strokeStyle = st.rate >= 18 ? "#fb923c" : "#6ee7b7";
+      ctx.lineWidth = 1.8;
+      spikes.forEach(function (sp) {
+        ctx.beginPath();
+        ctx.moveTo(sp.x, midY);
+        ctx.lineTo(sp.x, midY - sp.amp);
+        ctx.lineTo(sp.x + 2, midY + 8);
+        ctx.stroke();
+      });
+
+      // Indikator meteran laju tembak
+      const barW = Math.min(pw - 24, ((st.rate / 30) * (pw - 24)));
+      ctx.fillStyle = "#1e2e26";
+      ctx.fillRect(px + 12, py + 178, pw - 24, 14);
+      ctx.fillStyle = st.rate >= 18 ? "#f97316" : "#34d399";
+      ctx.fillRect(px + 12, py + 178, barW, 14);
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "bold 10.5px -apple-system, sans-serif";
+      ctx.fillText("Aktivitas: " + st.rate + " Hz", px + 12, py + 210);
+
+      // Judul atas & legenda bawah
+      ctx.fillStyle = "#f8f4ec";
+      ctx.font = "bold 12px Georgia, serif";
+      ctx.fillText("ARENA PENCARIAN VISUAL CHICKADEE", 16, 24);
+      ctx.fillStyle = "#fb923c";
+      ctx.font = "10px -apple-system, sans-serif";
+      ctx.fillText("■ Pandangan Mata Kiri (Kontralateral)", 16, 314);
+      ctx.fillStyle = "#86efac";
+      ctx.fillText("■ Mata Kanan (Ipsilateral)", 225, 314);
+
+      requestAnimationFrame(drawGazeSim);
+    }
+
+    updateMeta();
+    drawGazeSim();
+
+    // 4. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Berapa proporsi sel tempat (place cells) di hipokampus burung chickadee yang juga merespons arah tatapan mata dari jarak jauh?",
+        options: [
+          "75% dari seluruh sel tempat",
+          "Kurang dari 5%",
+          "0%, karena sel tempat hanya menyala saat burung menyentuh tanah"
+        ],
+        correct: 0,
+        okExp: "Benar. Payne & Aronov (2025) menemukan 75% dari seluruh sel tempat di hipokampus chickadee juga peka terhadap arah tatapan mata.",
+        errExp: "Kurang tepat. Sebanyak 75% dari sel tempat yang direkam ternyata juga aktif saat burung memandang lokasi tersebut dari kejauhan."
+      },
+      {
+        q: "2. Mata manakah yang memicu aktivasi neuron tatapan pada hipokampus belahan kanan burung chickadee?",
+        options: [
+          "Mata kanan saja (ipsilateral)",
+          "Mata kiri (kontralateral), karena sinyal visual diproses menyilang ke hipokampus berlawanan",
+          "Hanya ketika kedua mata burung tertutup rapat"
+        ],
+        correct: 1,
+        okExp: "Benar. Aktivasi sel tempat lewat tatapan bersifat kontralateral: hipokampus kanan merespons objek yang dilihat oleh mata kiri, dan sebaliknya.",
+        errExp: "Kurang tepat. Perekaman membuktikan respons tatapan di hipokampus digerakkan oleh mata kontralateral (berlawanan sisi)."
+      },
+      {
+        q: "3. Bagaimana cara burung chickadee mengarahkan pandangannya saat memindai target di sekitar arena eksperimen?",
+        options: [
+          "Memutar kepala cepat (head saccades) untuk mengarahkan satu mata ke samping (lateral gaze) secara bergantian",
+          "Memancarkan gelombang sonar ultrasonik seperti kelelawar",
+          "Menjaga kepala tetap diam total dan hanya menggerakkan ekornya"
+        ],
+        correct: 0,
+        okExp: "Benar. Burung chickadee menggunakan gerakan kepala cepat (head saccades) dengan tatapan lateral satu mata bergantian untuk memindai target.",
+        errExp: "Kurang tepat. Chickadee mengandalkan gerakan kepala cepat (head saccades) dengan tatapan lateral satu mata secara bergantian."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
