@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Penemuan Kelas Antibiotik Baru Melawan MRSA dengan Explainable AI (Nature, 2024)</title>
+  <meta name="description" content="Penelitian Wong et al. (2024) di Nature menggunakan explainable deep learning untuk menapis 12 juta senyawa dan menemukan kelas antibiotik baru penghambat gradien pH membran MRSA." />
+  <meta name="category" content="Mikrobiologi" />
+  <meta name="date" content="2026-12-12" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-panel: #0e1628;
+      --bg-card: #131f38;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --neon: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.08), transparent 36%),
+        radial-gradient(circle at 86% 20%, rgba(167, 139, 250, 0.08), transparent 38%);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.78rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .back-link:hover { color: var(--neon); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.83rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 0;
+    }
+
+    /* Hero Dark Microscope Lab */
+    .hero {
+      background: var(--bg-panel);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: var(--radius);
+      padding: 1.9rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 0 36px rgba(34, 211, 238, 0.06);
+    }
+
+    .lab-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--neon);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.58rem, 3.4vw, 2.28rem);
+      line-height: 1.22;
+      color: #f8fafc;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-lead {
+      color: var(--muted);
+      font-size: 0.97rem;
+      max-width: 810px;
+      margin-bottom: 1.25rem;
+    }
+
+    .citation-box {
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--violet);
+      border-radius: 0 12px 12px 0;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.35rem;
+      font-size: 0.83rem;
+      color: #cbd5e1;
+    }
+
+    .citation-box p { margin-bottom: 0.65rem; }
+
+    .btn-copy {
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      padding: 0.42rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: rgba(34, 211, 238, 0.25); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+    }
+
+    @media (max-width: 760px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 1.35rem; }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem;
+    }
+
+    .kpi-val {
+      display: block;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--cyan);
+      line-height: 1.2;
+      margin-bottom: 0.2rem;
+    }
+
+    .kpi-card:nth-child(2) .kpi-val { color: var(--violet); }
+    .kpi-card:nth-child(3) .kpi-val { color: var(--neon); }
+    .kpi-card:nth-child(4) .kpi-val { color: var(--warn); }
+
+    .kpi-label {
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    /* Section Panels */
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .sec-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--violet);
+      margin-bottom: 0.25rem;
+    }
+
+    .panel h2 {
+      font-size: 1.42rem;
+      color: #f8fafc;
+      margin-bottom: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.3rem;
+    }
+
+    @media (max-width: 760px) {
+      .method-grid { grid-template-columns: 1fr; }
+    }
+
+    .method-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      font-size: 0.9rem;
+    }
+
+    .method-card h3 {
+      font-size: 1rem;
+      color: var(--cyan);
+      margin-bottom: 0.55rem;
+    }
+
+    .method-card ul {
+      padding-left: 1.15rem;
+      color: #cbd5e1;
+    }
+
+    .method-card li + li { margin-top: 0.45rem; }
+
+    /* Interactive Microscope & Petri Dish Lab */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    .scope-frame {
+      background: #04070e;
+      border: 1.5px solid rgba(34, 211, 238, 0.35);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: inset 0 0 28px rgba(34, 211, 238, 0.08);
+    }
+
+    .scope-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0.9rem;
+      background: rgba(19, 31, 56, 0.85);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    canvas#pmfCanvas {
+      width: 100%;
+      height: 335px;
+      display: block;
+    }
+
+    .petri-console {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .drug-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .drug-btn {
+      background: rgba(7, 11, 20, 0.75);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.54rem 0.5rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .drug-btn.active {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .slider-block label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+    }
+
+    .slider-block input[type="range"] {
+      width: 100%;
+      accent-color: var(--neon);
+      cursor: pointer;
+    }
+
+    .petri-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem;
+    }
+
+    canvas#petriCanvas {
+      width: 126px;
+      height: 126px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(52, 211, 153, 0.5);
+      background: #050c12;
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.14);
+    }
+
+    .petri-stats {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+
+    .petri-stats strong {
+      color: var(--neon);
+      font-size: 0.94rem;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.35rem;
+      font-size: 0.86rem;
+    }
+
+    .compare-table th, .compare-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compare-table th {
+      background: var(--bg-card);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Practical */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .info-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .info-box h3 {
+      color: var(--neon);
+      font-size: 1.02rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .info-box ul {
+      padding-left: 1.15rem;
+      color: #cbd5e1;
+    }
+
+    .info-box li + li { margin-top: 0.45rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-head h2 { border: none; margin: 0; padding: 0; }
+    .quiz-meta { display: flex; align-items: center; gap: 0.6rem; }
+
+    .score-pill {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--neon);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.32rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #f8fafc;
+      margin-bottom: 0.7rem;
+    }
+
+    .q-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .q-opt {
+      text-align: left;
+      background: rgba(7, 11, 20, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.68rem 0.9rem;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--cyan); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: rgba(16, 185, 129, 0.18); border-color: #34d399; color: #a7f3d0; font-weight: 700; }
+    .q-opt.wrong { background: rgba(248, 113, 113, 0.16); border-color: #f87171; color: #fecaca; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    .q-exp.is-correct { background: rgba(16, 185, 129, 0.14); color: #a7f3d0; border-left: 3px solid #34d399; }
+    .q-exp.is-wrong { background: rgba(248, 113, 113, 0.14); color: #fecaca; border-left: 3px solid #f87171; }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <div class="nav-links">
+        <a href="#latar">Latar &amp; Metode</a>
+        <a href="#simulasi">Lab Mikroskop</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="lab-badge">Dark Microscope Lab &bull; Mikrobiologi &amp; AI Penemuan Obat</div>
+      <h1>Explainable Deep Learning Menemukan Kelas Antibiotik Baru Penghambat Gradien pH Membran MRSA</h1>
+      <p class="hero-lead">Penapisan virtual terhadap 12 juta molekul dengan jaringan saraf graf yang dapat dijelaskan mengungkap kelas struktural antibiotik baru yang meruntuhkan gradien pH membran <em>Staphylococcus aureus</em> resisten metisilin (MRSA) dengan toksisitas rendah bagi sel manusia.</p>
+
+      <div class="citation-box">
+        <p id="citation-text">Wong, F., Zheng, E.J., Valeri, J.A., Donghia, N.M., Anahtar, M.N., Omori, S., Li, A., Cubillos-Ruiz, A., Krishnan, A., Jin, W., Manson, A.L., Friedrichs, J., Helbig, R., Hajian, B., Fiejtek, D.K., Wagner, F.F., Soutter, H.H., Earl, A.M., Stokes, J.M., Renner, L.D. &amp; Collins, J.J. (2024) 'Discovery of a structural class of antibiotics with explainable deep learning', Nature, 626(7997), pp. 177–185. https://doi.org/10.1038/s41586-023-06887-8</p>
+        <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-val">12,07 Juta</span>
+          <span class="kpi-label">Senyawa ditapis secara virtual</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">39.312</span>
+          <span class="kpi-label">Senyawa data latih eksperimental</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">283</span>
+          <span class="kpi-label">Kandidat diuji di laboratorium</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">&Delta;pH (PMF)</span>
+          <span class="kpi-label">Target membran sitoplasma MRSA</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel" id="latar">
+      <div class="sec-tag">Bagian 01 &bull; Latar Belakang &amp; Desain Riset</div>
+      <h2>Bagaimana AI Menemukan Substruktur Antibiotik Baru?</h2>
+      <div class="method-grid">
+        <div class="method-card">
+          <h3>Masalah Riset &amp; Subjek</h3>
+          <p style="color:#cbd5e1; margin-bottom:0.65rem;">Infeksi bakteri <em>Staphylococcus aureus</em> resisten metisilin (MRSA) dan enterokokus resisten vankomisin (VRE) menjadi ancaman serius di rumah sakit. Model AI penemuan obat sebelumnya bekerja seperti "kotak hitam" sehingga peneliti tidak tahu gugus kimia mana yang sebenarnya membunuh bakteri.</p>
+          <p style="color:#cbd5e1;">Tim MIT dan Broad Institute melatih model <strong>explainable deep learning</strong> untuk menyaring aktivitas antibakteri sekaligus keamanan terhadap tiga jenis sel manusia (HepG2, HSkMC, dan IMR-90).</p>
+        </div>
+        <div class="method-card">
+          <h3>Metode Penelitian</h3>
+          <ul>
+            <li><strong>Pelatihan Model Graf:</strong> Uji laboratorium 39.312 senyawa terhadap <em>S. aureus</em> dan sel manusia sebagai data latih ansambel jaringan saraf graf.</li>
+            <li><strong>Ekstraksi Substruktur:</strong> Penapisan 12.076.365 senyawa diikuti pencarian pohon Monte Carlo untuk menyoroti substruktur kimia penentu efektivitas.</li>
+            <li><strong>Validasi <em>In Vitro</em> &amp; <em>In Vivo</em>:</strong> Uji 283 kandidat di laboratorium, analisis mekanisme gaya gerak proton (PMF), serta uji infeksi kulit dan paha MRSA pada mencit.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="simulasi">
+      <div class="sec-tag">Bagian 02 &bull; Panel Eksperimen Fluoresen</div>
+      <h2>Simulasi Keruntuhan Gradien pH (&Delta;pH) Membran MRSA &amp; Cawan Uji</h2>
+
+      <div class="lab-grid">
+        <div class="scope-frame">
+          <div class="scope-bar">
+            <span id="scope-title">FLUORESCENCE VIEW: KANDIDAT ANTIBIOTIK AI PADA MRSA</span>
+            <span id="scope-status">GRADIEN &Delta;pH RUNTUH</span>
+          </div>
+          <canvas id="pmfCanvas" width="600" height="335"></canvas>
+        </div>
+
+        <div class="petri-console">
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--cyan); text-transform:uppercase; margin-bottom:0.45rem;">Pilih Senyawa Uji pada MRSA</div>
+            <div class="drug-group">
+              <button class="drug-btn active" type="button" data-drug="ai">Antibiotik Kelas Baru (AI)</button>
+              <button class="drug-btn" type="button" data-drug="meth">Metisilin (Kontrol)</button>
+            </div>
+          </div>
+
+          <div class="slider-block">
+            <label for="concSlider">
+              <span>Konsentrasi Senyawa</span>
+              <span id="concVal">4.0 &mu;g/mL</span>
+            </label>
+            <input type="range" id="concSlider" min="0" max="16" step="1" value="4" />
+          </div>
+
+          <div class="petri-wrap">
+            <canvas id="petriCanvas" width="126" height="126"></canvas>
+            <div class="petri-stats">
+              <div>Hambatan Koloni MRSA: <strong id="outInhib">92%</strong></div>
+              <div>Viabilitas Sel Manusia: <strong id="outHuman">Tinggi (&gt;90%)</strong></div>
+              <div id="petriNote" style="font-size:0.75rem; line-height:1.4;">Senyawa kelas baru ini meruntuhkan gradien &Delta;pH membran MRSA sehingga sintesis ATP berhenti, sementara sel manusia tetap aman.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Aspek Pengujian</th>
+            <th>Antibiotik Kelas Baru (Wong et al., 2024)</th>
+            <th>Metisilin pada Galur MRSA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Target Molekuler</strong></td>
+            <td>Gaya gerak proton (PMF): meruntuhkan gradien &Delta;pH membran</td>
+            <td>Protein pengikat penisilin (PBP) dinding sel</td>
+          </tr>
+          <tr>
+            <td><strong>Aktivitas terhadap MRSA &amp; VRE</strong></td>
+            <td>Aktif kuat; menurunkan titer MRSA pada model kulit &amp; paha mencit</td>
+            <td>Resisten (PBP2a yang bermutasi tidak mengikat metisilin)</td>
+          </tr>
+          <tr>
+            <td><strong>Keamanan Sel Manusia</strong></td>
+            <td>Diprediksi &amp; teruji rendah toksisitas pada HepG2, HSkMC, IMR-90</td>
+            <td>Aman secara umum, tetapi tidak efektif melawan MRSA</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="kesimpulan">
+      <div class="sec-tag">Bagian 03 &bull; Sintesis &amp; Aplikasi</div>
+      <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+      <div class="two-col">
+        <div class="info-box">
+          <h3>Kesimpulan Riset</h3>
+          <p style="color:#cbd5e1;">Model <em>explainable deep learning</em> berhasil menapis lebih dari 12 juta molekul dan mengidentifikasi kelas struktural antibiotik baru yang efektif melawan MRSA dan VRE. Kandidat ini bekerja dengan meruntuhkan gradien pH membran bakteri secara selektif, rendah toksisitas terhadap sel manusia, dan efektif pada dua model infeksi mencit.</p>
+        </div>
+        <div class="info-box">
+          <h3>Manfaat Praktis</h3>
+          <ul>
+            <li><strong>Penapisan Obat Terukur:</strong> Menggabungkan prediksi efektivitas antibakteri dan keamanan sel manusia secara bersamaan sejak tahap komputasi.</li>
+            <li><strong>Solusi Resistensi MRSA/VRE:</strong> Memberikan kerangka kimia baru yang belum memiliki mekanisme resistensi silang pada bakteri rumah sakit.</li>
+            <li><strong>Kimia Medisinal Terarah:</strong> Identifikasi substruktur aktif oleh AI memudahkan peneliti menyempurnakan molekul untuk uji klinis lanjut.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="kuis">
+      <div class="quiz-head">
+        <h2>Kuis Singkat Pemahaman</h2>
+        <div class="quiz-meta">
+          <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+          <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer>
+      BioSci Brief &bull; Dark Microscope Lab &bull; Sumber: Wong et al., Nature (2024)
+    </footer>
+  </main>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Simulasi Membran MRSA (Gradien pH / PMF) & Cawan Petri
+    const pmfCanvas = document.getElementById("pmfCanvas");
+    const ctx = pmfCanvas.getContext("2d");
+    const petriCanvas = document.getElementById("petriCanvas");
+    const pCtx = petriCanvas.getContext("2d");
+
+    const drugBtns = document.querySelectorAll(".drug-btn");
+    const concSlider = document.getElementById("concSlider");
+    const concVal = document.getElementById("concVal");
+    const scopeTitle = document.getElementById("scope-title");
+    const scopeStatus = document.getElementById("scope-status");
+    const outInhib = document.getElementById("outInhib");
+    const outHuman = document.getElementById("outHuman");
+    const petriNote = document.getElementById("petriNote");
+
+    let curDrug = "ai";
+    let tick = 0;
+
+    // 28 ion proton (H+) di luar (atas membran) dan dalam sitoplasma (bawah membran)
+    const protons = [];
+    for (let i = 0; i < 28; i++) {
+      protons.push({
+        x: 34 + Math.random() * 532,
+        y: 52 + Math.random() * 78,
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: (Math.random() - 0.5) * 1.1
+      });
+    }
+
+    // 48 koloni MRSA pada cawan petri
+    const colonies = [];
+    for (let i = 0; i < 48; i++) {
+      const angle = (i * 2.39996) % (Math.PI * 2);
+      const radius = 14 + Math.sqrt(i / 48) * 42;
+      colonies.push({
+        x: 63 + Math.cos(angle) * radius,
+        y: 63 + Math.sin(angle) * radius,
+        r: 2.3 + (i % 3) * 0.65,
+        dist: radius
+      });
+    }
+
+    function getState() {
+      const conc = Number(concSlider.value);
+      let collapse = 0;
+      let inhib = 0;
+
+      if (curDrug === "ai") {
+        collapse = Math.min(1, conc / 4.5);
+        if (conc === 0) inhib = 0;
+        else if (conc < 4) inhib = Math.round(92 * (conc / 4));
+        else inhib = Math.min(99, Math.round(92 + (conc - 4) * 0.6));
+      } else {
+        collapse = 0;
+        inhib = Math.min(10, Math.round(conc * 0.5));
+      }
+      return { conc: conc, collapse: collapse, inhib: inhib };
+    }
+
+    function updateUI() {
+      const st = getState();
+      concVal.textContent = st.conc.toFixed(1) + " µg/mL";
+      outInhib.textContent = st.inhib + "%";
+      outHuman.textContent = curDrug === "ai" && st.conc <= 12 ? "Tinggi (>90%)" : curDrug === "ai" ? "Terkendali (~85%)" : "Tinggi (>95%)";
+
+      if (curDrug === "ai") {
+        scopeTitle.textContent = "FLUORESCENCE VIEW: KANDIDAT ANTIBIOTIK AI PADA MRSA";
+        if (st.conc === 0) {
+          scopeStatus.textContent = "GRADIEN ΔpH NORMAL";
+          scopeStatus.style.color = "#34d399";
+          petriNote.textContent = "Tanpa antibiotik, proton H+ terjaga pekat di luar membran untuk menggerakkan sintesis ATP dan pertumbuhan MRSA.";
+        } else if (st.conc < 3) {
+          scopeStatus.textContent = "ΔpH MULAI MELEMAH";
+          scopeStatus.style.color = "#fbbf24";
+          petriNote.textContent = "Konsentrasi rendah: sebagian proton mulai bocor kembali ke sitoplasma, pertumbuhan MRSA melambat.";
+        } else {
+          scopeStatus.textContent = "GRADIEN ΔpH RUNTUH";
+          scopeStatus.style.color = "#f87171";
+          petriNote.textContent = "Senyawa AI meruntuhkan gradien ΔpH membran sitoplasma MRSA secara selektif, menghentikan produksi ATP dan membentuk zona hambat lebar.";
+        }
+      } else {
+        scopeTitle.textContent = "FLUORESCENCE VIEW: METISILIN PADA GALUR MRSA";
+        scopeStatus.textContent = "MRSA RESISTEN";
+        scopeStatus.style.color = "#fbbf24";
+        petriNote.textContent = "Galur MRSA membawa PBP2a resisten terhadap metisilin; membran dan sintesis ATP bakteri tetap normal di cawan petri.";
+      }
+      drawPetri(st);
+    }
+
+    function drawPetri(st) {
+      pCtx.clearRect(0, 0, 126, 126);
+      const grad = pCtx.createRadialGradient(63, 63, 6, 63, 63, 62);
+      grad.addColorStop(0, "#0b1a24");
+      grad.addColorStop(1, "#040910");
+      pCtx.fillStyle = grad;
+      pCtx.beginPath();
+      pCtx.arc(63, 63, 61, 0, Math.PI * 2);
+      pCtx.fill();
+
+      const clearR = curDrug === "ai" ? 8 + st.collapse * 42 : 8 + st.conc * 0.4;
+      if (st.conc > 0) {
+        pCtx.fillStyle = "rgba(34, 211, 238, 0.12)";
+        pCtx.strokeStyle = "rgba(34, 211, 238, 0.48)";
+        pCtx.lineWidth = 1;
+        pCtx.beginPath();
+        pCtx.arc(63, 63, clearR, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.stroke();
+      }
+
+      colonies.forEach(function (c) {
+        if (c.dist < clearR) return;
+        pCtx.beginPath();
+        pCtx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        pCtx.fillStyle = "#fbbf24";
+        pCtx.shadowColor = "#fbbf24";
+        pCtx.shadowBlur = 5;
+        pCtx.fill();
+      });
+      pCtx.shadowBlur = 0;
+
+      pCtx.fillStyle = "#e2e8f0";
+      pCtx.beginPath();
+      pCtx.arc(63, 63, 8, 0, Math.PI * 2);
+      pCtx.fill();
+      pCtx.fillStyle = "#0f172a";
+      pCtx.font = "bold 7px -apple-system, sans-serif";
+      pCtx.textAlign = "center";
+      pCtx.fillText(curDrug === "ai" ? "AI" : "MET", 63, 65.5);
+      pCtx.textAlign = "left";
+    }
+
+    function drawPMFScope() {
+      const w = pmfCanvas.width;
+      const h = pmfCanvas.height;
+      const st = getState();
+      tick += 0.05;
+
+      ctx.fillStyle = "#050912";
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid koordinat
+      ctx.strokeStyle = "rgba(34, 211, 238, 0.05)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 30) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 30) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      // Membran Sitoplasma Bakteri (lapisan ganda fosfolipid di tengah: y=148..194)
+      ctx.fillStyle = "rgba(167, 139, 250, 0.14)";
+      ctx.fillRect(20, 148, w - 40, 46);
+      ctx.strokeStyle = st.collapse > 0.5 ? "#f87171" : "#a78bfa";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(20, 148, w - 40, 46);
+
+      // Kepala fosfolipid atas & bawah
+      for (let bx = 30; bx < w - 28; bx += 18) {
+        ctx.fillStyle = "#a78bfa";
+        ctx.beginPath();
+        ctx.arc(bx, 154, 4, 0, Math.PI * 2);
+        ctx.arc(bx, 188, 4, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Kompleks ATP Synthase di tengah kanan (x=435)
+      const atpActive = st.collapse < 0.55;
+      ctx.fillStyle = atpActive ? "rgba(52, 211, 153, 0.3)" : "rgba(148, 163, 184, 0.2)";
+      ctx.strokeStyle = atpActive ? "#34d399" : "#64748b";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.roundRect(412, 136, 48, 72, 12);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 9px -apple-system, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("ATP", 436, 169);
+      ctx.fillText(atpActive ? "AKTIF" : "STOP", 436, 181);
+      ctx.textAlign = "left";
+
+      // Molekul kandidat antibiotik AI menempel di membran (cyan)
+      if (curDrug === "ai" && st.conc > 0) {
+        const drugNodes = Math.min(8, Math.ceil(st.conc / 2));
+        for (let d = 0; d < drugNodes; d++) {
+          const dx = 68 + d * 42;
+          const dy = 171 + Math.sin(tick * 2 + d) * 4;
+          ctx.fillStyle = "#22d3ee";
+          ctx.shadowColor = "#22d3ee";
+          ctx.shadowBlur = 8;
+          ctx.beginPath();
+          ctx.arc(dx, dy, 6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.shadowBlur = 0;
+      }
+
+      // Animasi ion Proton (H+): saat ΔpH utuh menumpuk di luar (atas), saat runtuh menyebar merata ke sitoplasma (bawah)
+      const targetBottomCount = Math.round(4 + st.collapse * 12);
+      protons.forEach(function (p, idx) {
+        p.x += p.vx;
+        p.y += p.vy;
+        if (p.x < 30 || p.x > w - 30) p.vx *= -1;
+
+        const shouldBeInside = idx < targetBottomCount;
+        if (shouldBeInside) {
+          if (p.y < 208) p.y += 2.2;
+          if (p.y > 286) p.vy = -Math.abs(p.vy);
+        } else {
+          if (p.y > 136) p.y -= 2.2;
+          if (p.y < 52) p.vy = Math.abs(p.vy);
+        }
+
+        ctx.fillStyle = shouldBeInside && st.collapse > 0.4 ? "#f87171" : "#34d399";
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 4.2, 0, Math.PI * 2);
+        ctx.fill();
+      });
+
+      // Label zona
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 11.5px -apple-system, sans-serif";
+      ctx.fillText("RUANG LUAR MEMBRAN (KONSENTRASI H+ TINGGI)", 24, 28);
+      ctx.fillStyle = "#22d3ee";
+      ctx.font = "10.5px -apple-system, sans-serif";
+      ctx.fillText("Membran Sitoplasma S. aureus (MRSA)", 24, 142);
+
+      ctx.fillStyle = st.collapse > 0.5 ? "#fca5a5" : "#a7f3d0";
+      ctx.font = "bold 11px -apple-system, sans-serif";
+      ctx.fillText(
+        st.collapse > 0.5
+          ? "SITOPLASMA: PROTON H+ MENYEIMBANG (ΔpH RUNTUH) -> PRODUKSI ATP TERHENTI"
+          : "SITOPLASMA: GRADIEN ΔpH TERJAGA -> SINTESIS ATP & PERTUMBUHAN MRSA AKTIF",
+        24,
+        314
+      );
+
+      requestAnimationFrame(drawPMFScope);
+    }
+
+    drugBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        drugBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        curDrug = btn.dataset.drug;
+        updateUI();
+      });
+    });
+
+    concSlider.addEventListener("input", updateUI);
+
+    updateUI();
+    drawPMFScope();
+
+    // 3. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Apa keunggulan utama pendekatan 'explainable deep learning' dalam penelitian Wong et al. (2024) dibandingkan model AI kotak hitam biasa?",
+        options: [
+          "Model dapat mengidentifikasi substruktur kimia spesifik yang bertanggung jawab atas aktivitas antibakteri",
+          "Model dapat langsung menyuntikkan obat ke pasien tanpa uji laboratorium",
+          "Model hanya membutuhkan 10 senyawa sebagai data latih"
+        ],
+        correct: 0,
+        okExp: "Benar. Dengan pencarian pohon Monte Carlo, peneliti mengekstrak substruktur kimia penentu efektivitas antibakteri dari jaringan saraf graf.",
+        errExp: "Kurang tepat. Keunggulan utamanya adalah kemampuan mengekstrak substruktur kimia yang menjelaskan alasan senyawa aktif membunuh bakteri."
+      },
+      {
+        q: "2. Bagaimana mekanisme kerja kelas antibiotik baru temuan AI tersebut dalam mematikan bakteri MRSA?",
+        options: [
+          "Menghambat sintesis klorofil di dalam membran sel bakteri",
+          "Meruntuhkan gradien pH transmembran (ΔpH) yang mengganggu gaya gerak proton (PMF) bakteri",
+          "Mengubah bakteri MRSA menjadi virus bakteriofag"
+        ],
+        correct: 1,
+        okExp: "Benar. Senyawa ini secara selektif meruntuhkan komponen gradien pH (ΔpH) dari gaya gerak proton pada membran sitoplasma bakteri.",
+        errExp: "Kurang tepat. Mekanisme kerjanya adalah mengganggu gaya gerak proton (PMF) dengan meruntuhkan gradien pH transmembran (ΔpH) bakteri."
+      },
+      {
+        q: "3. Mengapa model AI dalam studi ini juga dilatih menggunakan data uji pada tiga lini sel manusia (HepG2, HSkMC, dan IMR-90)?",
+        options: [
+          "Untuk memastikan kandidat antibiotik yang dipilih memiliki toksisitas rendah terhadap sel manusia sejak tahap penapisan virtual",
+          "Untuk membuat antibiotik mampu membunuh sel otot manusia lebih cepat",
+          "Karena bakteri MRSA hanya bisa tumbuh di dalam sel hati manusia"
+        ],
+        correct: 0,
+        okExp: "Benar. Pelatihan model toksisitas pada sel manusia membantu menyaring 12 juta senyawa agar kandidat yang lolos efektif membunuh bakteri sekaligus aman bagi sel inang.",
+        errExp: "Kurang tepat. Pengujian pada tiga lini sel manusia bertujuan menyaring kandidat senyawa dengan toksisitas rendah sejak tahap penapisan AI."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
