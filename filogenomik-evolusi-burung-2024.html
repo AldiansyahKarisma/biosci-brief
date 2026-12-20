@@ -1,0 +1,1224 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Filogenomik 363 Spesies Burung &amp; Klad Baru Elementaves (Nature, 2024)</title>
+  <meta name="description" content="Penelitian Stiller et al. (2024) di Nature menganalisis 63.430 lokus dari 363 spesies burung, mengelompokkan Neoaves ke dalam 4 klad utama termasuk Elementaves pasca-kepunahan K-Pg." />
+  <meta name="category" content="Zoologi" />
+  <meta name="date" content="2026-12-19" />
+  <style>
+    :root {
+      --bg: #f8f4ec;
+      --paper: #fffdf8;
+      --paper-warm: #efe7d6;
+      --ink: #221f1a;
+      --muted: #5b5346;
+      --forest: #244738;
+      --forest-soft: #e2eee7;
+      --terracotta: #b85027;
+      --terracotta-soft: #f9e8df;
+      --ochre: #c68627;
+      --line: #d7ccb8;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    h1, h2, h3, .editorial {
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+      letter-spacing: -0.015em;
+    }
+
+    .topbar {
+      background: var(--paper);
+      border-bottom: 1.5px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .back-link:hover { color: var(--terracotta); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.95rem;
+      font-size: 0.83rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--terracotta); }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 0;
+    }
+
+    /* Field Guide Editorial Masthead */
+    .masthead {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-top: 5px solid var(--forest);
+      border-radius: var(--radius);
+      padding: 1.95rem;
+      margin-bottom: 1.7rem;
+      box-shadow: 0 6px 22px rgba(34, 31, 26, 0.05);
+    }
+
+    .issue-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      font-weight: 700;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.7rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .masthead { padding: 1.35rem; }
+    }
+
+    .masthead h1 {
+      font-size: clamp(1.7rem, 3.5vw, 2.34rem);
+      line-height: 1.2;
+      color: var(--forest);
+      margin-bottom: 0.85rem;
+    }
+
+    .lead {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .citation-box {
+      background: var(--paper-warm);
+      border-left: 4px solid var(--terracotta);
+      padding: 0.9rem 1rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.83rem;
+      color: var(--ink);
+    }
+
+    .citation-box p { margin-bottom: 0.65rem; }
+
+    .btn-copy {
+      background: var(--forest);
+      color: #ffffff;
+      border: none;
+      padding: 0.44rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: #1a3529; }
+
+    .specimen-card {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .specimen-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .specimen-latin {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+
+    .stat-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .stat-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .stat-val {
+      font-family: Georgia, serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .stat-desc {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .sec-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-card h2 {
+      font-size: 1.48rem;
+      color: var(--forest);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Asymmetric 2-Column Editorial Method Block */
+    .asym-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      gap: 1.45rem;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .asym-grid { grid-template-columns: 1fr; }
+    }
+
+    .method-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 0.75rem;
+    }
+
+    .method-list li {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--forest);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+
+    .field-note {
+      background: var(--forest-soft);
+      border: 1px solid #b8d2c3;
+      border-radius: 12px;
+      padding: 1.1rem;
+      font-size: 0.88rem;
+    }
+
+    .field-note h3 {
+      font-size: 1.04rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .field-note p + p { margin-top: 0.6rem; }
+
+    /* Interactive Part 1: Clade & Habitat Hotspots */
+    .anatomy-wrap {
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      gap: 1.3rem;
+      align-items: center;
+      margin-bottom: 1.7rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    @media (max-width: 760px) {
+      .anatomy-wrap { grid-template-columns: 1fr; }
+    }
+
+    .svg-stage {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 0.9rem;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hotspot-dot {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hotspot-dot:hover { transform: scale(1.18); }
+
+    .hotspot-info {
+      background: var(--paper-warm);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .hotspot-tag {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hotspot-info h3 {
+      font-size: 1.18rem;
+      color: var(--forest);
+      margin-bottom: 0.45rem;
+    }
+
+    .hotspot-info p {
+      font-size: 0.89rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hotspot-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .hs-btn {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hs-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    /* Interactive Part 2: Live Canvas K-Pg Radiation & ILS Simulator */
+    .sim-header { margin-bottom: 0.9rem; }
+    .sim-header h3 { font-size: 1.2rem; color: var(--forest); margin-bottom: 0.25rem; }
+    .sim-header p { font-size: 0.88rem; color: var(--muted); }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .canvas-box {
+      background: #16221c;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--forest);
+    }
+
+    canvas#avianCanvas {
+      width: 100%;
+      height: 330px;
+      display: block;
+    }
+
+    .sim-controls {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.88rem;
+    }
+
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.3rem;
+    }
+
+    .sim-controls input[type="range"] {
+      width: 100%;
+      accent-color: var(--terracotta);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    .choice-btn {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      padding: 0.48rem 0.4rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .choice-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    .sim-readout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .readout-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.52rem 0.65rem;
+    }
+
+    .readout-label {
+      font-size: 0.71rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .readout-num {
+      font-family: Georgia, serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .compare-table th, .compare-table td {
+      text-align: left;
+      padding: 0.62rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compare-table th {
+      background: var(--paper-warm);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Benefits */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .benefit-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .benefit-box h3 {
+      font-size: 1.06rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .benefit-box ul { padding-left: 1.15rem; }
+    .benefit-box li + li { margin-top: 0.42rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quiz-head h2 { border: none; margin: 0; padding: 0; }
+    .quiz-meta { display: flex; align-items: center; gap: 0.6rem; }
+
+    .score-pill {
+      background: var(--forest-soft);
+      color: var(--forest);
+      border: 1.5px solid #9cc0ad;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--paper-warm);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      padding: 0.3rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+    .q-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .q-text { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.7rem; }
+    .q-opts { display: flex; flex-direction: column; gap: 0.45rem; }
+
+    .q-opt {
+      text-align: left;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 9px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--forest); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: #e3f4ea; border-color: #2f855a; color: #1c4d34; font-weight: 700; }
+    .q-opt.wrong { background: #fdeaea; border-color: #c53030; color: #742a2a; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    .q-exp.is-correct { background: #e3f4ea; color: #1c4d34; border-left: 3px solid #2f855a; }
+    .q-exp.is-wrong { background: #fdeaea; color: #742a2a; border-left: 3px solid #c53030; }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <div class="nav-links">
+        <a href="#latar">Latar &amp; Metode</a>
+        <a href="#interaktif">Klad &amp; Simulasi</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="masthead">
+      <div class="issue-line">
+        <span>Field Guide Editorial &bull; Zoologi / Ornitologi &amp; Filogenomik</span>
+        <span>Nature (2024)</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <h1>Peta Genom 363 Spesies Burung Mengurai Empat Klad Utama Neoaves Pasca-Kepunahan K–Pg</h1>
+          <p class="lead">Analisis 63.430 lokus genomik yang mewakili 92% famili burung dunia memperkenalkan klad baru <strong>Elementaves</strong> serta mencatat lonjakan populasi efektif, laju evolusi DNA, dan ukuran otak relatif setelah batas K–Pg (~66 juta tahun lalu).</p>
+          <div class="citation-box">
+            <p id="citation-text">Stiller, J., Feng, S., Chowdhury, A.-A., Rivas-González, I., Duchêne, D.A., Fang, Q., Deng, Y. et al. (2024) 'Complexity of avian evolution revealed by family-level genomes', Nature, 629(8013), pp. 851–860. https://doi.org/10.1038/s41586-024-07323-1</p>
+            <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+          </div>
+        </div>
+
+        <aside class="specimen-card" aria-label="Ringkasan Data Spesimen">
+          <div class="specimen-label">Cakupan Konsorsium B10K</div>
+          <div class="specimen-latin">Class Aves (Neoaves)</div>
+          <div class="stat-list">
+            <div class="stat-item">
+              <span class="stat-val">363</span>
+              <span class="stat-desc">Spesies burung disekuensing</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">92%</span>
+              <span class="stat-desc">Famili burung dunia (218 famili)</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">63.430</span>
+              <span class="stat-desc">Lokus genomik dianalisis</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">4 Klad</span>
+              <span class="stat-desc">Pembagian utama Neoaves</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="section-card" id="latar">
+      <div class="sec-kicker">Bagian 01 &bull; Konteks Riset</div>
+      <h2>Latar Belakang &amp; Metode Penelitian</h2>
+      <div class="asym-grid">
+        <div>
+          <p>Hubungan kekerabatan di pangkal <strong>Neoaves</strong>—kelompok yang mencakup sekitar 95% dari lebih dari 10.000 spesies burung modern—telah lama menjadi salah satu simpul tersulit dalam biosistematika. Pemisahan garis keturunan yang berlangsung sangat cepat segera setelah kepunahan dinosaurus non-unggas membuat banyak pohon gen saling bertentangan.</p>
+          <ul class="method-list">
+            <li><strong>Sampel Tingkat Famili:</strong> 363 genom burung (218 famili, mencakup 92% famili burung modern) dari proyek internasional <em>Bird 10,000 Genomes</em> (B10K).</li>
+            <li><strong>Skala 63.430 Lokus:</strong> Peneliti membandingkan lokus intergenik, intron, ekson, dan UCE menggunakan metode koalesen multisesies, dengan penekanan pada lokus non-penyandi untuk menghindari bias seleksi protein.</li>
+            <li><strong>Pemodelan Evolusi:</strong> Melacak dinamika ukuran populasi efektif (<em>N<sub>e</sub></em>), laju substitusi nukleotida, tingkat <em>incomplete lineage sorting</em> (ILS), serta perubahan ukuran otak relatif melintasi batas K–Pg (66 juta tahun lalu).</li>
+          </ul>
+        </div>
+        <aside class="field-note">
+          <h3>Mengapa Nama "Elementaves"?</h3>
+          <p>Salah satu hasil utama pohon 63.430 lokus ini adalah terbentuknya klad baru besar bernama <strong>Elementaves</strong>, merujuk pada empat elemen klasik yang mewakili relung hidup anggotanya:</p>
+          <p><strong>Air</strong> (penguin, albatros, pelikan), <strong>Darat</strong> (burung pantai, bangau), <strong>Udara</strong> (walet, kolibri, cabak), serta <strong>Eter/Matahari</strong> (<em>sunbittern</em> dan burung tropis).</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-card" id="interaktif">
+      <div class="sec-kicker">Bagian 02 &bull; Eksplorasi Klad &amp; Simulasi</div>
+      <h2>Empat Klad Utama Neoaves &amp; Simulator Radiasi Pasca-K–Pg</h2>
+
+      <div class="anatomy-wrap">
+        <div class="svg-stage">
+          <svg viewBox="0 0 430 250" role="img" aria-label="Pohon kekerabatan 4 klad utama Neoaves menurut Stiller et al. 2024 dengan 4 hotspot interaktif">
+            <rect x="0" y="0" width="430" height="250" fill="#f8f4ec" rx="10" />
+            <text x="16" y="22" fill="#244738" font-size="11" font-family="Georgia, serif" font-weight="bold">POHON KEKERABATAN NEOAVES — STILLER ET AL. (2024)</text>
+
+            <!-- Garis Batas K-Pg (66 Jtl) -->
+            <line x1="125" y1="36" x2="125" y2="218" stroke="#b85027" stroke-width="1.6" stroke-dasharray="4 3" />
+            <text x="125" y="232" text-anchor="middle" fill="#b85027" font-size="9.5" font-weight="bold">Batas K–Pg (~66 Jtl)</text>
+
+            <!-- Batang Basal (Palaeognathae & Galloanserae) -->
+            <path d="M 24 142 L 72 142 L 72 52 L 155 52" fill="none" stroke="#8c8373" stroke-width="2" />
+            <text x="162" y="56" fill="#5b5346" font-size="9.5">Palaeognathae &amp; Galloanserae</text>
+
+            <!-- Percabangan 4 Klad Utama Neoaves -->
+            <path d="M 72 142 L 138 142" fill="none" stroke="#244738" stroke-width="3" />
+            <path d="M 138 142 L 138 86 L 235 86" fill="none" stroke="#c68627" stroke-width="2.6" />
+            <path d="M 138 142 L 166 142 L 166 124 L 235 124" fill="none" stroke="#637338" stroke-width="2.6" />
+            <path d="M 166 142 L 190 142 L 190 162 L 235 162" fill="none" stroke="#b85027" stroke-width="2.8" />
+            <path d="M 190 142 L 190 200 L 235 200" fill="none" stroke="#244738" stroke-width="3" />
+
+            <!-- 4 Hotspot Klad Neoaves -->
+            <g class="hotspot-dot" data-clade="mirand" tabindex="0">
+              <circle cx="242" cy="86" r="11" fill="#c68627" stroke="#ffffff" stroke-width="2.5" />
+              <text x="242" y="90" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">1</text>
+              <text x="260" y="90" fill="#221f1a" font-size="11" font-weight="bold">Mirandornithes</text>
+            </g>
+            <g class="hotspot-dot" data-clade="columb" tabindex="0">
+              <circle cx="242" cy="124" r="11" fill="#637338" stroke="#ffffff" stroke-width="2.5" />
+              <text x="242" y="128" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">2</text>
+              <text x="260" y="128" fill="#221f1a" font-size="11" font-weight="bold">Columbaves</text>
+            </g>
+            <g class="hotspot-dot" data-clade="element" tabindex="0">
+              <circle cx="242" cy="162" r="11" fill="#b85027" stroke="#ffffff" stroke-width="2.5" />
+              <text x="242" y="166" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">3</text>
+              <text x="260" y="166" fill="#b85027" font-size="11" font-weight="bold">Elementaves (Baru)</text>
+            </g>
+            <g class="hotspot-dot" data-clade="tellur" tabindex="0">
+              <circle cx="242" cy="200" r="11" fill="#244738" stroke="#ffffff" stroke-width="2.5" />
+              <text x="242" y="204" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">4</text>
+              <text x="260" y="204" fill="#221f1a" font-size="11" font-weight="bold">Telluraves</text>
+            </g>
+
+            <text x="16" y="244" fill="#5b5346" font-size="9.5">Klik nomor 1–4 pada cabang pohon untuk melihat anggota dan relung ekologi tiap klad.</text>
+          </svg>
+        </div>
+
+        <div class="hotspot-info">
+          <span class="hotspot-tag" id="hs-tag">Klad 3 &bull; Usulan Baru 2024</span>
+          <h3 id="hs-title">Elementaves</h3>
+          <p id="hs-desc">Klad besar baru yang menyatukan burung laut (penguin, albatros, pelikan), burung pantai, burung malam (cabak), kolibri, walet, serta hoatzin. Dinamai dari 4 elemen klasik sesuai keragaman relung hidupnya di air, darat, dan udara.</p>
+          <div class="hotspot-btns" id="hs-btns">
+            <button class="hs-btn" type="button" data-clade="mirand">1. Mirandornithes</button>
+            <button class="hs-btn" type="button" data-clade="columb">2. Columbaves</button>
+            <button class="hs-btn active" type="button" data-clade="element">3. Elementaves</button>
+            <button class="hs-btn" type="button" data-clade="tellur">4. Telluraves</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-header">
+        <h3>Simulator Radiasi Cepat Pasca-K–Pg &amp; Efek <em>Incomplete Lineage Sorting</em> (ILS)</h3>
+        <p>Geser waktu geologis melintasi kepunahan massal K–Pg (75 hingga 0 juta tahun lalu) dan atur ukuran populasi efektif (<em>N<sub>e</sub></em>) untuk mengamati mengapa radiasi cepat burung menghasilkan konflik antar-pohon gen (ILS) sekaligus lonjakan evolusi ukuran otak relatif.</p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="canvas-box">
+          <canvas id="avianCanvas" width="560" height="330"></canvas>
+        </div>
+        <div class="sim-controls">
+          <div>
+            <label class="ctrl-label" for="timeSlider">
+              <span>Waktu Geologis</span>
+              <span id="timeVal">62 Juta Tahun Lalu</span>
+            </label>
+            <input type="range" id="timeSlider" min="0" max="75" step="1" value="62" style="direction:rtl;" />
+          </div>
+
+          <div class="btn-row">
+            <button class="choice-btn" type="button" data-jump="70">Pra-K–Pg (70 Jtl)</button>
+            <button class="choice-btn active" type="button" data-jump="62">Radiasi K–Pg (62 Jtl)</button>
+          </div>
+
+          <div>
+            <label class="ctrl-label" for="neSlider">
+              <span>Ukuran Populasi Efektif (<em>N<sub>e</sub></em>)</span>
+              <span id="neVal">Tinggi (Lonjakan Pasca-K–Pg)</span>
+            </label>
+            <input type="range" id="neSlider" min="20" max="100" step="10" value="80" />
+          </div>
+
+          <div class="sim-readout">
+            <div class="readout-box">
+              <span class="readout-label">Konflik Pohon Gen (ILS)</span>
+              <span class="readout-num" id="outIls">Tinggi (~68%)</span>
+            </div>
+            <div class="readout-box">
+              <span class="readout-label">Otak Relatif &amp; Laju DNA</span>
+              <span class="readout-num" id="outBrain">Meningkat Tajam</span>
+            </div>
+          </div>
+
+          <p id="simNote" style="font-size:0.79rem; color:var(--muted); line-height:1.45;">Tepat setelah batas K–Pg (66 Jtl), <em>N<sub>e</sub></em> membesar dan pemisahan klad berlangsung singkat sehingga banyak alel leluhur belum tuntas terpisah (ILS tinggi)—menuntut 63.430 lokus untuk mengurainya.</p>
+        </div>
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Temuan Utama</th>
+            <th>Sebelum Studi B10K (2024)</th>
+            <th>Hasil Stiller et al. (2024)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Cakupan Data</strong></td>
+            <td>~48 spesies (2014) dengan banyak lokus ekson</td>
+            <td><strong>363 spesies</strong> (92% famili) &amp; <strong>63.430 lokus</strong> (fokus intergenik)</td>
+          </tr>
+          <tr>
+            <td><strong>Posisi Mirandornithes</strong></td>
+            <td>Sering bergeser karena anomali rekombinasi kromosom</td>
+            <td>Stabil di dekat pangkal pohon Neoaves</td>
+          </tr>
+          <tr>
+            <td><strong>Pengelompokan Neoaves</strong></td>
+            <td>Banyak klad kecil belum terselesaikan posisinya</td>
+            <td>Tersusun dalam <strong>4 klad utama</strong> (termasuk <strong>Elementaves</strong>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="kesimpulan">
+      <div class="sec-kicker">Bagian 03 &bull; Sintesis Temuan</div>
+      <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+      <div class="two-col">
+        <div class="benefit-box">
+          <h3>Kesimpulan Riset</h3>
+          <p>Penggunaan 63.430 lokus genomik non-penyandi dari 363 spesies burung menyelesaikan banyak pertentangan filogenetik di pangkal Neoaves, mengelompokkannya ke dalam empat klad besar termasuk Elementaves, serta mengonfirmasi bahwa lonjakan populasi efektif, laju evolusi DNA, dan ukuran otak relatif burung dipicu oleh radiasi cepat pasca-kepunahan K–Pg.</p>
+        </div>
+        <div class="benefit-box">
+          <h3>Manfaat Praktis</h3>
+          <ul>
+            <li><strong>Acuan Taksonomi Global:</strong> Memperbarui kerangka kekerabatan 92% famili burung dunia untuk katalog keanekaragaman hayati.</li>
+            <li><strong>Standar Analisis Filogenomik:</strong> Menunjukkan keunggulan lokus intergenik dan metode koalesen dalam mengatasi tingginya ILS pada radiasi evolusi cepat.</li>
+            <li><strong>Konservasi &amp; Biologi Komparatif:</strong> Memudahkan pelacakan evolusi sifat adaptif burung serta perlindungan cabang evolusi yang paling unik.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="kuis">
+      <div class="quiz-head">
+        <h2>Kuis Singkat Pemahaman</h2>
+        <div class="quiz-meta">
+          <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+          <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer>
+      BioSci Brief &bull; Field Guide Editorial &bull; Sumber: Stiller et al., Nature (2024)
+    </footer>
+  </main>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Hotspot 4 Klad Utama Neoaves
+    const CLADES = {
+      mirand: {
+        tag: "Klad 1 • Pangkal Neoaves",
+        title: "Mirandornithes (Flamingo & Titihan)",
+        desc: "Menyatukan flamingo (Phoenicopteriformes) dan burung titihan/grebe (Podicipediformes). Studi 2024 mengonfirmasi posisinya di dekat pangkal Neoaves setelah mengoreksi anomali rekombinasi pada satu kromosom yang sempat menggeser posisinya di studi terdahulu."
+      },
+      columb: {
+        tag: "Klad 2 • Burung Darat & Hutan",
+        title: "Columbaves (Merpati, Kukuk, Bustard, Turaco)",
+        desc: "Kelompok yang memadukan merpati (Columbiformes), burung pasir (Pterocliformes), mesite, kukuk (Cuculiformes), bustard, dan turaco. Pohon 63.430 lokus mempertegas kekerabatan erat kelompok ini."
+      },
+      element: {
+        tag: "Klad 3 • Usulan Baru 2024",
+        title: "Elementaves",
+        desc: "Klad besar baru yang menyatukan burung laut (penguin, albatros, pelikan), burung pantai, burung malam (cabak), kolibri, walet, serta hoatzin. Dinamai dari 4 elemen klasik sesuai keragaman relung hidupnya di air, darat, dan udara."
+      },
+      tellur: {
+        tag: "Klad 4 • Burung Darat Inti (~70% Spesies)",
+        title: "Telluraves (Elang, Burung Hantu, Bayan, Pengicau)",
+        desc: "Klad terbesar di Neoaves yang mencakup burung pemangsa (elang, alap-alap, burung hantu), pelatuk, rangkong, bayan, hingga seluruh ordo burung pengicau (Passeriformes) yang menyusun lebih dari separuh spesies burung modern."
+      }
+    };
+
+    const hsTag = document.getElementById("hs-tag");
+    const hsTitle = document.getElementById("hs-title");
+    const hsDesc = document.getElementById("hs-desc");
+    const hsBtns = document.querySelectorAll(".hs-btn");
+    const hsDots = document.querySelectorAll(".hotspot-dot");
+
+    function selectClade(key) {
+      const c = CLADES[key];
+      if (!c) return;
+      hsTag.textContent = c.tag;
+      hsTitle.textContent = c.title;
+      hsDesc.textContent = c.desc;
+      hsBtns.forEach(function (b) {
+        b.classList.toggle("active", b.dataset.clade === key);
+      });
+    }
+
+    hsBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () { selectClade(btn.dataset.clade); });
+    });
+    hsDots.forEach(function (dot) {
+      dot.addEventListener("click", function () { selectClade(dot.dataset.clade); });
+    });
+
+    // 3. Simulasi Canvas Radiasi Pasca-K-Pg, Lonjakan Otak/DNA, dan Incomplete Lineage Sorting (ILS)
+    const canvas = document.getElementById("avianCanvas");
+    const ctx = canvas.getContext("2d");
+    const timeSlider = document.getElementById("timeSlider");
+    const timeVal = document.getElementById("timeVal");
+    const neSlider = document.getElementById("neSlider");
+    const neVal = document.getElementById("neVal");
+    const jumpBtns = document.querySelectorAll("[data-jump]");
+    const outIls = document.getElementById("outIls");
+    const outBrain = document.getElementById("outBrain");
+    const simNote = document.getElementById("simNote");
+
+    let tick = 0;
+
+    function updateMeta() {
+      const mya = Number(timeSlider.value);
+      const ne = Number(neSlider.value);
+
+      timeVal.textContent = mya === 0 ? "0 Jtl (Masa Kini)" : mya + " Juta Tahun Lalu";
+      neVal.textContent = ne >= 70 ? "Tinggi (" + ne + "%)" : ne >= 40 ? "Sedang (" + ne + "%)" : "Rendah (" + ne + "%)";
+
+      // ILS meningkat saat populasi efektif Ne besar pada interval spesiasi singkat pasca-K-Pg
+      const ilsPct = Math.min(85, Math.round(18 + (ne / 100) * 62));
+      outIls.textContent = (ilsPct >= 55 ? "Tinggi" : ilsPct >= 35 ? "Sedang" : "Rendah") + " (~" + ilsPct + "%)";
+
+      if (mya > 66) {
+        outBrain.textContent = "Baseline Kapur";
+        simNote.textContent = "Sebelum kepunahan K–Pg (66 Jtl): sebagian besar relung darat masih dikuasai dinosaurus non-unggas; garis keturunan Neoaves belum mengalami ledakan radiasi.";
+      } else if (mya >= 55) {
+        outBrain.textContent = "Meningkat Tajam";
+        simNote.textContent = "Segera pasca-K–Pg (~66–55 Jtl): lonjakan ukuran populasi efektif (Ne) dan spesiasi sangat cepat memicu ILS tinggi (~" + ilsPct + "%), sementara ukuran otak relatif dan laju evolusi DNA meningkat tajam.";
+      } else {
+        outBrain.textContent = "Stabil Tinggi";
+        simNote.textContent = "Era Paleogen–Kini (<55 Jtl): empat klad utama Neoaves (Mirandornithes, Columbaves, Elementaves, Telluraves) telah mapan mengisi relung air, darat, dan udara di seluruh dunia.";
+      }
+    }
+
+    timeSlider.addEventListener("input", updateMeta);
+    neSlider.addEventListener("input", updateMeta);
+    jumpBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        jumpBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        timeSlider.value = btn.dataset.jump;
+        updateMeta();
+      });
+    });
+
+    function drawAvianSim() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const mya = Number(timeSlider.value);
+      const ne = Number(neSlider.value) / 100;
+      const progress = (75 - mya) / 75; // 0 di 75 Jtl -> 1 di 0 Jtl
+      tick += 0.04;
+
+      ctx.fillStyle = "#14201a";
+      ctx.fillRect(0, 0, w, h);
+
+      const x0 = 36;
+      const x1 = w - 26;
+      const curX = x0 + progress * (x1 - x0);
+      const kpgX = x0 + ((75 - 66) / 75) * (x1 - x0); // posisi 66 Jtl
+
+      // Grid halus
+      ctx.strokeStyle = "rgba(248, 244, 236, 0.05)";
+      ctx.lineWidth = 1;
+      for (let gx = x0; gx < x1; gx += 42) {
+        ctx.beginPath(); ctx.moveTo(gx, 36); ctx.lineTo(gx, h - 24); ctx.stroke();
+      }
+
+      // Zona Batas K-Pg (garis merah-terakota)
+      ctx.fillStyle = "rgba(184, 80, 39, 0.14)";
+      ctx.fillRect(kpgX - 4, 38, 8, 256);
+      ctx.strokeStyle = "#f97316";
+      ctx.lineWidth = 1.6;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(kpgX, 38);
+      ctx.lineTo(kpgX, 294);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Panel Atas (y: 44..186): Pohon Spesies & Pohon Gen (ILS) yang terpisah di batas K-Pg
+      const rootY = 118;
+      // Lebar saluran pohon spesies membesar saat Ne tinggi (memicu banyak alel/garis gen menyilang = ILS)
+      const bandH = 8 + ne * 14;
+
+      // Saluran leluhur sebelum K-Pg
+      ctx.fillStyle = "rgba(134, 239, 172, 0.16)";
+      ctx.fillRect(x0, rootY - bandH / 2, Math.max(0, Math.min(curX, kpgX + 26) - x0), bandH);
+
+      // 4 cabang klad Neoaves memencar cepat tepat pasca-K-Pg
+      const cladeYs = [64, 98, 138, 172];
+      const cladeCols = ["#facc15", "#a3e635", "#fb923c", "#4ade80"];
+      const splitX = [kpgX + 6, kpgX + 16, kpgX + 24, kpgX + 24];
+
+      cladeYs.forEach(function (cy, idx) {
+        const sx = splitX[idx];
+        if (curX > sx) {
+          ctx.strokeStyle = cladeCols[idx];
+          ctx.lineWidth = 2.6;
+          ctx.beginPath();
+          ctx.moveTo(sx, rootY);
+          ctx.quadraticCurveTo(sx + 22, cy, curX, cy);
+          ctx.stroke();
+
+          // Titik ujung hidup
+          ctx.fillStyle = cladeCols[idx];
+          ctx.beginPath();
+          ctx.arc(curX, cy, 3.8 + Math.sin(tick + idx) * 0.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // Visualisasi Garis Pohon Gen (ILS) menyilang di pangkal Neoaves ketika Ne besar
+      const ilsLines = Math.round(2 + ne * 6);
+      ctx.strokeStyle = "rgba(248, 113, 113, 0.65)";
+      ctx.lineWidth = 1.2;
+      for (let l = 0; l < ilsLines; l++) {
+        if (curX > kpgX + 10) {
+          const yOff = ((l / Math.max(1, ilsLines - 1)) - 0.5) * (bandH * 0.9);
+          const targetIdx = (l * 3) % 4;
+          const endX = Math.min(curX, kpgX + 75);
+          ctx.beginPath();
+          ctx.moveTo(x0 + 8, rootY + yOff);
+          ctx.bezierCurveTo(kpgX + 12, rootY - yOff * 2.2, kpgX + 34, cladeYs[targetIdx], endX, cladeYs[targetIdx] + Math.sin(tick + l) * 2);
+          ctx.stroke();
+        }
+      }
+
+      // Panel Bawah (y: 204..294): Kurva Lonjakan Ukuran Otak Relatif & Laju Substitusi DNA Pasca-K-Pg
+      ctx.fillStyle = "rgba(10, 18, 14, 0.76)";
+      ctx.strokeStyle = "rgba(215, 204, 184, 0.25)";
+      ctx.lineWidth = 1;
+      ctx.fillRect(x0, 202, x1 - x0, 92);
+      ctx.strokeRect(x0, 202, x1 - x0, 92);
+
+      // Kurva 1: Laju Substitusi DNA & Populasi Efektif (oranye-kuning, melonjak di 66-58 Jtl)
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let t = 75; t >= 0; t -= 1) {
+        const px = x0 + ((75 - t) / 75) * (x1 - x0);
+        const pulse = 0.25 + (t <= 66 ? 0.68 * Math.exp(-Math.pow((t - 60) / 8, 2)) + 0.15 : 0);
+        const py = 286 - pulse * 72;
+        if (t === 75) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Kurva 2: Ukuran Otak Relatif (hijau terang, naik pasca-K-Pg dan bertahan tinggi)
+      ctx.strokeStyle = "#4ade80";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let t = 75; t >= 0; t -= 1) {
+        const px = x0 + ((75 - t) / 75) * (x1 - x0);
+        const brain = t > 66 ? 0.22 : 0.22 + 0.65 * (1 - Math.exp(-(66 - t) / 14));
+        const py = 286 - brain * 70;
+        if (t === 75) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Garis penanda waktu aktif
+      ctx.strokeStyle = "#f8f4ec";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(curX, 40);
+      ctx.lineTo(curX, 294);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Label
+      ctx.fillStyle = "#f8f4ec";
+      ctx.font = "bold 12px Georgia, serif";
+      ctx.fillText("RADIASI CEPAT NEOAVES & KONFLIK POHON GEN (ILS)", 16, 24);
+
+      ctx.font = "10px -apple-system, sans-serif";
+      ctx.fillStyle = "#facc15";
+      ctx.fillText("— Laju Substitusi DNA & Ne", x0 + 8, 216);
+      ctx.fillStyle = "#4ade80";
+      ctx.fillText("— Ukuran Otak Relatif", x0 + 175, 216);
+      ctx.fillStyle = "#f87171";
+      ctx.fillText("— Konflik Alel (ILS)", x0 + 312, 216);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillText("75 Jtl", x0 - 4, 312);
+      ctx.fillStyle = "#fb923c";
+      ctx.fillText("66 Jtl (K–Pg)", kpgX - 24, 312);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillText("35 Jtl", x0 + (40 / 75) * (x1 - x0) - 12, 312);
+      ctx.fillText("0 Jtl", x1 - 18, 312);
+
+      requestAnimationFrame(drawAvianSim);
+    }
+
+    updateMeta();
+    drawAvianSim();
+
+    // 4. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Apa nama klad besar baru pada Neoaves yang diusulkan Stiller et al. (2024) yang mencakup burung laut, burung pantai, kolibri, dan walet?",
+        options: [
+          "Elementaves",
+          "Palaeognathae",
+          "Archaeopterygiformes"
+        ],
+        correct: 0,
+        okExp: "Benar. Elementaves adalah klad baru yang diusulkan dalam studi ini, dinamai berdasarkan 4 elemen klasik sesuai keragaman relung hidup anggotanya.",
+        errExp: "Kurang tepat. Klad baru yang diusulkan pada pohon 63.430 lokus ini dinamai Elementaves."
+      },
+      {
+        q: "2. Mengapa tim peneliti memprioritaskan lokus non-penyandi (intergenik) dibandingkan hanya mengandalkan gen penyandi protein (ekson) dalam membangun pohon evolusi burung?",
+        options: [
+          "Karena wilayah intergenik tidak mengandung basa DNA A, T, C, G",
+          "Karena wilayah intergenik lebih terbebas dari bias seleksi fungsi protein sehingga lebih akurat memetakan radiasi cepat dengan ILS tinggi",
+          "Karena burung tidak memiliki gen penyandi protein di genomnya"
+        ],
+        correct: 1,
+        okExp: "Benar. Lokus intergenik non-penyandi lebih netral terhadap tekanan seleksi protein dan membantu metode koalesen mengurai radiasi cepat Neoaves.",
+        errExp: "Kurang tepat. Lokus non-penyandi (intergenik) dipilih karena meminimalkan bias seleksi protein saat merekonstruksi radiasi evolusi cepat."
+      },
+      {
+        q: "3. Perubahan biologis utama apa yang terjadi pada burung tepat setelah peristiwa kepunahan massal K–Pg (~66 juta tahun lalu) menurut studi tersebut?",
+        options: [
+          "Ukuran populasi efektif, laju substitusi molekuler, dan ukuran otak relatif meningkat tajam",
+          "Seluruh burung kehilangan kemampuan terbang dan menyusut ukuran otaknya",
+          "Evolusi burung berhenti total selama 50 juta tahun berikutnya"
+        ],
+        correct: 0,
+        okExp: "Benar. Studi mencatat lonjakan tajam pada ukuran populasi efektif (Ne), laju substitusi DNA, dan ukuran otak relatif segera setelah batas K–Pg.",
+        errExp: "Kurang tepat. Pasca-batas K–Pg (~66 Jtl), burung mengalami lonjakan tajam pada ukuran populasi efektif, laju substitusi molekuler, dan ukuran otak relatif."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
