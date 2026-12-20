@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nitroplast: Organel Pemfiksasi Nitrogen Pertama pada Alga Laut (Science, 2024)</title>
+  <meta name="description" content="Penelitian Coale et al. (2024) di Science membuktikan sianobakteri UCYN-A pada alga laut Braarudosphaera bigelowii telah berevolusi menjadi organel pemfiksasi nitrogen bernama nitroplast." />
+  <meta name="category" content="Mikrobiologi" />
+  <meta name="date" content="2026-12-16" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-panel: #0e1628;
+      --bg-card: #131f38;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --neon: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 14% 8%, rgba(34, 211, 238, 0.08), transparent 36%),
+        radial-gradient(circle at 86% 20%, rgba(167, 139, 250, 0.08), transparent 38%);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.78rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .back-link:hover { color: var(--neon); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.83rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 0;
+    }
+
+    /* Hero Dark Microscope Lab */
+    .hero {
+      background: var(--bg-panel);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: var(--radius);
+      padding: 1.9rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 0 36px rgba(34, 211, 238, 0.06);
+    }
+
+    .lab-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--neon);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.58rem, 3.4vw, 2.28rem);
+      line-height: 1.22;
+      color: #f8fafc;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-lead {
+      color: var(--muted);
+      font-size: 0.97rem;
+      max-width: 810px;
+      margin-bottom: 1.25rem;
+    }
+
+    .citation-box {
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--violet);
+      border-radius: 0 12px 12px 0;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.35rem;
+      font-size: 0.83rem;
+      color: #cbd5e1;
+    }
+
+    .citation-box p { margin-bottom: 0.65rem; }
+
+    .btn-copy {
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      padding: 0.42rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: rgba(34, 211, 238, 0.25); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+    }
+
+    @media (max-width: 760px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 1.35rem; }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem;
+    }
+
+    .kpi-val {
+      display: block;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--cyan);
+      line-height: 1.2;
+      margin-bottom: 0.2rem;
+    }
+
+    .kpi-card:nth-child(2) .kpi-val { color: var(--violet); }
+    .kpi-card:nth-child(3) .kpi-val { color: var(--neon); }
+    .kpi-card:nth-child(4) .kpi-val { color: var(--warn); }
+
+    .kpi-label {
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    /* Section Panels */
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .sec-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--violet);
+      margin-bottom: 0.25rem;
+    }
+
+    .panel h2 {
+      font-size: 1.42rem;
+      color: #f8fafc;
+      margin-bottom: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.3rem;
+    }
+
+    @media (max-width: 760px) {
+      .method-grid { grid-template-columns: 1fr; }
+    }
+
+    .method-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      font-size: 0.9rem;
+    }
+
+    .method-card h3 {
+      font-size: 1rem;
+      color: var(--cyan);
+      margin-bottom: 0.55rem;
+    }
+
+    .method-card ul {
+      padding-left: 1.15rem;
+      color: #cbd5e1;
+    }
+
+    .method-card li + li { margin-top: 0.45rem; }
+
+    /* Interactive Microscope & Petri Dish Lab */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    .scope-frame {
+      background: #04070e;
+      border: 1.5px solid rgba(34, 211, 238, 0.35);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: inset 0 0 28px rgba(34, 211, 238, 0.08);
+    }
+
+    .scope-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0.9rem;
+      background: rgba(19, 31, 56, 0.85);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    canvas#nitroCanvas {
+      width: 100%;
+      height: 335px;
+      display: block;
+    }
+
+    .petri-console {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .slider-block label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+    }
+
+    .slider-block input[type="range"] {
+      width: 100%;
+      accent-color: var(--neon);
+      cursor: pointer;
+    }
+
+    .toggle-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(7, 11, 20, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.55rem 0.75rem;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+    }
+
+    .btn-lab {
+      background: rgba(34, 211, 238, 0.16);
+      color: var(--cyan);
+      border: 1px solid var(--cyan);
+      padding: 0.5rem 0.6rem;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-lab.alt {
+      background: rgba(167, 139, 250, 0.16);
+      color: var(--violet);
+      border-color: var(--violet);
+    }
+
+    .petri-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem;
+    }
+
+    canvas#petriCanvas {
+      width: 126px;
+      height: 126px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(52, 211, 153, 0.5);
+      background: #050c12;
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.14);
+    }
+
+    .petri-stats {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+
+    .petri-stats strong {
+      color: var(--neon);
+      font-size: 0.94rem;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.35rem;
+      font-size: 0.86rem;
+    }
+
+    .compare-table th, .compare-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compare-table th {
+      background: var(--bg-card);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Practical */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .info-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .info-box h3 {
+      color: var(--neon);
+      font-size: 1.02rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .info-box ul {
+      padding-left: 1.15rem;
+      color: #cbd5e1;
+    }
+
+    .info-box li + li { margin-top: 0.45rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-head h2 { border: none; margin: 0; padding: 0; }
+    .quiz-meta { display: flex; align-items: center; gap: 0.6rem; }
+
+    .score-pill {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--neon);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.32rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #f8fafc;
+      margin-bottom: 0.7rem;
+    }
+
+    .q-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .q-opt {
+      text-align: left;
+      background: rgba(7, 11, 20, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.68rem 0.9rem;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--cyan); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: rgba(16, 185, 129, 0.18); border-color: #34d399; color: #a7f3d0; font-weight: 700; }
+    .q-opt.wrong { background: rgba(248, 113, 113, 0.16); border-color: #f87171; color: #fecaca; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    .q-exp.is-correct { background: rgba(16, 185, 129, 0.14); color: #a7f3d0; border-left: 3px solid #34d399; }
+    .q-exp.is-wrong { background: rgba(248, 113, 113, 0.14); color: #fecaca; border-left: 3px solid #f87171; }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <div class="nav-links">
+        <a href="#latar">Latar &amp; Metode</a>
+        <a href="#simulasi">Lab Mikroskop</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="lab-badge">Dark Microscope Lab &bull; Mikrobiologi Kelautan &amp; Endosimbiosis</div>
+      <h1>Nitroplast: Organel Pemfiksasi Nitrogen Pertama yang Ditemukan pada Alga Laut</h1>
+      <p class="hero-lead">Tomografi sinar-X lunak dan proteomik membuktikan sianobakteri UCYN-A di dalam mikroalga laut <em>Braarudosphaera bigelowii</em> telah melampaui tahap endosimbion menjadi organel pemfiksasi nitrogen sejati yang membelah sinkron bersama sel inang.</p>
+
+      <div class="citation-box">
+        <p id="citation-text">Coale, T.H., Loconte, V., Turk-Kubo, K.A., Vanslembrouck, B., Mak, W.K.E., Cheung, S., Ekman, A., Chen, J.-H., Hagino, K., Takano, Y., Nishimura, T., Adachi, M., Le Gros, M., Larabell, C. &amp; Zehr, J.P. (2024) 'Nitrogen-fixing organelle in a marine alga', Science, 384(6692), pp. 217–222. https://doi.org/10.1126/science.adk1075</p>
+        <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-val">Nitroplast</span>
+          <span class="kpi-label">Organel fiksasi N<sub>2</sub> pertama di eukariota</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">~1,44 Mb</span>
+          <span class="kpi-label">Genom UCYN-A yang menyusut ekstrem</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">Sinkron</span>
+          <span class="kpi-label">Membelah seiring siklus sel inang</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">Impor Inti</span>
+          <span class="kpi-label">Ratusan protein dikirim dari inti alga</span>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel" id="latar">
+      <div class="sec-tag">Bagian 01 &bull; Latar Belakang &amp; Desain Riset</div>
+      <h2>Bagaimana Bakteri Berubah Menjadi Organel Sel Eukariota?</h2>
+      <div class="method-grid">
+        <div class="method-card">
+          <h3>Masalah Riset &amp; Subjek</h3>
+          <p style="color:#cbd5e1; margin-bottom:0.65rem;">Selama ini, fiksasi gas nitrogen atmosfer ($N_2$) menjadi amonia dianggap hanya dilakukan oleh bakteri dan arkea bebas atau simbion. Pada sel eukariota, evolusi bakteri menjadi organel penuh (endosimbiosis primer) sebelumnya hanya diketahui pada mitokondria dan kloroplas.</p>
+          <p style="color:#cbd5e1;">Peneliti mengkaji hubungan erat antara mikroalga laut <em>Braarudosphaera bigelowii</em> dan sianobakteri intraselulernya <strong>UCYN-A</strong> yang berhasil dikultur di laboratorium.</p>
+        </div>
+        <div class="method-card">
+          <h3>Metode Penelitian</h3>
+          <ul>
+            <li><strong>Tomografi Sinar-X Lunak (SXT):</strong> Merekam struktur 3D sel <em>B. bigelowii</em> dan UCYN-A pada berbagai fase siklus sel untuk mengamati sinkronisasi pembelahan.</li>
+            <li><strong>Proteomik Spektrometri Massa:</strong> Mengisolasi fraksi UCYN-A dan memetakan seluruh protein yang aktif di dalamnya guna mendeteksi protein asal genom inti sel inang.</li>
+            <li><strong>Analisis Sinyal Penargetan:</strong> Membandingkan urutan ujung C protein impor untuk mengidentifikasi "kode pos" molekuler menuju nitroplast.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="simulasi">
+      <div class="sec-tag">Bagian 02 &bull; Panel Eksperimen Fluoresen</div>
+      <h2>Simulasi Pembelahan Sinkron Nitroplast &amp; Impor Protein Inti Sel</h2>
+
+      <div class="lab-grid">
+        <div class="scope-frame">
+          <div class="scope-bar">
+            <span id="scope-title">SOFT X-RAY &amp; FLUORESCENCE VIEW: B. BIGELOWII</span>
+            <span id="scope-phase">FASE: PERTUMBUHAN (G1)</span>
+          </div>
+          <canvas id="nitroCanvas" width="600" height="335"></canvas>
+        </div>
+
+        <div class="petri-console">
+          <div class="slider-block">
+            <label for="cycleSlider">
+              <span>Progres Siklus Sel Inang</span>
+              <span id="cycleVal">35% (Fase Pertumbuhan)</span>
+            </label>
+            <input type="range" id="cycleSlider" min="0" max="100" step="2" value="35" />
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-lab" id="btnAutoPlay" type="button">Jeda Siklus</button>
+            <button class="btn-lab alt" id="btnResetCycle" type="button">Ulangi Fase 0%</button>
+          </div>
+
+          <label class="toggle-box" for="importToggle">
+            <span>Tampilkan Impor Protein Inti (Ujung-C)</span>
+            <input type="checkbox" id="importToggle" checked />
+          </label>
+
+          <label class="toggle-box" for="tradeToggle">
+            <span>Tampilkan Pertukaran N<sub>2</sub> &amp; Karbon</span>
+            <input type="checkbox" id="tradeToggle" checked />
+          </label>
+
+          <div class="petri-wrap">
+            <canvas id="petriCanvas" width="126" height="126"></canvas>
+            <div class="petri-stats">
+              <div>Jumlah Nitroplast / Sel: <strong id="outCount">1 Unit</strong></div>
+              <div>Rasio Volume Inang:UCYN-A: <strong id="outRatio">Konstan</strong></div>
+              <div id="petriNote" style="font-size:0.75rem; line-height:1.4;">Kultur <em>B. bigelowii</em> tumbuh stabil: tiap sel anakan mewarisi nitroplast secara teratur saat pembelahan.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Kriteria Organel Sejati</th>
+            <th>Bukti pada Nitroplast / UCYN-A (Coale et al., 2024)</th>
+            <th>Perbandingan dengan Endosimbion Biasa</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Koordinasi Pembelahan</strong></td>
+            <td>Membelah sinkron dengan siklus sel <em>B. bigelowii</em> dan diwariskan ke kedua sel anakan</td>
+            <td>Pembelahan berlangsung independen dan tidak selalu merata</td>
+          </tr>
+          <tr>
+            <td><strong>Impor Protein Inti Inang</strong></td>
+            <td>Mengimpor ratusan protein berlabel ujung-C yang dikodekan nukleus inang</td>
+            <td>Sebagian besar protein diproduksi sendiri oleh genom bakteri</td>
+          </tr>
+          <tr>
+            <td><strong>Rasio Ukuran Tubuh</strong></td>
+            <td>Ukuran UCYN-A berskala tetap terhadap volume sel alga inang</td>
+            <td>Jumlah dan ukuran bervariasi bebas tergantung lingkungan</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="kesimpulan">
+      <div class="sec-tag">Bagian 03 &bull; Sintesis &amp; Aplikasi</div>
+      <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+      <div class="two-col">
+        <div class="info-box">
+          <h3>Kesimpulan Riset</h3>
+          <p style="color:#cbd5e1;">UCYN-A pada mikroalga laut <em>Braarudosphaera bigelowii</em> memenuhi seluruh syarat utama organel sel eukariota: membelah sinkron dengan inang, diwariskan ke sel anakan, menjaga rasio ukuran tetap, dan bergantung pada impor protein dari genom inti inang. Temuan ini menetapkan nitroplast sebagai organel pemfiksasi nitrogen pertama yang diketahui.</p>
+        </div>
+        <div class="info-box">
+          <h3>Manfaat Praktis</h3>
+          <ul>
+            <li><strong>Cetak Biru Rekayasa Tanaman:</strong> Mekanisme penargetan protein inti ke nitroplast menjadi rujukan riset jangka panjang untuk menciptakan tanaman pangan yang mampu memfiksasi nitrogen udara sendiri.</li>
+            <li><strong>Ekologi Laut Global:</strong> Memperbaiki pemahaman mengenai sumber nitrogen biologis di perairan laut terbuka yang miskin nutrien.</li>
+            <li><strong>Riset Endosimbiosis:</strong> Memberikan sistem model hidup untuk mengamati evolusi organel sel eukariota secara langsung.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="kuis">
+      <div class="quiz-head">
+        <h2>Kuis Singkat Pemahaman</h2>
+        <div class="quiz-meta">
+          <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+          <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer>
+      BioSci Brief &bull; Dark Microscope Lab &bull; Sumber: Coale et al., Science (2024)
+    </footer>
+  </main>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Simulasi Mikroskop SXT & Fluoresen: Pembelahan Sinkron B. bigelowii & Nitroplast (UCYN-A)
+    const canvas = document.getElementById("nitroCanvas");
+    const ctx = canvas.getContext("2d");
+    const petriCanvas = document.getElementById("petriCanvas");
+    const pCtx = petriCanvas.getContext("2d");
+
+    const cycleSlider = document.getElementById("cycleSlider");
+    const cycleVal = document.getElementById("cycleVal");
+    const btnAutoPlay = document.getElementById("btnAutoPlay");
+    const btnResetCycle = document.getElementById("btnResetCycle");
+    const importToggle = document.getElementById("importToggle");
+    const tradeToggle = document.getElementById("tradeToggle");
+    const scopePhase = document.getElementById("scope-phase");
+    const outCount = document.getElementById("outCount");
+    const petriNote = document.getElementById("petriNote");
+
+    let autoPlay = true;
+    let phase = 35; // 0 .. 100
+    let tick = 0;
+
+    // Partikel protein inti (ungu) yang dikirim dari Nukleus ke Nitroplast
+    const impParticles = [];
+    for (let i = 0; i < 12; i++) {
+      impParticles.push({ t: i / 12 });
+    }
+
+    // Partikel pertukaran N2/NH4+ (cyan) & Karbon (hijau neon)
+    const tradeParticles = [];
+    for (let i = 0; i < 10; i++) {
+      tradeParticles.push({ t: i / 10, type: i % 2 === 0 ? "N" : "C" });
+    }
+
+    // Populasi sel B. bigelowii pada cawan kultur mikroskop
+    const dishCells = [];
+    for (let i = 0; i < 18; i++) {
+      const ang = (i * 2.39996) % (Math.PI * 2);
+      const rad = 12 + Math.sqrt(i / 18) * 40;
+      dishCells.push({
+        x: 63 + Math.cos(ang) * rad,
+        y: 63 + Math.sin(ang) * rad,
+        r: 4.5 + (i % 2) * 1.1
+      });
+    }
+
+    function updateLabels() {
+      const p = Math.round(phase);
+      let stageText = "Fase Pertumbuhan (G1)";
+      if (p < 45) {
+        stageText = "Fase Pertumbuhan (G1)";
+        outCount.textContent = "1 Unit / Sel";
+        petriNote.textContent = "Ukuran nitroplast membesar sebanding dengan pertumbuhan volume sel alga inang.";
+      } else if (p < 75) {
+        stageText = "Pembelahan Nitroplast (S/G2)";
+        outCount.textContent = "1 -> 2 Unit";
+        petriNote.textContent = "Nitroplast memanjang dan membelah terlebih dahulu tepat sebelum sitokinesis sel alga.";
+      } else {
+        stageText = "Sitokinesis & Pewarisan (M)";
+        outCount.textContent = "2 Sel (1 / Anakan)";
+        petriNote.textContent = "Pembelahan sinkron selesai: masing-masing sel anakan B. bigelowii mewarisi 1 nitroplast fungsional.";
+      }
+      cycleVal.textContent = p + "% (" + stageText + ")";
+      scopePhase.textContent = "FASE: " + stageText.toUpperCase();
+    }
+
+    function drawPetri() {
+      pCtx.clearRect(0, 0, 126, 126);
+      const grad = pCtx.createRadialGradient(63, 63, 6, 63, 63, 62);
+      grad.addColorStop(0, "#0b1a24");
+      grad.addColorStop(1, "#040910");
+      pCtx.fillStyle = grad;
+      pCtx.beginPath();
+      pCtx.arc(63, 63, 61, 0, Math.PI * 2);
+      pCtx.fill();
+
+      const isDividing = phase >= 75;
+      dishCells.forEach(function (c, idx) {
+        const splitOffset = isDividing && idx % 2 === 0 ? 3.2 : 0;
+        // Sel alga (hijau neon)
+        pCtx.fillStyle = "rgba(52, 211, 153, 0.25)";
+        pCtx.strokeStyle = "#34d399";
+        pCtx.lineWidth = 1.1;
+        pCtx.beginPath();
+        pCtx.arc(c.x - splitOffset, c.y, c.r, 0, Math.PI * 2);
+        pCtx.fill();
+        pCtx.stroke();
+
+        // Titik nitroplast (cyan) di dalam sel alga
+        pCtx.fillStyle = "#22d3ee";
+        pCtx.beginPath();
+        pCtx.arc(c.x - splitOffset + 1.2, c.y, 1.8, 0, Math.PI * 2);
+        pCtx.fill();
+
+        if (splitOffset > 0) {
+          pCtx.fillStyle = "rgba(52, 211, 153, 0.25)";
+          pCtx.beginPath();
+          pCtx.arc(c.x + splitOffset, c.y, c.r * 0.9, 0, Math.PI * 2);
+          pCtx.fill();
+          pCtx.stroke();
+          pCtx.fillStyle = "#22d3ee";
+          pCtx.beginPath();
+          pCtx.arc(c.x + splitOffset - 1, c.y, 1.8, 0, Math.PI * 2);
+          pCtx.fill();
+        }
+      });
+    }
+
+    function drawNitroScope() {
+      const w = canvas.width;
+      const h = canvas.height;
+      tick += 0.04;
+
+      if (autoPlay) {
+        phase += 0.22;
+        if (phase > 100) phase = 0;
+        cycleSlider.value = Math.round(phase);
+      }
+      updateLabels();
+      drawPetri();
+
+      ctx.fillStyle = "#050912";
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid halus
+      ctx.strokeStyle = "rgba(34, 211, 238, 0.05)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 30) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 30) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      const cx = w / 2;
+      const cy = 168;
+
+      // Faktor pemisahan sel inang (terjadi mulai phase 72..100)
+      const cellSep = phase > 72 ? ((phase - 72) / 28) * 105 : 0;
+      // Faktor pembelahan nitroplast (terjadi lebih awal: phase 48..75)
+      const nitroSep = phase > 48 ? Math.min(1, (phase - 48) / 27) * 58 + cellSep * 0.48 : 0;
+      // Skala pertumbuhan awal (phase 0..48)
+      const growthScale = 0.84 + Math.min(1, phase / 48) * 0.22;
+
+      function drawHostLobe(offsetX) {
+        const lx = cx + offsetX;
+        const rx = (cellSep > 10 ? 115 : 175) * growthScale;
+        const ry = (cellSep > 10 ? 96 : 108) * growthScale;
+
+        // Membran Sel Alga Braarudosphaera bigelowii
+        ctx.fillStyle = "rgba(19, 31, 56, 0.62)";
+        ctx.strokeStyle = "rgba(52, 211, 153, 0.55)";
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.ellipse(lx, cy, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Kloroplas (hijau di sisi bawah/samping)
+        ctx.fillStyle = "rgba(52, 211, 153, 0.28)";
+        ctx.strokeStyle = "#34d399";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.ellipse(lx - 44 * (offsetX >= 0 ? 1 : -1), cy + 44, 34, 18, 0.2, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        // Nukleus / Inti Sel Alga (ungu di sisi atas)
+        ctx.fillStyle = "rgba(167, 139, 250, 0.26)";
+        ctx.strokeStyle = "#a78bfa";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(lx, cy - 48, 25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#e9d5ff";
+        ctx.font = "bold 9.5px -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("INTI ALGA", lx, cy - 45);
+        ctx.textAlign = "left";
+      }
+
+      if (cellSep > 4) {
+        drawHostLobe(-cellSep);
+        drawHostLobe(cellSep);
+      } else {
+        drawHostLobe(0);
+      }
+
+      // Gambar Nitroplast (UCYN-A) berwarna cyan bercahaya
+      const nR = 26 * growthScale;
+      if (nitroSep > 4) {
+        [-nitroSep, nitroSep].forEach(function (nxOff) {
+          const nx = cx + nxOff;
+          const ny = cy + 16;
+          ctx.fillStyle = "rgba(34, 211, 238, 0.26)";
+          ctx.strokeStyle = "#22d3ee";
+          ctx.lineWidth = 2.4;
+          ctx.shadowColor = "#22d3ee";
+          ctx.shadowBlur = 10;
+          ctx.beginPath();
+          ctx.arc(nx, ny, nR * 0.88, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+          ctx.shadowBlur = 0;
+
+          ctx.fillStyle = "#ecfeff";
+          ctx.font = "bold 9px -apple-system, sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillText("UCYN-A", nx, ny + 3);
+        });
+      } else {
+        const stretch = phase > 38 ? ((phase - 38) / 10) * 14 : 0;
+        ctx.fillStyle = "rgba(34, 211, 238, 0.28)";
+        ctx.strokeStyle = "#22d3ee";
+        ctx.lineWidth = 2.6;
+        ctx.shadowColor = "#22d3ee";
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy + 16, nR + stretch, nR * 0.92, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+        ctx.shadowBlur = 0;
+
+        ctx.fillStyle = "#ecfeff";
+        ctx.font = "bold 9.5px -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("NITROPLAST", cx, cy + 14);
+        ctx.fillText("(UCYN-A)", cx, cy + 25);
+      }
+      ctx.textAlign = "left";
+
+      // Animasi Impor Protein Inti (berlabel ujung-C) dari Nukleus ke Nitroplast
+      if (importToggle.checked) {
+        impParticles.forEach(function (pt, idx) {
+          pt.t += 0.012;
+          if (pt.t > 1) pt.t = 0;
+          const side = idx % 2 === 0 ? -1 : 1;
+          const startX = cellSep > 4 ? cx + side * cellSep : cx;
+          const endX = nitroSep > 4 ? cx + side * nitroSep : cx;
+          const px = startX + (endX - startX) * pt.t + Math.sin(tick * 2 + idx) * 5;
+          const py = (cy - 24) + pt.t * 36;
+          ctx.fillStyle = "#c4b5fd";
+          ctx.beginPath();
+          ctx.arc(px, py, 3.2, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // Animasi Pertukaran N2 terfiksasi (cyan keluar) & Karbon fotosintesis (kuning masuk)
+      if (tradeToggle.checked) {
+        tradeParticles.forEach(function (tp, idx) {
+          tp.t += 0.014;
+          if (tp.t > 1) tp.t = 0;
+          const side = idx % 2 === 0 ? -1 : 1;
+          const nX = nitroSep > 4 ? cx + side * nitroSep : cx;
+          const cX = (cellSep > 4 ? cx + side * cellSep : cx) - 44 * (side >= 0 ? 1 : -1);
+          const frac = tp.type === "N" ? tp.t : 1 - tp.t;
+          const px = nX + (cX - nX) * frac;
+          const py = (cy + 18) + (26) * frac;
+          ctx.fillStyle = tp.type === "N" ? "#22d3ee" : "#fbbf24";
+          ctx.beginPath();
+          ctx.arc(px, py, 3.3, 0, Math.PI * 2);
+          ctx.fill();
+        });
+      }
+
+      // Label judul & legenda
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 11.5px -apple-system, sans-serif";
+      ctx.fillText("SIKLUS SEL BRAARUDOSPHAERA BIGELOWII + NITROPLAST (UCYN-A)", 20, 26);
+
+      ctx.font = "10.5px -apple-system, sans-serif";
+      ctx.fillStyle = "#c4b5fd";
+      ctx.fillText("● Protein Inti (Ujung-C)", 20, 316);
+      ctx.fillStyle = "#22d3ee";
+      ctx.fillText("● Nitrogen Terfiksasi (NH4+)", 180, 316);
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillText("● Karbon dari Kloroplas", 365, 316);
+
+      requestAnimationFrame(drawNitroScope);
+    }
+
+    cycleSlider.addEventListener("input", function () {
+      autoPlay = false;
+      btnAutoPlay.textContent = "Jalankan Siklus";
+      phase = Number(cycleSlider.value);
+    });
+
+    btnAutoPlay.addEventListener("click", function () {
+      autoPlay = !autoPlay;
+      btnAutoPlay.textContent = autoPlay ? "Jeda Siklus" : "Jalankan Siklus";
+    });
+
+    btnResetCycle.addEventListener("click", function () {
+      phase = 0;
+      cycleSlider.value = 0;
+    });
+
+    drawNitroScope();
+
+    // 3. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Apa dua bukti utama dari Coale et al. (2024) yang memastikan UCYN-A telah berevolusi menjadi organel (nitroplast), bukan sekadar endosimbion biasa?",
+        options: [
+          "Membelah secara sinkron dengan siklus sel inang serta mengimpor ratusan protein yang dikodekan genom inti alga",
+          "Mampu hidup bebas di darat dan menghasilkan bunga",
+          "Memiliki genom yang sepuluh kali lebih besar daripada genom sel inang"
+        ],
+        correct: 0,
+        okExp: "Benar. Pembelahan sinkron yang diwariskan ke sel anakan dan impor protein berlabel dari inti sel inang adalah ciri khas organel sejati.",
+        errExp: "Kurang tepat. Dua bukti utamanya adalah pembelahan sinkron bersama sel alga inang dan impor ratusan protein dari genom inti sel inang."
+      },
+      {
+        q: "2. Metode pencitraan apa yang digunakan peneliti untuk mengamati pembelahan sinkron tiga dimensi antara Braarudosphaera bigelowii dan nitroplast secara langsung?",
+        options: [
+          "Tomografi sinar-X lunak (soft X-ray tomography / SXT)",
+          "Ultrasonografi medis (USG)",
+          "Teleskop optik inframerah"
+        ],
+        correct: 0,
+        okExp: "Benar. Soft X-ray tomography (SXT) memungkinkan pencitraan 3D sel utuh sepanjang fase pertumbuhan dan pembelahan tanpa pewarnaan destruktif.",
+        errExp: "Kurang tepat. Peneliti menggunakan tomografi sinar-X lunak (soft X-ray tomography / SXT) untuk merekam arsitektur 3D pembelahan sel."
+      },
+      {
+        q: "3. Apa fungsi metabolisme utama nitroplast (UCYN-A) bagi mikroalga laut inangnya?",
+        options: [
+          "Memfiksasi gas nitrogen (N2) menjadi bentuk yang dapat digunakan sel, sambil menerima karbon dari alga inang",
+          "Menghasilkan cahaya bioluminesensi untuk menarik mangsa ikan",
+          "Menghancurkan dinding sel alga agar virus mudah masuk"
+        ],
+        correct: 0,
+        okExp: "Benar. Nitroplast memfiksasi gas nitrogen menjadi amonia bagi sel alga inang dan bergantung pada pasokan karbon dari fotosintesis inang.",
+        errExp: "Kurang tepat. Fungsi utama nitroplast adalah memfiksasi gas nitrogen (N2) bagi alga inang yang memasoknya dengan karbon."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
