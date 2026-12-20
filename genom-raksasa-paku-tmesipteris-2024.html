@@ -1,0 +1,1214 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Genom Raksasa 160,45 Gbp pada Paku Tmesipteris oblanceolata (iScience, 2024)</title>
+  <meta name="description" content="Penelitian Fernández et al. (2024) di iScience mengungkap paku Tmesipteris oblanceolata memiliki genom terbesar di dunia sebesar 160,45 Gbp, lebih dari 50 kali ukuran genom manusia." />
+  <meta name="category" content="Botani" />
+  <meta name="date" content="2026-12-18" />
+  <style>
+    :root {
+      --paper: #f7f3e8;
+      --sheet: #fffdf7;
+      --sheet-tint: #f0ead8;
+      --ink: #1e241b;
+      --muted: #565d4f;
+      --forest: #1f4529;
+      --forest-soft: #e6efe6;
+      --olive: #637338;
+      --pollen: #c99418;
+      --pollen-soft: #fbf3d9;
+      --rule: #cfc7b2;
+      --rule-strong: #9fa68f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(31, 69, 41, 0.04) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+    }
+
+    .topbar {
+      background: var(--sheet);
+      border-bottom: 1px solid var(--rule);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .back-link:hover { color: var(--pollen); }
+
+    .herbarium-id {
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--olive);
+      font-weight: 700;
+    }
+
+    .page-grid {
+      max-width: 1080px;
+      margin: 1.6rem auto 0;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .page-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Sidebar Daftar Isi Bernomor ala Monograf */
+    .toc-rail {
+      position: sticky;
+      top: 4.2rem;
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 1.1rem;
+    }
+
+    @media (max-width: 860px) {
+      .toc-rail { position: static; }
+    }
+
+    .toc-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--olive);
+      font-weight: 700;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .toc-list a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.25rem 0.35rem;
+      border-left: 2px solid transparent;
+    }
+
+    .toc-list a:hover {
+      color: var(--forest);
+      border-left-color: var(--pollen);
+      background: var(--paper);
+    }
+
+    .toc-num {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      color: var(--olive);
+    }
+
+    .voucher-stamp {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--rule);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .voucher-stamp strong {
+      display: block;
+      color: var(--forest);
+      margin-bottom: 0.2rem;
+    }
+
+    /* Lembar Utama Monograf Herbarium */
+    .monograph-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .sheet {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 1.75rem;
+      position: relative;
+    }
+
+    .sheet::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(207, 199, 178, 0.55);
+      pointer-events: none;
+    }
+
+    .sheet-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 600px) {
+      .sheet { padding: 1.25rem; }
+    }
+
+    .folio-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--olive);
+      font-weight: 700;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.62rem, 3.4vw, 2.22rem);
+      line-height: 1.22;
+      color: var(--forest);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .citation-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--pollen);
+      padding: 0.9rem 1rem;
+      font-size: 0.83rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .citation-box p { margin-bottom: 0.6rem; }
+
+    .btn-copy {
+      background: var(--forest);
+      color: #ffffff;
+      border: none;
+      padding: 0.42rem 0.9rem;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: #16331e; }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 680px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 0.75rem 0.85rem;
+    }
+
+    .kpi-val {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.2;
+    }
+
+    .kpi-lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .sec-num {
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--pollen);
+    }
+
+    .sec-head h2 {
+      font-size: 1.38rem;
+      color: var(--forest);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 720px) {
+      .method-grid { grid-template-columns: 1fr; }
+    }
+
+    .note-box {
+      background: var(--forest-soft);
+      border: 1px solid #bfd1bf;
+      padding: 1rem;
+      font-size: 0.89rem;
+    }
+
+    .note-box h3 {
+      font-size: 1rem;
+      color: var(--forest);
+      margin-bottom: 0.45rem;
+    }
+
+    .method-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .method-ul li {
+      padding: 0.55rem 0.8rem;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--olive);
+    }
+
+    /* Interactive Part 1: Morfologi Spesimen & Jaringan Sel */
+    .morph-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.25rem;
+      align-items: center;
+      padding-bottom: 1.4rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 1px dashed var(--rule);
+    }
+
+    @media (max-width: 740px) {
+      .morph-grid { grid-template-columns: 1fr; }
+    }
+
+    .svg-frame {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 0.85rem;
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .morph-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .morph-btn {
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      padding: 0.4rem 0.72rem;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .morph-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    .morph-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1rem;
+    }
+
+    .morph-tag {
+      display: inline-block;
+      background: var(--pollen-soft);
+      color: #7d5908;
+      border: 1px solid var(--pollen);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+    }
+
+    .morph-card h3 {
+      font-size: 1.12rem;
+      color: var(--forest);
+      margin-bottom: 0.4rem;
+    }
+
+    .morph-card p {
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    /* Interactive Part 2: Genome Scale & Cell Physiology Canvas Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .canvas-wrap {
+      border: 1px solid var(--forest);
+      background: #142117;
+      overflow: hidden;
+    }
+
+    canvas#genomeCanvas {
+      width: 100%;
+      height: 330px;
+      display: block;
+    }
+
+    .sim-panel {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.88rem;
+    }
+
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.3rem;
+    }
+
+    .sim-panel input[type="range"] {
+      width: 100%;
+      accent-color: var(--forest);
+      cursor: pointer;
+    }
+
+    .preset-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.42rem;
+    }
+
+    .btn-preset {
+      background: var(--sheet);
+      border: 1px solid var(--forest);
+      color: var(--forest);
+      padding: 0.44rem 0.45rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-preset.primary {
+      background: var(--forest);
+      color: #ffffff;
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .readout-cell {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 0.55rem 0.65rem;
+    }
+
+    .readout-cell span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .readout-cell strong {
+      font-family: Georgia, serif;
+      font-size: 1.04rem;
+      color: var(--forest);
+    }
+
+    .taxon-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .taxon-table th, .taxon-table td {
+      text-align: left;
+      padding: 0.6rem 0.7rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .taxon-table th {
+      background: var(--sheet-tint);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Benefits */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .box-botany {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1.05rem;
+      font-size: 0.9rem;
+    }
+
+    .box-botany h3 {
+      font-size: 1.04rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .box-botany ul { padding-left: 1.1rem; }
+    .box-botany li + li { margin-top: 0.42rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-meta { display: flex; align-items: center; gap: 0.55rem; }
+
+    .score-pill {
+      background: var(--forest-soft);
+      color: var(--forest);
+      border: 1px solid var(--olive);
+      padding: 0.28rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      padding: 0.28rem 0.78rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--forest); color: var(--forest); }
+
+    .q-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .q-text { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.65rem; }
+    .q-opts { display: flex; flex-direction: column; gap: 0.45rem; }
+
+    .q-opt {
+      text-align: left;
+      background: var(--sheet);
+      border: 1px solid var(--rule-strong);
+      padding: 0.62rem 0.85rem;
+      font-size: 0.87rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--forest); background: var(--forest-soft); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: #e1f2e6; border-color: #266c3a; color: #164424; font-weight: 700; }
+    .q-opt.wrong { background: #fae8e8; border-color: #b53a3a; color: #741f1f; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.6rem;
+      padding: 0.62rem 0.85rem;
+      font-size: 0.83rem;
+    }
+
+    .q-exp.is-correct { background: #e1f2e6; color: #164424; border-left: 3px solid #266c3a; }
+    .q-exp.is-wrong { background: #fae8e8; color: #741f1f; border-left: 3px solid #b53a3a; }
+
+    footer {
+      text-align: center;
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <span class="herbarium-id">Monograf Herbarium Modern &bull; Botani</span>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+    <aside class="toc-rail" aria-label="Daftar Isi Monograf">
+      <div class="toc-title">Alur Monograf</div>
+      <ol class="toc-list">
+        <li><a href="#hero"><span class="toc-num">01</span> Identitas Spesimen</a></li>
+        <li><a href="#metode"><span class="toc-num">02</span> Latar &amp; Metode</a></li>
+        <li><a href="#interaktif"><span class="toc-num">03</span> Morfologi &amp; Skala DNA</a></li>
+        <li><a href="#kesimpulan"><span class="toc-num">04</span> Kesimpulan &amp; Manfaat</a></li>
+        <li><a href="#kuis"><span class="toc-num">05</span> Kuis Pemahaman</a></li>
+      </ol>
+      <div class="voucher-stamp">
+        <strong>Rujukan Utama</strong>
+        <em>iScience</em>, Vol. 27, Issue 6, 109889 (2024)<br />
+        Takson: <em>Tmesipteris oblanceolata</em><br />
+        Lokasi: Grande Terre, Kaledonia Baru
+      </div>
+    </aside>
+
+    <main class="monograph-col">
+      <section class="sheet" id="hero">
+        <div class="sheet-inner">
+          <div class="folio-meta">
+            <span>Lembar 01 &bull; Sitogenetika &amp; Evolusi Genom Tumbuhan</span>
+            <span>iScience (2024)</span>
+          </div>
+          <h1 class="hero-title">Paku Kecil Kaledonia Baru Menyimpan Genom Terbesar di Bumi: 160,45 Miliar Pasangan Basa</h1>
+          <p class="hero-sub">Pengukuran sitometri alir membuktikan paku garpu <em>Tmesipteris oblanceolata</em> memiliki genom haploid 160,45 Gbp—melampaui pemegang rekor sebelumnya <em>Paris japonica</em> sebesar 7% dan lebih dari 50 kali ukuran genom manusia.</p>
+
+          <div class="citation-box">
+            <p id="citation-text">Fernández, P., Amice, R., Bruy, D., Christenhusz, M.J.M., Leitch, I.J., Leitch, A.L., Pokorny, L., Hidalgo, O. &amp; Pellicer, J. (2024) 'A 160 Gbp fork fern genome shatters size record for eukaryotes', iScience, 27(6), 109889. https://doi.org/10.1016/j.isci.2024.109889</p>
+            <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <span class="kpi-val">160,45 Gbp</span>
+              <span class="kpi-lbl">Ukuran genom haploid (1C)</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">&gt;50&times;</span>
+              <span class="kpi-lbl">Lebih besar dari genom manusia</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">&gt;100 m</span>
+              <span class="kpi-lbl">Panjang DNA terurai per sel</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">Oktoploid</span>
+              <span class="kpi-lbl">8 set kromosom (8x)</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="metode">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2>Latar Belakang &amp; Metode Penelitian</h2>
+          </div>
+          <div class="method-grid">
+            <div>
+              <p>Ukuran genom eukariota sangat beragam—lebih dari 2.000 kali lipat pada tumbuhan darat saja—tanpa berbanding lurus dengan kompleksitas fisik tubuhnya. Selama lebih dari satu dekade, rekor genom terbesar dipegang oleh <em>Paris japonica</em> (148,89 Gbp). Tim peneliti dari Institut Botànic de Barcelona dan Royal Botanic Gardens, Kew meneliti genus paku purba <em>Tmesipteris</em> di Kaledonia Baru yang sebelumnya telah diketahui memiliki genom raksasa.</p>
+              <ul class="method-ul">
+                <li><strong>Pengambilan Spesimen:</strong> Daun segar paku garpu <em>Tmesipteris oblanceolata</em> dikoleksi dari hutan hujan lembap di Pulau Grande Terre, Kaledonia Baru.</li>
+                <li><strong>Sitometri Alir (<em>Flow Cytometry</em>):</strong> Inti sel diekstrak, diwarnai dengan pewarna pengikat DNA <em>propidium iodide</em>, lalu diukur intensitas fluoresensinya terhadap spesies standar kalibrasi.</li>
+                <li><strong>Analisis Ploidi &amp; Komparatif:</strong> Data ukuran 1C dibandingkan dengan lebih dari 20.000 spesies eukariota dalam basis data ukuran genom global.</li>
+              </ul>
+            </div>
+            <aside class="note-box">
+              <h3>Apakah Genom Lebih Besar Berarti Lebih Unggul?</h3>
+              <p>Justru sebaliknya. Menyimpan 160,45 Gbp DNA di setiap sel memerlukan volume inti sel lebih besar, ukuran sel dan stomata membesar, serta membutuhkan lebih banyak fosfor dan nitrogen untuk replikasi DNA.</p>
+              <p style="margin-top:0.55rem;">Akibatnya, laju pembelahan sel melambat dan fotosintesis kurang efisien, membuat spesies bergenom raksasa sangat bergantung pada habitat stabil dan lembap serta lebih rentan terhadap gangguan iklim.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="interaktif">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2>Morfologi Spesimen &amp; Simulator Skala Genom terhadap Fisiologi Sel</h2>
+          </div>
+
+          <div class="morph-grid">
+            <div class="svg-frame">
+              <svg viewBox="0 0 430 245" role="img" aria-label="Ilustrasi herbarium Tmesipteris oblanceolata dan perbandingan ukuran sel stomata">
+                <rect x="0" y="0" width="430" height="245" fill="#f7f3e8" />
+                <text x="14" y="22" fill="#1f4529" font-size="11" font-family="Georgia, serif" font-weight="bold">PLATE I — TMESIPTERIS OBLANCEOLATA &amp; DAMPAK SELULER</text>
+
+                <!-- Ilustrasi Batang & Daun Paku Garpu (Kiri) -->
+                <path d="M 96 222 Q 98 140 112 46" fill="none" stroke="#1f4529" stroke-width="3" />
+                <!-- Helaian Daun Tersusun Spiral -->
+                <path d="M 98 188 Q 52 172 44 150 Q 74 158 100 176 Z" fill="#637338" stroke="#1f4529" stroke-width="1.4" />
+                <path d="M 101 168 Q 146 154 156 132 Q 126 140 102 156 Z" fill="#637338" stroke="#1f4529" stroke-width="1.4" />
+                <path d="M 103 142 Q 56 124 48 100 Q 80 110 105 130 Z" fill="#637338" stroke="#1f4529" stroke-width="1.4" />
+                <path d="M 106 118 Q 152 104 162 82 Q 130 92 108 108 Z" fill="#637338" stroke="#1f4529" stroke-width="1.4" />
+                <path d="M 109 86 Q 64 72 58 52 Q 86 60 110 76 Z" fill="#637338" stroke="#1f4529" stroke-width="1.4" />
+                <!-- Sinangia (Kantung Spora Kuning Berpasangan) -->
+                <ellipse cx="122" cy="116" rx="8" ry="5" fill="#c99418" stroke="#1f4529" stroke-width="1.2" />
+                <ellipse cx="88" cy="138" rx="8" ry="5" fill="#c99418" stroke="#1f4529" stroke-width="1.2" />
+
+                <!-- Perbandingan Sel & Stomata (Kanan) -->
+                <rect x="200" y="42" width="210" height="176" fill="#fffdf7" stroke="#cfc7b2" stroke-width="1.2" />
+                <text x="212" y="60" fill="#1f4529" font-size="9.5" font-weight="bold">PERBANDINGAN NUKLEUS &amp; STOMATA</text>
+
+                <!-- Sel Genom Kecil (Arabidopsis) -->
+                <rect x="220" y="80" width="46" height="46" rx="8" fill="#e6efe6" stroke="#1f4529" stroke-width="1.4" />
+                <circle cx="243" cy="103" r="8" fill="#637338" />
+                <text x="216" y="142" fill="#565d4f" font-size="9">Genom Kecil</text>
+                <text x="216" y="154" fill="#565d4f" font-size="8.5">(0,135 Gbp)</text>
+
+                <!-- Sel Genom Raksasa (Tmesipteris) -->
+                <rect x="294" y="70" width="98" height="98" rx="14" fill="#fbf3d9" stroke="#1f4529" stroke-width="1.8" />
+                <circle cx="343" cy="119" r="34" fill="#c99418" opacity="0.82" stroke="#1f4529" stroke-width="1.4" />
+                <text x="343" y="122" text-anchor="middle" fill="#1e241b" font-size="9.5" font-weight="bold">160,45 Gbp</text>
+                <text x="298" y="184" fill="#1f4529" font-size="9" font-weight="bold">Sel &amp; Nukleus Raksasa</text>
+                <text x="298" y="196" fill="#565d4f" font-size="8.5">Pembelahan sel lambat</text>
+
+                <text x="16" y="236" fill="#565d4f" font-size="9.5">Tinggi tumbuhan hanya ~15 cm, namun menyimpan DNA sepanjang &gt;100 m di setiap sel.</text>
+              </svg>
+            </div>
+
+            <div>
+              <div class="morph-tabs">
+                <button class="morph-btn active" type="button" data-part="habitus">Habitus Paku</button>
+                <button class="morph-btn" type="button" data-part="ploidy">Oktoploid (8x)</button>
+                <button class="morph-btn" type="button" data-part="stomata">Ukuran Stomata</button>
+              </div>
+              <div class="morph-card">
+                <span class="morph-tag" id="m-tag">Morfologi &bull; Famili Psilotaceae</span>
+                <h3 id="m-title">Paku Garpu Kecil (Tinggi ~15 cm)</h3>
+                <p id="m-desc"><em>Tmesipteris oblanceolata</em> hidup menempel pada batang pohon pakis atau lantai hutan hujan lembap di Kaledonia Baru. Meskipun ukurannya kecil dan strukturnya sederhana tanpa bunga atau biji, sel-selnya menampung genom terbesar di kerajaan eukariota.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:0.85rem;">
+            <h3 class="serif" style="color:var(--forest); font-size:1.15rem; margin-bottom:0.2rem;">Simulator Skala Genom 1C, Panjang Untai DNA &amp; Laju Replikasi Sel</h3>
+            <p style="font-size:0.86rem; color:var(--muted);">Pilih spesies pembanding atau geser ukuran genom haploid (0,1 hingga 160,45 Gbp) untuk melihat perubahan panjang DNA terurai per sel, diameter inti sel, dan perkiraan kecepatan pembelahan sel secara langsung.</p>
+          </div>
+
+          <div class="sim-grid">
+            <div class="canvas-wrap">
+              <canvas id="genomeCanvas" width="560" height="330"></canvas>
+            </div>
+            <div class="sim-panel">
+              <div>
+                <label class="ctrl-label" for="gbpSlider">
+                  <span>Ukuran Genom Haploid (1C)</span>
+                  <span id="gbpVal">160.45 Gbp</span>
+                </label>
+                <input type="range" id="gbpSlider" min="1" max="161" step="1" value="160" />
+              </div>
+
+              <div class="preset-grid">
+                <button class="btn-preset" type="button" data-gbp="1">Arabidopsis (0,14)</button>
+                <button class="btn-preset" type="button" data-gbp="3">Manusia (3,1 Gbp)</button>
+                <button class="btn-preset" type="button" data-gbp="149">Paris japonica (149)</button>
+                <button class="btn-preset primary" type="button" data-gbp="160">Tmesipteris (160,45)</button>
+              </div>
+
+              <div class="readout-grid">
+                <div class="readout-cell">
+                  <span>Panjang DNA / Sel</span>
+                  <strong id="outLen">~106 meter</strong>
+                </div>
+                <div class="readout-cell">
+                  <span>Rasio vs Manusia</span>
+                  <strong id="outRatio">51,8&times;</strong>
+                </div>
+              </div>
+
+              <p id="simCaption" style="font-size:0.79rem; color:var(--muted); line-height:1.45;">Pada 160,45 Gbp, panjang DNA per sel melampaui 100 meter—menuntut volume nukleus besar dan memperlambat siklus pembelahan sel.</p>
+            </div>
+          </div>
+
+          <table class="taxon-table">
+            <thead>
+              <tr>
+                <th>Spesies Pembanding</th>
+                <th>Kelompok</th>
+                <th>Ukuran Genom (1C)</th>
+                <th>Panjang DNA Terurai / Sel (2C)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong><em>Tmesipteris oblanceolata</em></strong></td>
+                <td>Paku Garpu (Psilotaceae)</td>
+                <td><strong>160,45 Gbp</strong></td>
+                <td><strong>&gt;100 meter (~106 m)</strong></td>
+              </tr>
+              <tr>
+                <td><em>Paris japonica</em></td>
+                <td>Tumbuhan Berbunga (Melanthiaceae)</td>
+                <td>148,89 Gbp</td>
+                <td>~98 meter</td>
+              </tr>
+              <tr>
+                <td><em>Homo sapiens</em> (Manusia)</td>
+                <td>Mamalia</td>
+                <td>~3,1 Gbp</td>
+                <td>~2 meter</td>
+              </tr>
+              <tr>
+                <td><em>Arabidopsis thaliana</em></td>
+                <td>Tumbuhan Model (Brassicaceae)</td>
+                <td>~0,135 Gbp</td>
+                <td>~0,09 meter (~9 cm)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sheet" id="kesimpulan">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">04</span>
+            <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+          </div>
+          <div class="two-col">
+            <div class="box-botany">
+              <h3>Kesimpulan Penelitian</h3>
+              <p>Paku garpu <em>Tmesipteris oblanceolata</em> memiliki genom 1C sebesar 160,45 Gbp—terbesar pada seluruh organisme eukariota yang diketahui. Ukuran genom raksasa ini dipicu oleh status oktoploid dan akumulasi DNA berulang, yang secara langsung membatasi kecepatan pertumbuhan serta sebaran ekologisnya pada hutan lembap stabil.</p>
+            </div>
+            <div class="box-botany">
+              <h3>Manfaat Praktis</h3>
+              <ul>
+                <li><strong>Batas Biologi Sel:</strong> Menetapkan referensi batas atas fisik jumlah DNA yang dapat ditampung dan direplikasi oleh inti sel eukariota.</li>
+                <li><strong>Penilaian Risiko Konservasi:</strong> Menunjukkan bahwa flora bergenom sangat besar lebih lambat beradaptasi dan rentan terhadap kerusakan habitat serta perubahan iklim.</li>
+                <li><strong>Ekofisiologi Stomata:</strong> Memperkuat pemahaman hubungan ukuran genom terhadap ukuran stomata dan efisiensi pertukaran gas tumbuhan.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="kuis">
+        <div class="sheet-inner">
+          <div class="quiz-head">
+            <div style="display:flex; align-items:baseline; gap:0.65rem;">
+              <span class="sec-num">05</span>
+              <h2 class="serif" style="color:var(--forest); font-size:1.38rem;">Kuis Singkat Pemahaman</h2>
+            </div>
+            <div class="quiz-meta">
+              <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+              <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+            </div>
+          </div>
+          <div id="quiz-container"></div>
+        </div>
+      </section>
+
+      <footer>
+        BioSci Brief &bull; Monograf Herbarium Modern &bull; Sumber: Fernández et al., iScience (2024)
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Interaksi Morfologi & Sitogenetika
+    const MORPH_INFO = {
+      habitus: {
+        tag: "Morfologi • Famili Psilotaceae",
+        title: "Paku Garpu Kecil (Tinggi ~15 cm)",
+        desc: "Tmesipteris oblanceolata hidup menempel pada batang pohon pakis atau lantai hutan hujan lembap di Kaledonia Baru. Meskipun ukurannya kecil dan strukturnya sederhana tanpa bunga atau biji, sel-selnya menampung genom terbesar di kerajaan eukariota."
+      },
+      ploidy: {
+        tag: "Sitogenetika • 8 Set Kromosom",
+        title: "Status Oktoploid & DNA Berulang",
+        desc: "Penggandaan genom menyeluruh (poliploidi hingga tingkat oktoploid/8x) ditambah penumpukan sekuens DNA berulang non-penyandi mendorong ukuran genom 1C mencapai 160,45 Gbp."
+      },
+      stomata: {
+        tag: "Fisiologi • Konsekuensi Ekologi",
+        title: "Stomata Besar & Pertumbuhan Lambat",
+        desc: "Volume DNA yang raksasa memaksa inti sel dan sel penjaga stomata ikut membesar. Stomata yang lebih besar membuka-tutup lebih lambat dan membatasi tumbuhan hanya pada habitat hutan hujan yang teduh dan lembap."
+      }
+    };
+
+    const morphBtns = document.querySelectorAll(".morph-btn");
+    const mTag = document.getElementById("m-tag");
+    const mTitle = document.getElementById("m-title");
+    const mDesc = document.getElementById("m-desc");
+
+    morphBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        morphBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        const data = MORPH_INFO[btn.dataset.part];
+        mTag.textContent = data.tag;
+        mTitle.textContent = data.title;
+        mDesc.textContent = data.desc;
+      });
+    });
+
+    // 3. Simulasi Canvas Skala Genom 1C -> Ukuran Nukleus, Panjang Untai DNA, & Laju Pembelahan Sel
+    const canvas = document.getElementById("genomeCanvas");
+    const ctx = canvas.getContext("2d");
+    const gbpSlider = document.getElementById("gbpSlider");
+    const gbpVal = document.getElementById("gbpVal");
+    const presetBtns = document.querySelectorAll(".btn-preset");
+    const outLen = document.getElementById("outLen");
+    const outRatio = document.getElementById("outRatio");
+    const simCaption = document.getElementById("simCaption");
+
+    let curGbp = 160.45;
+    let angle = 0;
+
+    function updateReadout(val) {
+      curGbp = val;
+      const dnaMeters = (val / 3.1) * 2.05; // ~2.05 m per 3.1 Gbp (2C)
+      const ratioHuman = val / 3.1;
+
+      gbpVal.textContent = val < 1 ? val.toFixed(3) + " Gbp" : val.toFixed(val === 160.45 ? 2 : 1) + " Gbp";
+      outLen.textContent = dnaMeters < 1 ? Math.round(dnaMeters * 100) + " cm" : "~" + Math.round(dnaMeters) + " meter";
+      outRatio.textContent = ratioHuman < 1 ? ratioHuman.toFixed(2) + "×" : ratioHuman.toFixed(1) + "×";
+
+      if (val >= 145) {
+        simCaption.textContent = "Genom raksasa (" + val.toFixed(1) + " Gbp): untai DNA per sel mencapai ~" + Math.round(dnaMeters) + " meter, inti sel sangat besar, dan laju replikasi sel paling lambat.";
+      } else if (val >= 20) {
+        simCaption.textContent = "Genom besar: membutuhkan lebih banyak fosfor/nitrogen untuk sintesis DNA dan memperlambat siklus pembelahan sel dibandingkan tumbuhan bergenom ringkas.";
+      } else {
+        simCaption.textContent = "Genom ringkas (" + val.toFixed(1) + " Gbp): inti sel lebih kecil, pembelahan sel jauh lebih cepat, dan efisien dalam penggunaan nutrien.";
+      }
+    }
+
+    gbpSlider.addEventListener("input", function () {
+      const v = Number(gbpSlider.value);
+      presetBtns.forEach(function (b) { b.classList.remove("primary"); });
+      updateReadout(v === 160 ? 160.45 : v);
+    });
+
+    presetBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        presetBtns.forEach(function (b) { b.classList.remove("primary"); });
+        btn.classList.add("primary");
+        const raw = Number(btn.dataset.gbp);
+        gbpSlider.value = raw;
+        if (raw === 1) updateReadout(0.135);
+        else if (raw === 3) updateReadout(3.1);
+        else if (raw === 149) updateReadout(148.89);
+        else updateReadout(160.45);
+      });
+    });
+
+    function drawGenomeSim() {
+      const w = canvas.width;
+      const h = canvas.height;
+      // Kecepatan rotasi siklus replikasi melambat seiring membesarnya ukuran genom
+      const norm = Math.min(1, curGbp / 160.45);
+      const cycleSpeed = 0.055 - norm * 0.044;
+      angle += cycleSpeed;
+
+      ctx.fillStyle = "#142117";
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid halus
+      ctx.strokeStyle = "rgba(247, 243, 232, 0.05)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 28) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+      for (let gy = 0; gy < h; gy += 28) {
+        ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(w, gy); ctx.stroke();
+      }
+
+      // Panel Kiri: Sel Tumbuhan & Inti Sel (Nukleus) yang ukurannya menskalakan akar pangkat 3 dari ukuran genom
+      const cx = 165;
+      const cy = 172;
+      const scaleFactor = Math.pow(Math.max(0.05, norm), 0.35);
+      const cellR = 46 + scaleFactor * 54;
+      const nucR = 16 + scaleFactor * 42;
+
+      // Dinding sel heksagonal / bulat
+      ctx.fillStyle = "rgba(54, 94, 59, 0.35)";
+      ctx.strokeStyle = "#86a873";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, cellR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Nukleus (Inti Sel)
+      ctx.fillStyle = "rgba(201, 148, 24, 0.25)";
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.arc(cx, cy, nucR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Gulungan DNA berputar di dalam nukleus (semakin banyak lilitan saat genom membesar)
+      const loops = Math.max(2, Math.round(2 + norm * 10));
+      ctx.strokeStyle = "#fde047";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      for (let t = 0; t <= Math.PI * 2 * loops; t += 0.25) {
+        const rr = (t / (Math.PI * 2 * loops)) * (nucR - 5);
+        const px = cx + Math.cos(t + angle) * rr;
+        const py = cy + Math.sin(t + angle) * rr;
+        if (t === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Panel Kanan: Grafik Perbandingan 4 Spesies + Indikator Laju Replikasi
+      const px = 315;
+      const py = 54;
+      const pw = 225;
+      const ph = 224;
+
+      ctx.fillStyle = "rgba(10, 18, 12, 0.78)";
+      ctx.strokeStyle = "rgba(207, 199, 178, 0.32)";
+      ctx.lineWidth = 1.2;
+      ctx.fillRect(px, py, pw, ph);
+      ctx.strokeRect(px, py, pw, ph);
+
+      ctx.fillStyle = "#f7f3e8";
+      ctx.font = "bold 10.5px -apple-system, sans-serif";
+      ctx.fillText("PERBANDINGAN SKALA 1C (Gbp)", px + 12, py + 22);
+
+      const refs = [
+        { name: "T. oblanceolata", v: 160.45, col: "#facc15" },
+        { name: "Paris japonica", v: 148.89, col: "#a3e635" },
+        { name: "Manusia", v: 3.1, col: "#38bdf8" },
+        { name: "Pilihan Anda", v: curGbp, col: "#fb923c" }
+      ];
+
+      refs.forEach(function (r, idx) {
+        const yRow = py + 48 + idx * 34;
+        const bw = Math.max(4, (r.v / 161) * (pw - 24));
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "9.5px -apple-system, sans-serif";
+        ctx.fillText(r.name + " (" + (r.v < 1 ? r.v.toFixed(2) : r.v.toFixed(1)) + ")", px + 12, yRow);
+        ctx.fillStyle = "#1d3122";
+        ctx.fillRect(px + 12, yRow + 5, pw - 24, 10);
+        ctx.fillStyle = r.col;
+        ctx.fillRect(px + 12, yRow + 5, bw, 10);
+      });
+
+      // Indikator kecepatan siklus sel di bawah panel kanan
+      const divPct = Math.round((1 - norm * 0.82) * 100);
+      ctx.fillStyle = "#d9f99d";
+      ctx.font = "bold 10px -apple-system, sans-serif";
+      ctx.fillText("Laju Relatif Pembelahan Sel: " + divPct + "%", px + 12, py + 206);
+
+      // Judul atas & catatan bawah
+      ctx.fillStyle = "#f7f3e8";
+      ctx.font = "bold 12px Georgia, serif";
+      ctx.fillText("SIMULATOR VOLUME NUKLEUS & SKALA GENOM EUKARIOTA", 16, 26);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "10.5px -apple-system, sans-serif";
+      ctx.fillText("Kecepatan putaran gulungan DNA menggambarkan laju siklus replikasi sel", 16, 312);
+
+      requestAnimationFrame(drawGenomeSim);
+    }
+
+    updateReadout(160.45);
+    drawGenomeSim();
+
+    // 4. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Berapa ukuran genom haploid (1C) paku garpu Tmesipteris oblanceolata yang memecahkan rekor eukariota dalam studi Fernández et al. (2024)?",
+        options: [
+          "160,45 Gbp (lebih dari 50 kali ukuran genom manusia)",
+          "3,1 Gbp (sama persis dengan genom manusia)",
+          "12,5 Gbp (sekitar 4 kali genom manusia)"
+        ],
+        correct: 0,
+        okExp: "Benar. Tmesipteris oblanceolata memiliki genom 1C sebesar 160,45 Gbp, melampaui rekor Paris japonica (148,89 Gbp) sekitar 7%.",
+        errExp: "Kurang tepat. Ukuran genom haploid Tmesipteris oblanceolata mencapai 160,45 Gbp, lebih dari 50 kali ukuran genom manusia (~3,1 Gbp)."
+      },
+      {
+        q: "2. Metode laboratorium utama apa yang digunakan peneliti untuk mengukur ukuran genom Tmesipteris oblanceolata secara akurat?",
+        options: [
+          "Sitometri alir (flow cytometry) dengan pewarnaan DNA propidium iodide",
+          "Pengukuran berat kering daun dengan timbangan analitik",
+          "Penghitungan jumlah spora menggunakan kaca pembesar"
+        ],
+        correct: 0,
+        okExp: "Benar. Peneliti mengukur intensitas fluoresensi inti sel yang diwarnai propidium iodide menggunakan sitometri alir dibandingkan standar kalibrasi.",
+        errExp: "Kurang tepat. Pengukuran ukuran genom dilakukan dengan sitometri alir (flow cytometry) pada inti sel yang diwarnai propidium iodide."
+      },
+      {
+        q: "3. Apa konsekuensi fisiologis dan ekologis utama dari kepemilikan genom raksasa bagi tumbuhan seperti Tmesipteris oblanceolata?",
+        options: [
+          "Tumbuhan tumbuh paling cepat di dunia dan mampu bertahan di gurun pasir kering",
+          "Ukuran sel dan stomata membesar, pembelahan sel melambat, serta kebutuhan nutrien meningkat sehingga terbatas pada habitat stabil dan lembap",
+          "Tumbuhan tidak lagi membutuhkan cahaya matahari untuk fotosintesis"
+        ],
+        correct: 1,
+        okExp: "Benar. Genom raksasa memicu pembesaran inti sel dan stomata, memperlambat pembelahan sel, dan membatasi spesies pada habitat teduh yang lembap serta stabil.",
+        errExp: "Kurang tepat. Genom raksasa menimbulkan biaya fisiologis seperti pembelahan sel lambat dan pembesaran stomata sehingga tumbuhan terbatas pada habitat stabil dan lembap."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
