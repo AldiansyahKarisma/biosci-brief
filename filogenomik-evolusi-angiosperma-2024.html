@@ -1,0 +1,1245 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Filogenomik &amp; Kebangkitan Tumbuhan Berbunga (Nature, 2024)</title>
+  <meta name="description" content="Penelitian Zuntini et al. (2024) di Nature menganalisis 353 gen inti pada 9.506 spesies angiosperma dan mengungkap dua gelombang besar evolusi tumbuhan berbunga." />
+  <meta name="category" content="Botani" />
+  <meta name="date" content="2026-12-14" />
+  <style>
+    :root {
+      --paper: #f7f3e8;
+      --sheet: #fffdf7;
+      --sheet-tint: #f0ead8;
+      --ink: #1e241b;
+      --muted: #565d4f;
+      --forest: #1f4529;
+      --forest-soft: #e6efe6;
+      --olive: #637338;
+      --pollen: #c99418;
+      --pollen-soft: #fbf3d9;
+      --rule: #cfc7b2;
+      --rule-strong: #9fa68f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(31, 69, 41, 0.04) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+    }
+
+    .topbar {
+      background: var(--sheet);
+      border-bottom: 1px solid var(--rule);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .back-link:hover { color: var(--pollen); }
+
+    .herbarium-id {
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--olive);
+      font-weight: 700;
+    }
+
+    .page-grid {
+      max-width: 1080px;
+      margin: 1.6rem auto 0;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .page-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Sidebar Daftar Isi Bernomor ala Monograf */
+    .toc-rail {
+      position: sticky;
+      top: 4.2rem;
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 1.1rem;
+    }
+
+    @media (max-width: 860px) {
+      .toc-rail { position: static; }
+    }
+
+    .toc-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--olive);
+      font-weight: 700;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .toc-list a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.25rem 0.35rem;
+      border-left: 2px solid transparent;
+    }
+
+    .toc-list a:hover {
+      color: var(--forest);
+      border-left-color: var(--pollen);
+      background: var(--paper);
+    }
+
+    .toc-num {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      color: var(--olive);
+    }
+
+    .voucher-stamp {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--rule);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .voucher-stamp strong {
+      display: block;
+      color: var(--forest);
+      margin-bottom: 0.2rem;
+    }
+
+    /* Lembar Utama Monograf Herbarium */
+    .monograph-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .sheet {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 1.75rem;
+      position: relative;
+    }
+
+    .sheet::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(207, 199, 178, 0.55);
+      pointer-events: none;
+    }
+
+    .sheet-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 600px) {
+      .sheet { padding: 1.25rem; }
+    }
+
+    .folio-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--olive);
+      font-weight: 700;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.62rem, 3.4vw, 2.22rem);
+      line-height: 1.22;
+      color: var(--forest);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .citation-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--pollen);
+      padding: 0.9rem 1rem;
+      font-size: 0.83rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .citation-box p { margin-bottom: 0.6rem; }
+
+    .btn-copy {
+      background: var(--forest);
+      color: #ffffff;
+      border: none;
+      padding: 0.42rem 0.9rem;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: #16331e; }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 680px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 0.75rem 0.85rem;
+    }
+
+    .kpi-val {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.2;
+    }
+
+    .kpi-lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .sec-num {
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--pollen);
+    }
+
+    .sec-head h2 {
+      font-size: 1.38rem;
+      color: var(--forest);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 720px) {
+      .method-grid { grid-template-columns: 1fr; }
+    }
+
+    .note-box {
+      background: var(--forest-soft);
+      border: 1px solid #bfd1bf;
+      padding: 1rem;
+      font-size: 0.89rem;
+    }
+
+    .note-box h3 {
+      font-size: 1rem;
+      color: var(--forest);
+      margin-bottom: 0.45rem;
+    }
+
+    .method-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .method-ul li {
+      padding: 0.55rem 0.8rem;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--olive);
+    }
+
+    /* Interactive Part 1: Morfologi & Klad Angiosperma */
+    .morph-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.25rem;
+      align-items: center;
+      padding-bottom: 1.4rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 1px dashed var(--rule);
+    }
+
+    @media (max-width: 740px) {
+      .morph-grid { grid-template-columns: 1fr; }
+    }
+
+    .svg-frame {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 0.85rem;
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .morph-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .morph-btn {
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      padding: 0.4rem 0.72rem;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .morph-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    .morph-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1rem;
+    }
+
+    .morph-tag {
+      display: inline-block;
+      background: var(--pollen-soft);
+      color: #7d5908;
+      border: 1px solid var(--pollen);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+    }
+
+    .morph-card h3 {
+      font-size: 1.12rem;
+      color: var(--forest);
+      margin-bottom: 0.4rem;
+    }
+
+    .morph-card p {
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    /* Interactive Part 2: Timeline & Diversification Canvas Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .canvas-wrap {
+      border: 1px solid var(--forest);
+      background: #142117;
+      overflow: hidden;
+    }
+
+    canvas#phyloCanvas {
+      width: 100%;
+      height: 330px;
+      display: block;
+    }
+
+    .sim-panel {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.88rem;
+    }
+
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.3rem;
+    }
+
+    .sim-panel input[type="range"] {
+      width: 100%;
+      accent-color: var(--forest);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    .btn-preset {
+      background: var(--sheet);
+      border: 1px solid var(--forest);
+      color: var(--forest);
+      padding: 0.46rem 0.5rem;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-preset.primary {
+      background: var(--forest);
+      color: #ffffff;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 0.48rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .readout-cell {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 0.55rem 0.65rem;
+    }
+
+    .readout-cell span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .readout-cell strong {
+      font-family: Georgia, serif;
+      font-size: 1.04rem;
+      color: var(--forest);
+    }
+
+    .taxon-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .taxon-table th, .taxon-table td {
+      text-align: left;
+      padding: 0.6rem 0.7rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .taxon-table th {
+      background: var(--sheet-tint);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Benefits */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .box-botany {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1.05rem;
+      font-size: 0.9rem;
+    }
+
+    .box-botany h3 {
+      font-size: 1.04rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .box-botany ul { padding-left: 1.1rem; }
+    .box-botany li + li { margin-top: 0.42rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-meta { display: flex; align-items: center; gap: 0.55rem; }
+
+    .score-pill {
+      background: var(--forest-soft);
+      color: var(--forest);
+      border: 1px solid var(--olive);
+      padding: 0.28rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      padding: 0.28rem 0.78rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--forest); color: var(--forest); }
+
+    .q-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .q-text { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.65rem; }
+    .q-opts { display: flex; flex-direction: column; gap: 0.45rem; }
+
+    .q-opt {
+      text-align: left;
+      background: var(--sheet);
+      border: 1px solid var(--rule-strong);
+      padding: 0.62rem 0.85rem;
+      font-size: 0.87rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--forest); background: var(--forest-soft); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: #e1f2e6; border-color: #266c3a; color: #164424; font-weight: 700; }
+    .q-opt.wrong { background: #fae8e8; border-color: #b53a3a; color: #741f1f; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.6rem;
+      padding: 0.62rem 0.85rem;
+      font-size: 0.83rem;
+    }
+
+    .q-exp.is-correct { background: #e1f2e6; color: #164424; border-left: 3px solid #266c3a; }
+    .q-exp.is-wrong { background: #fae8e8; color: #741f1f; border-left: 3px solid #b53a3a; }
+
+    footer {
+      text-align: center;
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <span class="herbarium-id">Monograf Herbarium Modern &bull; Botani</span>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+    <aside class="toc-rail" aria-label="Daftar Isi Monograf">
+      <div class="toc-title">Alur Monograf</div>
+      <ol class="toc-list">
+        <li><a href="#hero"><span class="toc-num">01</span> Identitas Riset</a></li>
+        <li><a href="#metode"><span class="toc-num">02</span> Latar &amp; Metode</a></li>
+        <li><a href="#interaktif"><span class="toc-num">03</span> Klad &amp; Garis Waktu</a></li>
+        <li><a href="#kesimpulan"><span class="toc-num">04</span> Kesimpulan &amp; Manfaat</a></li>
+        <li><a href="#kuis"><span class="toc-num">05</span> Kuis Pemahaman</a></li>
+      </ol>
+      <div class="voucher-stamp">
+        <strong>Rujukan Utama</strong>
+        <em>Nature</em>, Vol. 629, Issue 8013 (2024)<br />
+        Cakupan: 9.506 Spesies &bull; 416 Famili
+      </div>
+    </aside>
+
+    <main class="monograph-col">
+      <section class="sheet" id="hero">
+        <div class="sheet-inner">
+          <div class="folio-meta">
+            <span>Lembar 01 &bull; Biosistematika &amp; Filogenomik Tumbuhan</span>
+            <span>Nature (2024)</span>
+          </div>
+          <h1 class="hero-title">Pohon Kehidupan 9.506 Spesies Mengurai Dua Ledakan Evolusi Tumbuhan Berbunga</h1>
+          <p class="hero-sub">Analisis 353 gen inti dari spesimen segar dan koleksi herbarium berumur hingga 200 tahun memetakan seluruh 64 ordo dan 416 famili angiosperma, mengonfirmasi ledakan keragaman di zaman Kapur Awal dan lonjakan kedua 40 juta tahun lalu.</p>
+
+          <div class="citation-box">
+            <p id="citation-text">Zuntini, A.R., Carruthers, T., Maurin, O., Bailey, P.C., Leempoel, K., Brewer, G.E., Epitawalage, N., Françoso, E., Gallego-Paramo, B., McGinnie, C., Negrão, R., Roy, S.R., Simpson, L., Toledo Romero, E., Forest, F. &amp; Baker, W.J. et al. (2024) 'Phylogenomics and the rise of the angiosperms', Nature, 629(8013), pp. 843–850. https://doi.org/10.1038/s41586-024-07324-0</p>
+            <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <span class="kpi-val">9.506</span>
+              <span class="kpi-lbl">Spesies angiosperma dianalisis</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">353 Gen</span>
+              <span class="kpi-lbl">Penanda inti <em>Angiosperms353</em></span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">200 Fosil</span>
+              <span class="kpi-lbl">Kalibrasi waktu evolusi</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">~80%</span>
+              <span class="kpi-lbl">Klad utama muncul di Kapur Awal</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="metode">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2>Latar Belakang &amp; Metode Penelitian</h2>
+          </div>
+          <div class="method-grid">
+            <div>
+              <p>Tumbuhan berbunga (angiosperma) mencakup sekitar 90% seluruh flora darat modern. Kemunculan dan penyebarannya yang tampak sangat mendadak dalam catatan fosil zaman Kapur dahulu disebut Charles Darwin sebagai <em>"abominable mystery"</em>. Rekonstruksi filogenetik sebelumnya umumnya hanya mengandalkan segelintir gen kloroplas atau mencakup sebagian kecil genus.</p>
+              <ul class="method-ul">
+                <li><strong>Sampel Global:</strong> 9.506 spesies mewakili hampir 8.000 genus (~58% genus dunia), seluruh 64 ordo, 416 famili, serta lebih dari 800 genus yang belum pernah disekuensing sebelumnya.</li>
+                <li><strong>Ekstraksi DNA Herbarium:</strong> Menggunakan penangkapan gen target <em>Angiosperms353</em> (353 gen inti) yang tetap efektif pada fragmen DNA pendek dari spesimen kering herbarium berusia hingga hampir 200 tahun.</li>
+                <li><strong>Kalibrasi Waktu:</strong> Pohon kekerabatan dikalibrasi menggunakan 200 fosil angiosperma terverifikasi untuk menghitung laju diversifikasi sepanjang 150 juta tahun terakhir.</li>
+              </ul>
+            </div>
+            <aside class="note-box">
+              <h3>Mengapa Koleksi Herbarium Tua Penting?</h3>
+              <p>Banyak spesies langka, endemik daerah terpencil, atau bahkan yang telah punah hanya tersisa sebagai lembaran kering di lemari herbarium.</p>
+              <p style="margin-top:0.55rem;">Teknologi penangkapan target <em>Angiosperms353</em> berhasil membaca DNA dari spesimen seperti <em>Arenaria globiflora</em> yang dikoleksi pada tahun <strong>1829</strong>, membuka akses genetik ke jutaan koleksi sejarah botani dunia.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="interaktif">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2>Struktur Klad Bunga &amp; Simulator Laju Diversifikasi Angiosperma</h2>
+          </div>
+
+          <div class="morph-grid">
+            <div class="svg-frame">
+              <svg viewBox="0 0 430 245" role="img" aria-label="Diagram struktur morfologi bunga dan percabangan 4 kelompok utama angiosperma">
+                <rect x="0" y="0" width="430" height="245" fill="#f7f3e8" />
+                <text x="14" y="22" fill="#1f4529" font-size="11" font-family="Georgia, serif" font-weight="bold">PLATE I — CABANG UTAMA POHON ANGIOSPERMA (416 FAMILI)</text>
+
+                <!-- Batang Pohon Filogenetik Sederhana -->
+                <path d="M 38 196 L 98 196 L 98 62 L 175 62" fill="none" stroke="#637338" stroke-width="2.5" />
+                <path d="M 98 196 L 150 196 L 150 112 L 220 112" fill="none" stroke="#637338" stroke-width="2.5" />
+                <path d="M 150 196 L 210 196 L 210 156 L 278 156" fill="none" stroke="#1f4529" stroke-width="2.8" />
+                <path d="M 210 196 L 285 196" fill="none" stroke="#1f4529" stroke-width="3.2" />
+
+                <!-- Titik Klad 1: ANA Grade -->
+                <circle cx="185" cy="62" r="10" fill="#8fa065" stroke="#1f4529" stroke-width="1.8" />
+                <text x="202" y="66" fill="#1f4529" font-size="11" font-weight="bold">1. ANA Grade (Garis Awal)</text>
+
+                <!-- Titik Klad 2: Magnoliids -->
+                <circle cx="230" cy="112" r="10" fill="#c99418" stroke="#1f4529" stroke-width="1.8" />
+                <text x="247" y="116" fill="#1f4529" font-size="11" font-weight="bold">2. Magnoliids</text>
+
+                <!-- Titik Klad 3: Monocots -->
+                <circle cx="288" cy="156" r="10" fill="#4f7b58" stroke="#1f4529" stroke-width="1.8" />
+                <text x="305" y="160" fill="#1f4529" font-size="11" font-weight="bold">3. Monokotil</text>
+
+                <!-- Titik Klad 4: Eudicots (Rosids & Asterids) -->
+                <circle cx="295" cy="196" r="12" fill="#1f4529" stroke="#c99418" stroke-width="2.2" />
+                <text x="314" y="200" fill="#1f4529" font-size="11" font-weight="bold">4. Eudikotil (~75%)</text>
+
+                <!-- Ilustrasi Bunga Sederhana di Kanan Atas -->
+                <g transform="translate(362, 62)">
+                  <circle cx="0" cy="-16" r="10" fill="#fbf3d9" stroke="#c99418" stroke-width="1.4" />
+                  <circle cx="16" cy="0" r="10" fill="#fbf3d9" stroke="#c99418" stroke-width="1.4" />
+                  <circle cx="0" cy="16" r="10" fill="#fbf3d9" stroke="#c99418" stroke-width="1.4" />
+                  <circle cx="-16" cy="0" r="10" fill="#fbf3d9" stroke="#c99418" stroke-width="1.4" />
+                  <circle cx="0" cy="0" r="9" fill="#c99418" stroke="#1f4529" stroke-width="1.5" />
+                </g>
+
+                <text x="16" y="232" fill="#565d4f" font-size="9.8">Akar Evolusi Angiosperma (~140+ Juta Tahun Lalu) &rarr; Diversifikasi 64 Ordo Modern</text>
+              </svg>
+            </div>
+
+            <div>
+              <div class="morph-tabs">
+                <button class="morph-btn active" type="button" data-clade="eudicot">Eudikotil</button>
+                <button class="morph-btn" type="button" data-clade="monocot">Monokotil</button>
+                <button class="morph-btn" type="button" data-clade="magnoliid">Magnoliids</button>
+                <button class="morph-btn" type="button" data-clade="ana">ANA Grade</button>
+              </div>
+              <div class="morph-card">
+                <span class="morph-tag" id="m-tag">Klad Terbesar &bull; ~75% Spesies</span>
+                <h3 id="m-title">Eudikotil (Rosid &amp; Asterid)</h3>
+                <p id="m-desc">Mencakup sekitar tiga perempat seluruh tumbuhan berbunga, mulai dari polong-polongan, mawar, hingga bunga matahari dan kopi. Studi Zuntini et al. (2024) memperjelas percabangan dalam kelompok Rosid dan Asterid menggunakan 353 gen inti.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:0.85rem;">
+            <h3 class="serif" style="color:var(--forest); font-size:1.15rem; margin-bottom:0.2rem;">Simulator Garis Waktu Evolusi &amp; Dua Gelombang Diversifikasi (150–0 Juta Tahun Lalu)</h3>
+            <p style="font-size:0.86rem; color:var(--muted);">Geser waktu geologis dari zaman Kapur Awal hingga masa kini untuk mengamati pertumbuhan percabangan pohon angiosperma, perbandingan kurva diversifikasi, serta pengaruh pendinginan suhu global di era Kenozoikum.</p>
+          </div>
+
+          <div class="sim-grid">
+            <div class="canvas-wrap">
+              <canvas id="phyloCanvas" width="560" height="330"></canvas>
+            </div>
+            <div class="sim-panel">
+              <div>
+                <label class="ctrl-label" for="myaSlider">
+                  <span>Waktu Geologis</span>
+                  <span id="myaVal">40 Juta Tahun Lalu</span>
+                </label>
+                <input type="range" id="myaSlider" min="0" max="150" step="2" value="40" style="direction:rtl;" />
+              </div>
+
+              <div class="btn-row">
+                <button class="btn-preset primary" type="button" data-jump="125">Kapur Awal (125 Jtl)</button>
+                <button class="btn-preset" type="button" data-jump="40">Kenozoikum (40 Jtl)</button>
+              </div>
+
+              <label class="toggle-row" for="tempToggle">
+                <span>Tampilkan Kurva Suhu Global</span>
+                <input type="checkbox" id="tempToggle" checked />
+              </label>
+
+              <div class="readout-grid">
+                <div class="readout-cell">
+                  <span>Era Geologis</span>
+                  <strong id="outEra">Eosen Akhir</strong>
+                </div>
+                <div class="readout-cell">
+                  <span>Status Diversifikasi</span>
+                  <strong id="outPulse">Lonjakan Ke-2</strong>
+                </div>
+              </div>
+
+              <p id="simCaption" style="font-size:0.79rem; color:var(--muted); line-height:1.45;">Sekitar 40 juta tahun lalu, pendinginan iklim global bertepatan dengan gelombang kedua diversifikasi genus dan spesies tumbuhan berbunga.</p>
+            </div>
+          </div>
+
+          <table class="taxon-table">
+            <thead>
+              <tr>
+                <th>Fase Evolusi</th>
+                <th>Rentang Waktu</th>
+                <th>Temuan Utama (Zuntini et al., 2024)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Gelombang 1 (Kapur Awal)</strong></td>
+                <td>~140–100 juta tahun lalu</td>
+                <td>Ledakan awal melahirkan ~80% garis keturunan utama (ordo &amp; famili) angiosperma modern</td>
+              </tr>
+              <tr>
+                <td><strong>Fase Stabil Menengah</strong></td>
+                <td>~100–50 juta tahun lalu</td>
+                <td>Laju diversifikasi relatif stabil melewati kepunahan massal K–Pg (66 juta tahun lalu)</td>
+              </tr>
+              <tr>
+                <td><strong>Gelombang 2 (Kenozoikum)</strong></td>
+                <td>~40 juta tahun lalu hingga kini</td>
+                <td>Lonjakan diversifikasi kedua seiring pendinginan suhu global dan perluasan bioma terbuka</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sheet" id="kesimpulan">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">04</span>
+            <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+          </div>
+          <div class="two-col">
+            <div class="box-botany">
+              <h3>Kesimpulan Penelitian</h3>
+              <p>Pohon filogenomik berbasis 353 gen inti dari 9.506 spesies membuktikan bahwa kebangkitan tumbuhan berbunga berlangsung melalui dua lonjakan besar: kemunculan cepat 80% garis keturunan utama pada zaman Kapur Awal dan lonjakan diversifikasi kedua sekitar 40 juta tahun lalu saat iklim bumi mendingin.</p>
+            </div>
+            <div class="box-botany">
+              <h3>Manfaat Praktis</h3>
+              <ul>
+                <li><strong>Optimalisasi Herbarium Dunia:</strong> DNA spesimen kering berusia ratusan tahun dapat dimanfaatkan untuk memetakan spesies langka dan punah.</li>
+                <li><strong>Eksplorasi Tanaman Obat &amp; Pangan:</strong> Hubungan kekerabatan akurat mempermudah pencarian kerabat tanaman yang kaya senyawa medis atau tahan cekaman.</li>
+                <li><strong>Data Terbuka Global:</strong> Seluruh pohon evolusi dapat diakses gratis untuk riset taksonomi dan konservasi flora.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="kuis">
+        <div class="sheet-inner">
+          <div class="quiz-head">
+            <div style="display:flex; align-items:baseline; gap:0.65rem;">
+              <span class="sec-num">05</span>
+              <h2 class="serif" style="color:var(--forest); font-size:1.38rem;">Kuis Singkat Pemahaman</h2>
+            </div>
+            <div class="quiz-meta">
+              <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+              <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+            </div>
+          </div>
+          <div id="quiz-container"></div>
+        </div>
+      </section>
+
+      <footer>
+        BioSci Brief &bull; Monograf Herbarium Modern &bull; Sumber: Zuntini et al., Nature (2024)
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Interaksi 4 Klad Utama Angiosperma
+    const CLADE_INFO = {
+      eudicot: {
+        tag: "Klad Terbesar • ~75% Spesies",
+        title: "Eudikotil (Rosid & Asterid)",
+        desc: "Mencakup sekitar tiga perempat seluruh tumbuhan berbunga, mulai dari polong-polongan, mawar, hingga bunga matahari dan kopi. Studi Zuntini et al. (2024) memperjelas percabangan dalam kelompok Rosid dan Asterid menggunakan 353 gen inti."
+      },
+      monocot: {
+        tag: "Biji Berkeping Satu • ~20% Spesies",
+        title: "Monokotil (Padi, Anggrek, Palem)",
+        desc: "Kelompok tumbuhan berbunga berdaun sejajar yang mencakup famili penting secara ekonomi dan ekologi seperti rumput-rumputan (Poaceae), anggrek (Orchidaceae), serta palem (Arecaceae)."
+      },
+      magnoliid: {
+        tag: "Klad Aromatik • ~3% Spesies",
+        title: "Magnoliids (Cempaka, Lada, Alpukat)",
+        desc: "Kelompok berkayu dan herba beraroma khas seperti magnolia, kayu manis, alpukat, dan lada hitam. Pohon 353 gen inti membantu mempertegas posisinya relatif terhadap Monokotil dan Eudikotil."
+      },
+      ana: {
+        tag: "Garis Keturunan Paling Awal",
+        title: "ANA Grade (Amborella, Nymphaeales, Austrobaileyales)",
+        desc: "Tiga garis keturunan tertua yang bercabang paling awal di pangkal pohon tumbuhan berbunga, termasuk semak endemik Kaledonia Baru Amborella trichopoda dan teratai air."
+      }
+    };
+
+    const morphBtns = document.querySelectorAll(".morph-btn");
+    const mTag = document.getElementById("m-tag");
+    const mTitle = document.getElementById("m-title");
+    const mDesc = document.getElementById("m-desc");
+
+    morphBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        morphBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        const data = CLADE_INFO[btn.dataset.clade];
+        mTag.textContent = data.tag;
+        mTitle.textContent = data.title;
+        mDesc.textContent = data.desc;
+      });
+    });
+
+    // 3. Simulasi Canvas Pohon Evolusi & Dua Gelombang Diversifikasi (150 - 0 Juta Tahun Lalu)
+    const canvas = document.getElementById("phyloCanvas");
+    const ctx = canvas.getContext("2d");
+    const myaSlider = document.getElementById("myaSlider");
+    const myaVal = document.getElementById("myaVal");
+    const jumpBtns = document.querySelectorAll("[data-jump]");
+    const tempToggle = document.getElementById("tempToggle");
+    const outEra = document.getElementById("outEra");
+    const outPulse = document.getElementById("outPulse");
+    const simCaption = document.getElementById("simCaption");
+
+    let tick = 0;
+
+    function updateMeta() {
+      const mya = Number(myaSlider.value);
+      myaVal.textContent = mya === 0 ? "0 Jtl (Masa Kini)" : mya + " Juta Tahun Lalu";
+
+      if (mya >= 100) {
+        outEra.textContent = "Kapur Awal";
+        outPulse.textContent = "Ledakan Ke-1";
+        simCaption.textContent = "Zaman Kapur Awal (~140–100 Jtl): diversifikasi berlangsung eksplosif, melahirkan sekitar 80% garis keturunan utama tumbuhan berbunga modern.";
+      } else if (mya >= 66) {
+        outEra.textContent = "Kapur Akhir";
+        outPulse.textContent = "Stabil";
+        simCaption.textContent = "Zaman Kapur Akhir (~100–66 Jtl): garis keturunan utama sudah terbentuk dan laju kemunculan klad baru bergerak stabil hingga batas K–Pg.";
+      } else if (mya >= 25) {
+        outEra.textContent = "Eosen–Oligosen";
+        outPulse.textContent = "Lonjakan Ke-2";
+        simCaption.textContent = "Sekitar 40 juta tahun lalu, suhu bumi mulai mendingin drastis dan bertepatan dengan gelombang kedua diversifikasi tumbuhan berbunga.";
+      } else {
+        outEra.textContent = "Neogen–Kini";
+        outPulse.textContent = "330.000+ Spesies";
+        simCaption.textContent = "Menuju masa kini: tumbuhan berbunga mendominasi ~90% flora darat dengan 64 ordo dan 416 famili yang kini terpetakan oleh 353 gen inti.";
+      }
+    }
+
+    myaSlider.addEventListener("input", updateMeta);
+    jumpBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        jumpBtns.forEach(function (b) { b.classList.remove("primary"); });
+        btn.classList.add("primary");
+        myaSlider.value = btn.dataset.jump;
+        updateMeta();
+      });
+    });
+
+    // Kurva skematis laju diversifikasi (puncak 1 di ~125 Jtl, stabil, puncak 2 naik dari ~40 Jtl)
+    function divRateAt(mya) {
+      const peak1 = 0.85 * Math.exp(-Math.pow((mya - 122) / 16, 2));
+      const base = 0.25;
+      const peak2 = mya < 50 ? 0.65 * Math.exp(-Math.pow((mya - 28) / 22, 2)) : 0;
+      return Math.min(1, base + peak1 + peak2);
+    }
+
+    // Kurva skematis suhu global (hangat di Kapur & Eosen awal, mendingin tajam setelah ~45 Jtl)
+    function tempAt(mya) {
+      if (mya > 50) return 0.72 + 0.14 * Math.sin(mya * 0.08);
+      return Math.max(0.18, 0.22 + (mya / 50) * 0.58);
+    }
+
+    function drawPhylo() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const mya = Number(myaSlider.value);
+      const progress = (150 - mya) / 150; // 0 di 150 Jtl -> 1 di 0 Jtl
+      tick += 0.04;
+
+      ctx.fillStyle = "#142117";
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid halus
+      ctx.strokeStyle = "rgba(247, 243, 232, 0.05)";
+      ctx.lineWidth = 1;
+      for (let gx = 40; gx < w; gx += 40) {
+        ctx.beginPath(); ctx.moveTo(gx, 32); ctx.lineTo(gx, h - 24); ctx.stroke();
+      }
+
+      const xStart = 36;
+      const xEnd = w - 28;
+      const curX = xStart + progress * (xEnd - xStart);
+
+      // Bagian Atas (y: 44..182): Visualisasi Pohon Percabangan Angiosperma Tumbuh dari Kiri (150 Jtl) ke Kanan (curX)
+      const rootY = 116;
+      const branchTargets = [54, 72, 90, 108, 124, 142, 160, 176];
+      const splitTimes = [140, 132, 125, 118, 112, 95, 42, 34]; // sebagian besar bercabang di Kapur Awal, lalu bertambah lagi di ~40 Jtl
+
+      // Garis batang utama
+      ctx.strokeStyle = "#86a873";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(xStart, rootY);
+      ctx.lineTo(curX, rootY);
+      ctx.stroke();
+
+      branchTargets.forEach(function (by, idx) {
+        const sMya = splitTimes[idx];
+        if (mya <= sMya) {
+          const sx = xStart + ((150 - sMya) / 150) * (xEnd - xStart);
+          const isSecondWave = sMya < 50;
+          ctx.strokeStyle = isSecondWave ? "#facc15" : "#4ade80";
+          ctx.lineWidth = isSecondWave ? 2.2 : 1.8;
+          ctx.beginPath();
+          ctx.moveTo(sx, rootY);
+          ctx.quadraticCurveTo(sx + 18, by, curX, by);
+          ctx.stroke();
+
+          // Titik ujung klad hidup
+          ctx.fillStyle = isSecondWave ? "#facc15" : "#bbf7d0";
+          ctx.beginPath();
+          ctx.arc(curX, by, 3.2 + Math.sin(tick + idx) * 0.6, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // Bagian Bawah (y: 204..298): Grafik Laju Diversifikasi & Suhu Global
+      ctx.fillStyle = "rgba(10, 18, 12, 0.72)";
+      ctx.strokeStyle = "rgba(207, 199, 178, 0.25)";
+      ctx.lineWidth = 1;
+      ctx.fillRect(xStart, 200, xEnd - xStart, 98);
+      ctx.strokeRect(xStart, 200, xEnd - xStart, 98);
+
+      // Kurva Laju Diversifikasi (kuning serbuk sari)
+      ctx.strokeStyle = "#facc15";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let t = 150; t >= 0; t -= 2) {
+        const px = xStart + ((150 - t) / 150) * (xEnd - xStart);
+        const py = 290 - divRateAt(t) * 76;
+        if (t === 150) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Kurva Suhu Global (biru-cyan, jika diaktifkan)
+      if (tempToggle.checked) {
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 1.8;
+        ctx.setLineDash([5, 3]);
+        ctx.beginPath();
+        for (let t = 150; t >= 0; t -= 2) {
+          const px = xStart + ((150 - t) / 150) * (xEnd - xStart);
+          const py = 290 - tempAt(t) * 74;
+          if (t === 150) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Garis penanda waktu aktif vertikal
+      ctx.strokeStyle = "#f7f3e8";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(curX, 42);
+      ctx.lineTo(curX, 298);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Label judul & sumbu waktu
+      ctx.fillStyle = "#f7f3e8";
+      ctx.font = "bold 12px Georgia, serif";
+      ctx.fillText("POHON FILOGENOMIK & DUA GELOMBANG DIVERSIFIKASI", 16, 24);
+
+      ctx.font = "10px -apple-system, sans-serif";
+      ctx.fillStyle = "#facc15";
+      ctx.fillText("— Laju Diversifikasi Angiosperma", xStart + 8, 214);
+      if (tempToggle.checked) {
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillText("--- Tren Suhu Global (Mendingin di ~40 Jtl)", xStart + 185, 214);
+      }
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillText("150 Jtl", xStart - 4, 315);
+      ctx.fillText("125 Jtl (Gel. 1)", xStart + (25 / 150) * (xEnd - xStart) - 24, 315);
+      ctx.fillText("66 Jtl (K–Pg)", xStart + (84 / 150) * (xEnd - xStart) - 24, 315);
+      ctx.fillText("40 Jtl (Gel. 2)", xStart + (110 / 150) * (xEnd - xStart) - 26, 315);
+      ctx.fillText("0 Jtl", xEnd - 18, 315);
+
+      requestAnimationFrame(drawPhylo);
+    }
+
+    updateMeta();
+    drawPhylo();
+
+    // 4. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Berapa jumlah gen inti dan spesies tumbuhan berbunga yang dianalisis oleh Zuntini et al. (2024) untuk membangun pohon kehidupan angiosperma?",
+        options: [
+          "353 gen inti (Angiosperms353) pada 9.506 spesies yang mencakup seluruh 64 ordo dan 416 famili",
+          "5 gen kloroplas pada 120 spesies tumbuhan taman",
+          "1 gen mitokondria pada 500 spesies lumut"
+        ],
+        correct: 0,
+        okExp: "Benar. Studi ini mengurutkan 353 gen inti dari 9.506 spesies angiosperma yang mewakili seluruh 64 ordo dan 416 famili tumbuhan berbunga.",
+        errExp: "Kurang tepat. Zuntini et al. (2024) menggunakan set 353 gen inti pada 9.506 spesies angiosperma."
+      },
+      {
+        q: "2. Dua gelombang utama diversifikasi tumbuhan berbunga apa yang terungkap setelah pohon filogenomik dikalibrasi dengan 200 fosil?",
+        options: [
+          "Ledakan awal pada zaman Kapur Awal (~80% klad utama) dan lonjakan kedua sekitar 40 juta tahun lalu saat iklim global mendingin",
+          "Hanya satu kali diversifikasi lambat pada 500 tahun terakhir",
+          "Diversifikasi berhenti total sejak zaman dinosaurus punah"
+        ],
+        correct: 0,
+        okExp: "Benar. Kalibrasi 200 fosil mengungkap ledakan awal di zaman Kapur Awal dan lonjakan diversifikasi kedua sekitar 40 juta tahun lalu.",
+        errExp: "Kurang tepat. Studi menemukan dua gelombang besar: ledakan pada zaman Kapur Awal dan lonjakan kedua sekitar 40 juta tahun lalu."
+      },
+      {
+        q: "3. Apa terobosan penting terkait penggunaan spesimen herbarium tua dalam penelitian ini?",
+        options: [
+          "Spesimen herbarium tua tidak dapat diekstrak DNA-nya sama sekali",
+          "Metode penangkapan gen target berhasil membaca DNA terdegradasi dari spesimen herbarium berusia hingga hampir 200 tahun, termasuk spesies punah",
+          "Spesimen herbarium harus ditanam kembali hingga tumbuh menjadi pohon sebelum dianalisis"
+        ],
+        correct: 1,
+        okExp: "Benar. Metode Angiosperms353 berhasil mengekstrak data genetik dari spesimen herbarium berusia hampir 200 tahun (seperti koleksi tahun 1829).",
+        errExp: "Kurang tepat. Peneliti berhasil mengurutkan DNA dari koleksi kering herbarium berusia hampir 200 tahun menggunakan penangkapan gen target."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
