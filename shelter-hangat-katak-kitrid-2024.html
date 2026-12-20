@@ -1,0 +1,1286 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tempat Berlindung Hangat Memicu Resistensi Katak terhadap Kitridiomikosis (Nature, 2024)</title>
+  <meta name="description" content="Penelitian Waddle et al. (2024) di Nature membuktikan hotspot shelters dari batu bata hitam membantu katak Litoria aurea sembuh dari jamur Bd dan menaikkan peluang hidup 23 kali lipat saat paparan ulang." />
+  <meta name="category" content="Zoologi" />
+  <meta name="date" content="2026-12-15" />
+  <style>
+    :root {
+      --bg: #f8f4ec;
+      --paper: #fffdf8;
+      --paper-warm: #efe7d6;
+      --ink: #221f1a;
+      --muted: #5b5346;
+      --forest: #244738;
+      --forest-soft: #e2eee7;
+      --terracotta: #b85027;
+      --terracotta-soft: #f9e8df;
+      --ochre: #c68627;
+      --line: #d7ccb8;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    h1, h2, h3, .editorial {
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+      letter-spacing: -0.015em;
+    }
+
+    .topbar {
+      background: var(--paper);
+      border-bottom: 1.5px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .back-link:hover { color: var(--terracotta); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.95rem;
+      font-size: 0.83rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--terracotta); }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 0;
+    }
+
+    /* Field Guide Editorial Masthead */
+    .masthead {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-top: 5px solid var(--terracotta);
+      border-radius: var(--radius);
+      padding: 1.95rem;
+      margin-bottom: 1.7rem;
+      box-shadow: 0 6px 22px rgba(34, 31, 26, 0.05);
+    }
+
+    .issue-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+      font-weight: 700;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.7rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .masthead { padding: 1.35rem; }
+    }
+
+    .masthead h1 {
+      font-size: clamp(1.7rem, 3.5vw, 2.34rem);
+      line-height: 1.2;
+      color: var(--forest);
+      margin-bottom: 0.85rem;
+    }
+
+    .lead {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .citation-box {
+      background: var(--paper-warm);
+      border-left: 4px solid var(--terracotta);
+      padding: 0.9rem 1rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.83rem;
+      color: var(--ink);
+    }
+
+    .citation-box p { margin-bottom: 0.65rem; }
+
+    .btn-copy {
+      background: var(--forest);
+      color: #ffffff;
+      border: none;
+      padding: 0.44rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: #1a3529; }
+
+    .specimen-card {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .specimen-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .specimen-latin {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+
+    .stat-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .stat-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .stat-val {
+      font-family: Georgia, serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .stat-desc {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .sec-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-card h2 {
+      font-size: 1.48rem;
+      color: var(--forest);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Asymmetric 2-Column Editorial Method Block */
+    .asym-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      gap: 1.45rem;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .asym-grid { grid-template-columns: 1fr; }
+    }
+
+    .method-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 0.75rem;
+    }
+
+    .method-list li {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--forest);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+
+    .field-note {
+      background: var(--forest-soft);
+      border: 1px solid #b8d2c3;
+      border-radius: 12px;
+      padding: 1.1rem;
+      font-size: 0.88rem;
+    }
+
+    .field-note h3 {
+      font-size: 1.04rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .field-note p + p { margin-top: 0.6rem; }
+
+    /* Interactive Part 1: Habitat & Anatomy Hotspots */
+    .anatomy-wrap {
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      gap: 1.3rem;
+      align-items: center;
+      margin-bottom: 1.7rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    @media (max-width: 760px) {
+      .anatomy-wrap { grid-template-columns: 1fr; }
+    }
+
+    .svg-stage {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 0.9rem;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hotspot-dot {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hotspot-dot:hover { transform: scale(1.18); }
+
+    .hotspot-info {
+      background: var(--paper-warm);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .hotspot-tag {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hotspot-info h3 {
+      font-size: 1.18rem;
+      color: var(--forest);
+      margin-bottom: 0.45rem;
+    }
+
+    .hotspot-info p {
+      font-size: 0.89rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hotspot-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .hs-btn {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hs-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    /* Interactive Part 2: Live Canvas Thermal Sanctuary & Bd Simulator */
+    .sim-header { margin-bottom: 0.9rem; }
+    .sim-header h3 { font-size: 1.2rem; color: var(--forest); margin-bottom: 0.25rem; }
+    .sim-header p { font-size: 0.88rem; color: var(--muted); }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .canvas-box {
+      background: #17221d;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--forest);
+    }
+
+    canvas#frogCanvas {
+      width: 100%;
+      height: 330px;
+      display: block;
+    }
+
+    .sim-controls {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.88rem;
+    }
+
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.3rem;
+    }
+
+    .sim-controls input[type="range"] {
+      width: 100%;
+      accent-color: var(--terracotta);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    .choice-btn {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      padding: 0.48rem 0.4rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .choice-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.5rem 0.7rem;
+      font-size: 0.81rem;
+      font-weight: 700;
+      color: var(--forest);
+    }
+
+    .sim-readout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .readout-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.52rem 0.65rem;
+    }
+
+    .readout-label {
+      font-size: 0.71rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .readout-num {
+      font-family: Georgia, serif;
+      font-size: 1.04rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .compare-table th, .compare-table td {
+      text-align: left;
+      padding: 0.62rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compare-table th {
+      background: var(--paper-warm);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Benefits */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .benefit-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .benefit-box h3 {
+      font-size: 1.06rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .benefit-box ul { padding-left: 1.15rem; }
+    .benefit-box li + li { margin-top: 0.42rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quiz-head h2 { border: none; margin: 0; padding: 0; }
+    .quiz-meta { display: flex; align-items: center; gap: 0.6rem; }
+
+    .score-pill {
+      background: var(--forest-soft);
+      color: var(--forest);
+      border: 1.5px solid #9cc0ad;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--paper-warm);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      padding: 0.3rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+    .q-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .q-text { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.7rem; }
+    .q-opts { display: flex; flex-direction: column; gap: 0.45rem; }
+
+    .q-opt {
+      text-align: left;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 9px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--forest); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: #e3f4ea; border-color: #2f855a; color: #1c4d34; font-weight: 700; }
+    .q-opt.wrong { background: #fdeaea; border-color: #c53030; color: #742a2a; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    .q-exp.is-correct { background: #e3f4ea; color: #1c4d34; border-left: 3px solid #2f855a; }
+    .q-exp.is-wrong { background: #fdeaea; color: #742a2a; border-left: 3px solid #c53030; }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <div class="nav-links">
+        <a href="#latar">Latar &amp; Metode</a>
+        <a href="#interaktif">Habitat &amp; Simulasi</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="masthead">
+      <div class="issue-line">
+        <span>Field Guide Editorial &bull; Zoologi / Herpetologi &amp; Konservasi</span>
+        <span>Nature (2024)</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <h1>"Sauna Batu Bata" Membantu Katak Terancam Punah Sembuh dan Kebal terhadap Jamur Kitrid</h1>
+          <p class="lead">Penyediaan tempat berlindung hangat (<em>hotspot shelters</em>) dari batu bata hitam tanpa listrik memungkinkan katak lonceng hijau-emas (<em>Litoria aurea</em>) membasmi infeksi <em>Batrachochytrium dendrobatidis</em> sekaligus meningkatkan peluang hidup 23 kali lipat saat terpapar ulang.</p>
+          <div class="citation-box">
+            <p id="citation-text">Waddle, A.W., Clulow, S., Aquilina, A., Sauer, E.L., Kaiser, S.W., Miller, C., Flegg, J.A., Campbell, P.T., Gallagher, H., Dimovski, I., Lambreghts, Y., Berger, L., Skerratt, L.F. &amp; Shine, R. (2024) 'Hotspot shelters stimulate frog resistance to chytridiomycosis', Nature, 631(8020), pp. 344–349. https://doi.org/10.1038/s41586-024-07582-y</p>
+            <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+          </div>
+        </div>
+
+        <aside class="specimen-card" aria-label="Ringkasan Data Spesimen">
+          <div class="specimen-label">Catatan Spesimen Utama</div>
+          <div class="specimen-latin">Litoria aurea</div>
+          <div class="stat-list">
+            <div class="stat-item">
+              <span class="stat-val">23&times;</span>
+              <span class="stat-desc">Peluang hidup lebih tinggi saat paparan ulang</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">~29&deg;C</span>
+              <span class="stat-desc">Suhu hangat pilihan katak di shelter</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">&gt;28&deg;C</span>
+              <span class="stat-desc">Batas suhu penghambat jamur Bd</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">0 Watt</span>
+              <span class="stat-desc">Pemanasan surya pasif bata hitam</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="section-card" id="latar">
+      <div class="sec-kicker">Bagian 01 &bull; Konteks Riset</div>
+      <h2>Latar Belakang &amp; Metode Penelitian</h2>
+      <div class="asym-grid">
+        <div>
+          <p>Penyakit jamur kulit <strong>kitridiomikosis</strong> yang disebabkan oleh <em>Batrachochytrium dendrobatidis</em> (Bd) telah memicu penurunan ratusan spesies amfibi dunia, termasuk katak lonceng hijau-emas (<em>Litoria aurea</em>) di Australia. Karena jamur Bd menyukai suhu sejuk, wabah paling mematikan terjadi pada musim dingin.</p>
+          <ul class="method-list">
+            <li><strong>Uji Preferensi Suhu &amp; Terapi Panas:</strong> Peneliti mengukur suhu pilihan katak sehat dan terinfeksi, lalu memantau penurunan beban spora Bd di kulit katak saat diberi akses ke ruang bersuhu hangat (~29&deg;C).</li>
+            <li><strong>Uji Resistensi Jangka Panjang:</strong> Katak yang sembuh lewat panas dipaparkan kembali pada Bd untuk membandingkan kelangsungan hidupnya terhadap katak yang belum pernah terinfeksi.</li>
+            <li><strong>Mesokosmos Musim Dingin:</strong> Pemasangan <em>hotspot shelters</em> murah (tumpukan batu bata berlubang dicat hitam di dalam rumah kaca mini polikarbonat) di luar ruangan dibandingkan shelter teduh.</li>
+          </ul>
+        </div>
+        <aside class="field-note">
+          <h3>Prinsip "Thermal Mismatch"</h3>
+          <p>Katak <em>Litoria aurea</em> mampu bertahan dengan nyaman pada suhu sekitar 29–30&deg;C, sedangkan pertumbuhan jamur Bd berhenti drastis di atas 28&deg;C.</p>
+          <p>Celah toleransi suhu inilah yang dimanfaatkan oleh <em>hotspot shelters</em>: panas matahari melemahkan jamur patogen secara cepat sehingga sistem imun katak sempat belajar dan membentuk memori perlindungan.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-card" id="interaktif">
+      <div class="sec-kicker">Bagian 02 &bull; Eksplorasi Habitat &amp; Simulasi</div>
+      <h2>Desain Hotspot Shelter &amp; Simulator Pembersihan Jamur Bd</h2>
+
+      <div class="anatomy-wrap">
+        <div class="svg-stage">
+          <svg viewBox="0 0 430 250" role="img" aria-label="Diagram desain hotspot shelter batu bata hitam untuk katak Litoria aurea dengan 4 hotspot interaktif">
+            <rect x="0" y="0" width="430" height="250" fill="#f8f4ec" rx="10" />
+            <text x="16" y="22" fill="#244738" font-size="11" font-family="Georgia, serif" font-weight="bold">SKEMA LAPANGAN — HOTSPOT SHELTER TANPA LISTRIK</text>
+
+            <!-- Matahari & Sinar Surya -->
+            <circle cx="372" cy="54" r="18" fill="#c68627" />
+            <line x1="346" y1="68" x2="295" y2="96" stroke="#c68627" stroke-width="2" stroke-dasharray="4 3" />
+            <line x1="358" y1="76" x2="320" y2="112" stroke="#c68627" stroke-width="2" stroke-dasharray="4 3" />
+
+            <!-- Lantai Tanah / Kolam Dangkal -->
+            <rect x="24" y="196" width="382" height="26" fill="#d7ccb8" rx="4" />
+
+            <!-- Rumah Kaca Mini Transparan -->
+            <path d="M 75 196 L 75 102 L 215 62 L 325 102 L 325 196 Z" fill="rgba(226, 238, 231, 0.45)" stroke="#244738" stroke-width="2.2" />
+
+            <!-- Tumpukan Batu Bata Berlubang Hitam (Penyerap Panas) -->
+            <rect x="112" y="128" width="176" height="68" fill="#2b2926" rx="4" />
+            <!-- Lubang-lubang bata tempat katak berteduh -->
+            <rect x="128" y="144" width="34" height="36" fill="#47423b" rx="4" />
+            <rect x="182" y="144" width="34" height="36" fill="#47423b" rx="4" />
+            <rect x="236" y="144" width="34" height="36" fill="#47423b" rx="4" />
+
+            <!-- Siluet Katak Litoria aurea di dalam lubang bata tengah -->
+            <ellipse cx="199" cy="166" rx="12" ry="9" fill="#3a7d44" stroke="#d4a017" stroke-width="1.5" />
+            <circle cx="194" cy="160" r="2.2" fill="#f8f4ec" />
+            <circle cx="204" cy="160" r="2.2" fill="#f8f4ec" />
+
+            <!-- 4 Hotspot Klik -->
+            <g class="hotspot-dot" data-part="greenhouse" tabindex="0">
+              <circle cx="215" cy="76" r="11" fill="#244738" stroke="#ffffff" stroke-width="2.5" />
+              <text x="215" y="80" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">1</text>
+            </g>
+            <g class="hotspot-dot" data-part="brick" tabindex="0">
+              <circle cx="145" cy="144" r="11" fill="#b85027" stroke="#ffffff" stroke-width="2.5" />
+              <text x="145" y="148" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">2</text>
+            </g>
+            <g class="hotspot-dot" data-part="skin" tabindex="0">
+              <circle cx="199" cy="166" r="11" fill="#c68627" stroke="#ffffff" stroke-width="2.5" />
+              <text x="199" y="170" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">3</text>
+            </g>
+            <g class="hotspot-dot" data-part="moisture" tabindex="0">
+              <circle cx="298" cy="196" r="11" fill="#5b5346" stroke="#ffffff" stroke-width="2.5" />
+              <text x="298" y="200" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">4</text>
+            </g>
+
+            <text x="16" y="238" fill="#5b5346" font-size="10">Klik nomor 1–4 pada skema untuk melihat peran tiap komponen hotspot shelter.</text>
+          </svg>
+        </div>
+
+        <div class="hotspot-info">
+          <span class="hotspot-tag" id="hs-tag">Titik 2 &bull; Penyerap Panas</span>
+          <h3 id="hs-title">Batu Bata Berlubang Hitam</h3>
+          <p id="hs-desc">Cat hitam menyerap energi matahari secara pasif dan menyimpan panas hingga sore hari. Lubang-lubang bata memberi ruang persembunyian sempit yang disukai katak sekaligus melindunginya dari predator burung.</p>
+          <div class="hotspot-btns" id="hs-btns">
+            <button class="hs-btn" type="button" data-part="greenhouse">1. Rumah Kaca Mini</button>
+            <button class="hs-btn active" type="button" data-part="brick">2. Bata Hitam</button>
+            <button class="hs-btn" type="button" data-part="skin">3. Kulit Katak</button>
+            <button class="hs-btn" type="button" data-part="moisture">4. Kelembapan Dasar</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-header">
+        <h3>Simulator Suhu Mikrohabitat, Beban Jamur Bd &amp; Kekebalan Paparan Ulang</h3>
+        <p>Bandingkan <strong>Hotspot Shelter (Bata Hitam)</strong> dengan <strong>Shelter Teduh</strong>, atur suhu mikrohabitat (16–32&deg;C), dan aktifkan mode <strong>Paparan Ulang Bd</strong> untuk mengamati efek kekebalan 23&times; lipat pada katak yang pernah sembuh lewat panas.</p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="canvas-box">
+          <canvas id="frogCanvas" width="560" height="330"></canvas>
+        </div>
+        <div class="sim-controls">
+          <div>
+            <div style="font-size:0.76rem; font-weight:700; color:var(--forest); text-transform:uppercase; margin-bottom:0.35rem;">Tipe Tempat Berlindung</div>
+            <div class="btn-row">
+              <button class="choice-btn active" type="button" data-shelter="hot">Hotspot Shelter (Hangat)</button>
+              <button class="choice-btn" type="button" data-shelter="shade">Shelter Teduh (Sejuk)</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="ctrl-label" for="tempSlider">
+              <span>Suhu Mikrohabitat Shelter</span>
+              <span id="tempVal">29&deg;C (Optimal Katak)</span>
+            </label>
+            <input type="range" id="tempSlider" min="16" max="32" step="1" value="29" />
+          </div>
+
+          <label class="toggle-row" for="reexposeToggle">
+            <span>Uji Paparan Ulang Bd (Setelah Sembuh)</span>
+            <input type="checkbox" id="reexposeToggle" />
+          </label>
+
+          <div class="sim-readout">
+            <div class="readout-box">
+              <span>Status Jamur Bd di Kulit</span>
+              <span class="readout-num" id="outBd">Terhambat / Mati</span>
+            </div>
+            <div class="readout-box">
+              <span>Peluang Bertahan Hidup</span>
+              <span class="readout-num" id="outSurv">Tinggi (~85%+)</span>
+            </div>
+          </div>
+
+          <p id="simNote" style="font-size:0.79rem; color:var(--muted); line-height:1.45;">Pada suhu 29&deg;C di dalam bata hitam, zoospora Bd cepat berkurang hingga bersih sehingga katak sembuh dan membangun memori imun.</p>
+        </div>
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Kondisi Eksperimen</th>
+            <th>Suhu Mikrohabitat</th>
+            <th>Dampak pada Jamur Bd &amp; Katak (Waddle et al., 2024)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Shelter Teduh (Musim Dingin)</strong></td>
+            <td>Sejuk (~17–22&deg;C)</td>
+            <td>Suhu ideal bagi jamur Bd berkembang biak &rarr; beban infeksi dan kematian meningkat</td>
+          </tr>
+          <tr>
+            <td><strong>Hotspot Shelter (Bata Hitam)</strong></td>
+            <td>Hangat (~28–30&deg;C)</td>
+            <td>Katak aktif memilih suhu hangat &rarr; beban Bd turun cepat hingga sembuh</td>
+          </tr>
+          <tr>
+            <td><strong>Paparan Ulang (Pasca-Sembuh Panas)</strong></td>
+            <td>Kondisi menantang Bd</td>
+            <td>Peluang bertahan hidup <strong>23 kali lebih tinggi</strong> dibandingkan katak naif</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="kesimpulan">
+      <div class="sec-kicker">Bagian 03 &bull; Sintesis Temuan</div>
+      <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+      <div class="two-col">
+        <div class="benefit-box">
+          <h3>Kesimpulan Riset</h3>
+          <p>Tempat berlindung hangat buatan dari batu bata hitam di dalam rumah kaca mini memungkinkan katak <em>Litoria aurea</em> mengatasi infeksi kitridiomikosis secara perilaku (<em>behavioural fever</em>) dan memicu resistensi jangka panjang terhadap paparan ulang <em>Batrachochytrium dendrobatidis</em>.</p>
+        </div>
+        <div class="benefit-box">
+          <h3>Manfaat Praktis</h3>
+          <ul>
+            <li><strong>Alat Konservasi Murah:</strong> Mudah dirakit dari bahan bangunan umum tanpa listrik untuk melindungi habitat amfibi terancam punah.</li>
+            <li><strong>Mitigasi Wabah Musim Dingin:</strong> Menekan angka kematian katak pada musim sejuk saat jamur Bd paling ganas.</li>
+            <li><strong>Persiapan Pelepasliaran:</strong> Memungkinkan "vaksinasi termal" alami bagi katak penangkaran sebelum dilepas kembali ke alam.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="kuis">
+      <div class="quiz-head">
+        <h2>Kuis Singkat Pemahaman</h2>
+        <div class="quiz-meta">
+          <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+          <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer>
+      BioSci Brief &bull; Field Guide Editorial &bull; Sumber: Waddle et al., Nature (2024)
+    </footer>
+  </main>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Hotspot Desain Shelter & Kulit Katak
+    const PARTS = {
+      greenhouse: {
+        tag: "Titik 1 • Efek Rumah Kaca",
+        title: "Penutup Rumah Kaca Mini",
+        desc: "Dinding transparan memerangkap radiasi matahari di musim dingin dan menahan hembusan angin dingin, sehingga suhu di dalam struktur tetap hangat secara pasif tanpa listrik."
+      },
+      brick: {
+        tag: "Titik 2 • Penyerap Panas",
+        title: "Batu Bata Berlubang Hitam",
+        desc: "Cat hitam menyerap energi matahari secara pasif dan menyimpan panas hingga sore hari. Lubang-lubang bata memberi ruang persembunyian sempit yang disukai katak sekaligus melindunginya dari predator burung."
+      },
+      skin: {
+        tag: "Titik 3 • Target Patogen Bd",
+        title: "Kulit Katak (Epidermis)",
+        desc: "Jamur Batrachochytrium dendrobatidis menyerang lapisan keratin kulit katak yang vital untuk pernapasan dan keseimbangan elektrolit. Suhu ~29°C menghentikan reproduksi Bd di kulit sambil memicu respons imun katak."
+      },
+      moisture: {
+        tag: "Titik 4 • Penjaga Kelembapan",
+        title: "Kelembapan Dasar Shelter",
+        desc: "Karena amfibi mudah mengalami dehidrasi, penempatan shelter di tepi genangan atau media lembap memastikan katak dapat menghangatkan tubuh dengan aman tanpa kehilangan air berlebih."
+      }
+    };
+
+    const hsTag = document.getElementById("hs-tag");
+    const hsTitle = document.getElementById("hs-title");
+    const hsDesc = document.getElementById("hs-desc");
+    const hsBtns = document.querySelectorAll(".hs-btn");
+    const hsDots = document.querySelectorAll(".hotspot-dot");
+
+    function selectPart(key) {
+      const p = PARTS[key];
+      if (!p) return;
+      hsTag.textContent = p.tag;
+      hsTitle.textContent = p.title;
+      hsDesc.textContent = p.desc;
+      hsBtns.forEach(function (b) {
+        b.classList.toggle("active", b.dataset.part === key);
+      });
+    }
+
+    hsBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () { selectPart(btn.dataset.part); });
+    });
+    hsDots.forEach(function (dot) {
+      dot.addEventListener("click", function () { selectPart(dot.dataset.part); });
+    });
+
+    // 3. Simulasi Canvas Mikroskop Kulit Katak (Zoospora Bd) + Grafik Kelangsungan Hidup 23x
+    const canvas = document.getElementById("frogCanvas");
+    const ctx = canvas.getContext("2d");
+    const shelterBtns = document.querySelectorAll("[data-shelter]");
+    const tempSlider = document.getElementById("tempSlider");
+    const tempVal = document.getElementById("tempVal");
+    const reexposeToggle = document.getElementById("reexposeToggle");
+    const outBd = document.getElementById("outBd");
+    const outSurv = document.getElementById("outSurv");
+    const simNote = document.getElementById("simNote");
+
+    let curShelter = "hot";
+    let tick = 0;
+
+    // 36 partikel zoospora jamur Bd di permukaan kulit katak
+    const spores = [];
+    for (let i = 0; i < 36; i++) {
+      spores.push({
+        x: 34 + Math.random() * 290,
+        y: 78 + Math.random() * 140,
+        vx: (Math.random() - 0.5) * 1.4,
+        vy: (Math.random() - 0.5) * 1.4
+      });
+    }
+
+    function getSimMetrics() {
+      const temp = Number(tempSlider.value);
+      const isReexposed = reexposeToggle.checked;
+
+      // Beban Bd tinggi di 16-24C, turun tajam di >=28C
+      let bdLoad = 1.0;
+      if (temp <= 23) bdLoad = 0.92;
+      else if (temp <= 27) bdLoad = 0.92 - ((temp - 23) / 4) * 0.6;
+      else bdLoad = Math.max(0.05, 0.32 - ((temp - 27) / 5) * 0.27);
+
+      // Jika katak sudah sembuh lewat panas dan diuji paparan ulang, kekebalan menekan Bd lebih kuat
+      if (isReexposed && curShelter === "hot") {
+        bdLoad = Math.min(bdLoad, 0.16);
+      }
+
+      return { temp: temp, isReexposed: isReexposed, bdLoad: bdLoad };
+    }
+
+    function updateMeta() {
+      const m = getSimMetrics();
+      let tLabel = m.temp + "°C";
+      if (m.temp >= 28) tLabel += " (Terapi Panas)";
+      else if (m.temp >= 24) tLabel += " (Transisi)";
+      else tLabel += " (Ideal Jamur Bd)";
+      tempVal.textContent = tLabel;
+
+      if (m.isReexposed) {
+        if (curShelter === "hot") {
+          outBd.textContent = "Ditekan Imun";
+          outSurv.textContent = "23× Lebih Tinggi";
+          simNote.textContent = "Katak yang pernah sembuh di hotspot shelter memiliki resistensi imun: peluang hidupnya 23 kali lebih tinggi saat kembali terpapar Bd.";
+        } else {
+          outBd.textContent = "Infeksi Berat";
+          outSurv.textContent = "Sangat Rendah";
+          simNote.textContent = "Katak naif di shelter teduh belum membentuk memori imun terhadap Bd, sehingga rentan mengalami kitridiomikosis fatal.";
+        }
+      } else {
+        if (m.temp >= 28) {
+          outBd.textContent = "Terhambat / Mati";
+          outSurv.textContent = "Tinggi (~85%+)";
+          simNote.textContent = "Pada suhu " + m.temp + "°C di dalam bata hitam, jamur Bd tidak mampu berkembang biak sehingga infeksi bersih dengan cepat.";
+        } else if (m.temp >= 24) {
+          outBd.textContent = "Menurun Sedang";
+          outSurv.textContent = "Sedang (~55%)";
+          simNote.textContent = "Suhu menengah memperlambat pertumbuhan Bd tetapi belum cukup hangat untuk membersihkan infeksi secara tuntas.";
+        } else {
+          outBd.textContent = "Berkembang Pesat";
+          outSurv.textContent = "Rendah (<25%)";
+          simNote.textContent = "Suhu sejuk (" + m.temp + "°C) ideal bagi spora Bd menginvasi kulit katak, memicu gangguan elektrolit dan kematian.";
+        }
+      }
+    }
+
+    shelterBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        shelterBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        curShelter = btn.dataset.shelter;
+        tempSlider.value = curShelter === "hot" ? 29 : 19;
+        updateMeta();
+      });
+    });
+
+    tempSlider.addEventListener("input", function () {
+      const t = Number(tempSlider.value);
+      curShelter = t >= 26 ? "hot" : "shade";
+      shelterBtns.forEach(function (b) {
+        b.classList.toggle("active", b.dataset.shelter === curShelter);
+      });
+      updateMeta();
+    });
+
+    reexposeToggle.addEventListener("change", updateMeta);
+
+    function drawFrogSim() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const m = getSimMetrics();
+      tick += 0.05;
+
+      // Latar gelap hangat
+      ctx.fillStyle = "#14201a";
+      ctx.fillRect(0, 0, w, h);
+
+      // Panel Kiri: Permukaan Kulit Katak & Populasi Spora Bd
+      const lx = 18;
+      const ly = 44;
+      const lw = 324;
+      const lh = 224;
+
+      // Warna kulit menyesuaikan suhu (hangat keemasan vs dingin pucat)
+      const warmRatio = (m.temp - 16) / 16;
+      ctx.fillStyle = warmRatio > 0.6 ? "#233627" : "#18282b";
+      ctx.strokeStyle = warmRatio > 0.6 ? "#c68627" : "#64748b";
+      ctx.lineWidth = 2;
+      ctx.fillRect(lx, ly, lw, lh);
+      ctx.strokeRect(lx, ly, lw, lh);
+
+      // Pola sel epitel kulit katak halus
+      ctx.strokeStyle = "rgba(134, 239, 172, 0.08)";
+      ctx.lineWidth = 1;
+      for (let rx = lx + 20; rx < lx + lw; rx += 32) {
+        for (let ry = ly + 20; ry < ly + lh; ry += 32) {
+          ctx.beginPath();
+          ctx.arc(rx, ry, 14, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+
+      // Gambar zoospora Bd aktif sesuai beban infeksi (bdLoad)
+      const activeCount = Math.max(2, Math.round(m.bdLoad * spores.length));
+      for (let i = 0; i < activeCount; i++) {
+        const sp = spores[i];
+        const speedMult = m.temp >= 28 ? 0.35 : 1.25;
+        sp.x += sp.vx * speedMult;
+        sp.y += sp.vy * speedMult;
+        if (sp.x < lx + 12 || sp.x > lx + lw - 12) sp.vx *= -1;
+        if (sp.y < ly + 28 || sp.y > ly + lh - 14) sp.vy *= -1;
+
+        ctx.fillStyle = m.temp >= 28 ? "rgba(251, 191, 36, 0.55)" : "#f87171";
+        ctx.beginPath();
+        ctx.arc(sp.x, sp.y, m.temp >= 28 ? 3.5 : 5, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Flagela kecil zoospora jika aktif pada suhu sejuk
+        if (m.temp < 28) {
+          ctx.strokeStyle = "rgba(248, 113, 113, 0.7)";
+          ctx.lineWidth = 1.2;
+          ctx.beginPath();
+          ctx.moveTo(sp.x, sp.y);
+          ctx.lineTo(sp.x - sp.vx * 7, sp.y - sp.vy * 7);
+          ctx.stroke();
+        }
+      }
+
+      // Perisai Imun hijau jika paparan ulang pada katak sembuh panas
+      if (m.isReexposed && curShelter === "hot") {
+        ctx.strokeStyle = "rgba(52, 211, 153, 0.7)";
+        ctx.lineWidth = 3;
+        ctx.setLineDash([8, 5]);
+        ctx.strokeRect(lx + 6, ly + 6, lw - 12, lh - 12);
+        ctx.setLineDash([]);
+        ctx.fillStyle = "#6ee7b7";
+        ctx.font = "bold 10.5px -apple-system, sans-serif";
+        ctx.fillText("RESISTENSI IMUN AKTIF (23× PELUANG HIDUP)", lx + 14, ly + lh - 12);
+      }
+
+      // Label Panel Kiri
+      ctx.fillStyle = "#f8f4ec";
+      ctx.font = "bold 10.5px -apple-system, sans-serif";
+      ctx.fillText("EPIDERMIS KULIT LITORIA AUREA — " + m.temp + "°C", lx + 12, ly + 20);
+
+      // Panel Kanan: Termometer & Grafik Batang Beban Bd vs Kelangsungan Hidup
+      const px = 358;
+      const py = 44;
+      const pw = 184;
+      const ph = 224;
+
+      ctx.fillStyle = "#0e1713";
+      ctx.strokeStyle = "#3f5f4e";
+      ctx.lineWidth = 1.5;
+      ctx.fillRect(px, py, pw, ph);
+      ctx.strokeRect(px, py, pw, ph);
+
+      ctx.fillStyle = "#f8f4ec";
+      ctx.font = "bold 10.5px -apple-system, sans-serif";
+      ctx.fillText("INDEKS FISIOLOGIS", px + 12, py + 22);
+
+      // Bar 1: Suhu Shelter (16-32C)
+      const tempBar = ((m.temp - 16) / 16) * (pw - 24);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "10px -apple-system, sans-serif";
+      ctx.fillText("Suhu Shelter: " + m.temp + "°C", px + 12, py + 50);
+      ctx.fillStyle = "#1e2e26";
+      ctx.fillRect(px + 12, py + 58, pw - 24, 14);
+      ctx.fillStyle = m.temp >= 28 ? "#f97316" : "#38bdf8";
+      ctx.fillRect(px + 12, py + 58, tempBar, 14);
+
+      // Bar 2: Beban Jamur Bd
+      const bdBar = m.bdLoad * (pw - 24);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillText("Beban Infeksi Bd: " + Math.round(m.bdLoad * 100) + "%", px + 12, py + 104);
+      ctx.fillStyle = "#1e2e26";
+      ctx.fillRect(px + 12, py + 112, pw - 24, 14);
+      ctx.fillStyle = "#f87171";
+      ctx.fillRect(px + 12, py + 112, bdBar, 14);
+
+      // Bar 3: Estimasi Peluang Bertahan Hidup
+      const survPct = m.isReexposed
+        ? (curShelter === "hot" ? 0.92 : 0.14)
+        : Math.max(0.18, 1 - m.bdLoad * 0.85);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillText("Peluang Hidup: " + Math.round(survPct * 100) + "%", px + 12, py + 158);
+      ctx.fillStyle = "#1e2e26";
+      ctx.fillRect(px + 12, py + 166, pw - 24, 14);
+      ctx.fillStyle = "#34d399";
+      ctx.fillRect(px + 12, py + 166, survPct * (pw - 24), 14);
+
+      ctx.fillStyle = "#fde68a";
+      ctx.font = "9.5px -apple-system, sans-serif";
+      ctx.fillText("Batas aman terapi panas: ≥28°C", px + 12, py + 206);
+
+      // Judul atas & legenda bawah
+      ctx.fillStyle = "#f8f4ec";
+      ctx.font = "bold 12px Georgia, serif";
+      ctx.fillText("SIMULASI THERMAL MISMATCH: KATAK VS JAMUR KITRID", 18, 26);
+
+      ctx.fillStyle = "#f87171";
+      ctx.font = "10.5px -apple-system, sans-serif";
+      ctx.fillText("● Zoospora Bd Aktif (Sejuk)", 18, 304);
+      ctx.fillStyle = "#fbbf24";
+      ctx.fillText("● Spora Bd Melemah (≥28°C)", 196, 304);
+      ctx.fillStyle = "#6ee7b7";
+      ctx.fillText("■ Resistensi Imun", 385, 304);
+
+      requestAnimationFrame(drawFrogSim);
+    }
+
+    updateMeta();
+    drawFrogSim();
+
+    // 4. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Mengapa tempat berlindung hangat (hotspot shelters) bersuhu sekitar 29°C efektif membantu katak Litoria aurea sembuh dari kitridiomikosis?",
+        options: [
+          "Karena pertumbuhan jamur Batrachochytrium dendrobatidis terhambat di atas 28–30°C sementara katak tetap nyaman pada suhu tersebut",
+          "Karena batu bata hitam mengeluarkan antibiotik cair secara alami",
+          "Karena jamur kitrid hanya hidup pada suhu di atas 45°C"
+        ],
+        correct: 0,
+        okExp: "Benar. Strategi ini memanfaatkan celah toleransi suhu (thermal mismatch): suhu ~29°C masih nyaman bagi Litoria aurea tetapi menghambat pertumbuhan jamur Bd.",
+        errExp: "Kurang tepat. Mekanismenya memanfaatkan perbedaan toleransi suhu: jamur Bd terhambat di atas ~28°C, sedangkan katak Litoria aurea tetap nyaman di suhu tersebut."
+      },
+      {
+        q: "2. Apa manfaat jangka panjang yang ditemukan Waddle et al. (2024) pada katak yang berhasil sembuh dari infeksi Bd melalui terapi panas?",
+        options: [
+          "Katak langsung menjadi lebih rentan terhadap infeksi berikutnya",
+          "Katak memperoleh resistensi dengan peluang bertahan hidup 23 kali lebih tinggi saat dipaparkan ulang pada Bd",
+          "Kulit katak berubah warna menjadi hitam permanen"
+        ],
+        correct: 1,
+        okExp: "Benar. Katak yang sembuh lewat panas membentuk kekebalan didapat sehingga peluang hidupnya 23 kali lebih tinggi saat terpapar ulang Bd.",
+        errExp: "Kurang tepat. Studi mencatat katak yang sembuh melalui pemanasan memiliki peluang bertahan hidup 23 kali lebih tinggi ketika kembali terpapar Bd."
+      },
+      {
+        q: "3. Apa bahan utama yang digunakan peneliti untuk membangun hotspot shelters tanpa listrik di uji lapangan musim dingin?",
+        options: [
+          "Lampu pemanas inframerah bertenaga baterai",
+          "Batu bata berlubang yang dicat hitam dan ditempatkan di dalam rumah kaca mini",
+          "Pipa logam yang dialiri air mendidih setiap jam"
+        ],
+        correct: 1,
+        okExp: "Benar. Shelter dirancang murah dan pasif menggunakan batu bata berlubang dicat hitam di dalam rumah kaca mini untuk menangkap panas matahari.",
+        errExp: "Kurang tepat. Hotspot shelters dibuat secara murah dan pasif dari batu bata berlubang dicat hitam di dalam rumah kaca mini."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
