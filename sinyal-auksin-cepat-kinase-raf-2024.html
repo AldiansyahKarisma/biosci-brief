@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Respons Auksin Ultra-Cepat Berbasis Kinase RAF (Cell, 2024)</title>
+  <meta name="description" content="Penelitian Kuhn et al. (2024) di Cell mengungkap sinyal hormon auksin ultra-cepat dalam 2 menit yang dimediasi protein kinase mirip RAF sejak alga hijau hingga tumbuhan berbunga." />
+  <meta name="category" content="Botani" />
+  <meta name="date" content="2026-12-22" />
+  <style>
+    :root {
+      --paper: #f7f3e8;
+      --sheet: #fffdf7;
+      --sheet-tint: #f0ead8;
+      --ink: #1e241b;
+      --muted: #565d4f;
+      --forest: #1f4529;
+      --forest-soft: #e6efe6;
+      --olive: #637338;
+      --pollen: #c99418;
+      --pollen-soft: #fbf3d9;
+      --rule: #cfc7b2;
+      --rule-strong: #9fa68f;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--paper);
+      background-image: radial-gradient(rgba(31, 69, 41, 0.04) 1px, transparent 1px);
+      background-size: 20px 20px;
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+    }
+
+    .topbar {
+      background: var(--sheet);
+      border-bottom: 1px solid var(--rule);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .topbar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .back-link:hover { color: var(--pollen); }
+
+    .herbarium-id {
+      font-size: 0.76rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--olive);
+      font-weight: 700;
+    }
+
+    .page-grid {
+      max-width: 1080px;
+      margin: 1.6rem auto 0;
+      padding: 0 1.25rem;
+      display: grid;
+      grid-template-columns: 220px 1fr;
+      gap: 1.6rem;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .page-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Sidebar Daftar Isi Bernomor ala Monograf */
+    .toc-rail {
+      position: sticky;
+      top: 4.2rem;
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 1.1rem;
+    }
+
+    @media (max-width: 860px) {
+      .toc-rail { position: static; }
+    }
+
+    .toc-title {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--olive);
+      font-weight: 700;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.45rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .toc-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .toc-list a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.84rem;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.25rem 0.35rem;
+      border-left: 2px solid transparent;
+    }
+
+    .toc-list a:hover {
+      color: var(--forest);
+      border-left-color: var(--pollen);
+      background: var(--paper);
+    }
+
+    .toc-num {
+      font-family: Georgia, serif;
+      font-weight: 700;
+      color: var(--olive);
+    }
+
+    .voucher-stamp {
+      margin-top: 1rem;
+      padding-top: 0.85rem;
+      border-top: 1px dashed var(--rule);
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+
+    .voucher-stamp strong {
+      display: block;
+      color: var(--forest);
+      margin-bottom: 0.2rem;
+    }
+
+    /* Lembar Utama Monograf Herbarium */
+    .monograph-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .sheet {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 1.75rem;
+      position: relative;
+    }
+
+    .sheet::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid rgba(207, 199, 178, 0.55);
+      pointer-events: none;
+    }
+
+    .sheet-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    @media (max-width: 600px) {
+      .sheet { padding: 1.25rem; }
+    }
+
+    .folio-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--olive);
+      font-weight: 700;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero-title {
+      font-size: clamp(1.62rem, 3.4vw, 2.22rem);
+      line-height: 1.22;
+      color: var(--forest);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-sub {
+      color: var(--muted);
+      font-size: 0.96rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .citation-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--pollen);
+      padding: 0.9rem 1rem;
+      font-size: 0.83rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .citation-box p { margin-bottom: 0.6rem; }
+
+    .btn-copy {
+      background: var(--forest);
+      color: #ffffff;
+      border: none;
+      padding: 0.42rem 0.9rem;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: #16331e; }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.75rem;
+    }
+
+    @media (max-width: 680px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    .kpi-box {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 0.75rem 0.85rem;
+    }
+
+    .kpi-val {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--forest);
+      line-height: 1.2;
+    }
+
+    .kpi-lbl {
+      font-size: 0.75rem;
+      color: var(--muted);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.65rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .sec-num {
+      font-family: Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--pollen);
+    }
+
+    .sec-head h2 {
+      font-size: 1.38rem;
+      color: var(--forest);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.25rem;
+    }
+
+    @media (max-width: 720px) {
+      .method-grid { grid-template-columns: 1fr; }
+    }
+
+    .note-box {
+      background: var(--forest-soft);
+      border: 1px solid #bfd1bf;
+      padding: 1rem;
+      font-size: 0.89rem;
+    }
+
+    .note-box h3 {
+      font-size: 1rem;
+      color: var(--forest);
+      margin-bottom: 0.45rem;
+    }
+
+    .method-ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+      margin-top: 0.7rem;
+      font-size: 0.9rem;
+    }
+
+    .method-ul li {
+      padding: 0.55rem 0.8rem;
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      border-left: 3px solid var(--olive);
+    }
+
+    /* Interactive Part 1: Evolusi Jalur Sinyal Auksin */
+    .morph-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.25rem;
+      align-items: center;
+      padding-bottom: 1.4rem;
+      margin-bottom: 1.4rem;
+      border-bottom: 1px dashed var(--rule);
+    }
+
+    @media (max-width: 740px) {
+      .morph-grid { grid-template-columns: 1fr; }
+    }
+
+    .svg-frame {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 0.85rem;
+    }
+
+    .svg-frame svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .morph-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .morph-btn {
+      background: var(--paper);
+      border: 1px solid var(--rule-strong);
+      color: var(--ink);
+      padding: 0.4rem 0.72rem;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .morph-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    .morph-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1rem;
+    }
+
+    .morph-tag {
+      display: inline-block;
+      background: var(--pollen-soft);
+      color: #7d5908;
+      border: 1px solid var(--pollen);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 0.16rem 0.55rem;
+      margin-bottom: 0.45rem;
+      text-transform: uppercase;
+    }
+
+    .morph-card h3 {
+      font-size: 1.12rem;
+      color: var(--forest);
+      margin-bottom: 0.4rem;
+    }
+
+    .morph-card p {
+      font-size: 0.88rem;
+      color: var(--ink);
+    }
+
+    /* Interactive Part 2: Live Canvas Cellular Auxin & Cytoplasmic Streaming Simulator */
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .canvas-wrap {
+      border: 1px solid var(--forest);
+      background: #142117;
+      overflow: hidden;
+    }
+
+    canvas#auxinCanvas {
+      width: 100%;
+      height: 330px;
+      display: block;
+    }
+
+    .sim-panel {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.88rem;
+    }
+
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.3rem;
+    }
+
+    .sim-panel input[type="range"] {
+      width: 100%;
+      accent-color: var(--forest);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    .btn-preset {
+      background: var(--sheet);
+      border: 1px solid var(--forest);
+      color: var(--forest);
+      padding: 0.46rem 0.5rem;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-preset.primary {
+      background: var(--forest);
+      color: #ffffff;
+    }
+
+    .readout-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .readout-cell {
+      background: var(--sheet);
+      border: 1px solid var(--rule);
+      padding: 0.55rem 0.65rem;
+    }
+
+    .readout-cell span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .readout-cell strong {
+      font-family: Georgia, serif;
+      font-size: 1.04rem;
+      color: var(--forest);
+    }
+
+    .taxon-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .taxon-table th, .taxon-table td {
+      text-align: left;
+      padding: 0.6rem 0.7rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .taxon-table th {
+      background: var(--sheet-tint);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Benefits */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .box-botany {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1.05rem;
+      font-size: 0.9rem;
+    }
+
+    .box-botany h3 {
+      font-size: 1.04rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .box-botany ul { padding-left: 1.1rem; }
+    .box-botany li + li { margin-top: 0.42rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 0.55rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-meta { display: flex; align-items: center; gap: 0.55rem; }
+
+    .score-pill {
+      background: var(--forest-soft);
+      color: var(--forest);
+      border: 1px solid var(--olive);
+      padding: 0.28rem 0.8rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--paper);
+      color: var(--ink);
+      border: 1px solid var(--rule-strong);
+      padding: 0.28rem 0.78rem;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--forest); color: var(--forest); }
+
+    .q-card {
+      background: var(--paper);
+      border: 1px solid var(--rule);
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .q-text { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.65rem; }
+    .q-opts { display: flex; flex-direction: column; gap: 0.45rem; }
+
+    .q-opt {
+      text-align: left;
+      background: var(--sheet);
+      border: 1px solid var(--rule-strong);
+      padding: 0.62rem 0.85rem;
+      font-size: 0.87rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--forest); background: var(--forest-soft); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: #e1f2e6; border-color: #266c3a; color: #164424; font-weight: 700; }
+    .q-opt.wrong { background: #fae8e8; border-color: #b53a3a; color: #741f1f; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.6rem;
+      padding: 0.62rem 0.85rem;
+      font-size: 0.83rem;
+    }
+
+    .q-exp.is-correct { background: #e1f2e6; color: #164424; border-left: 3px solid #266c3a; }
+    .q-exp.is-wrong { background: #fae8e8; color: #741f1f; border-left: 3px solid #b53a3a; }
+
+    footer {
+      text-align: center;
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <span class="herbarium-id">Monograf Herbarium Modern &bull; Botani</span>
+    </div>
+  </nav>
+
+  <div class="page-grid">
+    <aside class="toc-rail" aria-label="Daftar Isi Monograf">
+      <div class="toc-title">Alur Monograf</div>
+      <ol class="toc-list">
+        <li><a href="#hero"><span class="toc-num">01</span> Identitas Riset</a></li>
+        <li><a href="#metode"><span class="toc-num">02</span> Latar &amp; Metode</a></li>
+        <li><a href="#interaktif"><span class="toc-num">03</span> Evolusi &amp; Simulasi Sel</a></li>
+        <li><a href="#kesimpulan"><span class="toc-num">04</span> Kesimpulan &amp; Manfaat</a></li>
+        <li><a href="#kuis"><span class="toc-num">05</span> Kuis Pemahaman</a></li>
+      </ol>
+      <div class="voucher-stamp">
+        <strong>Rujukan Utama</strong>
+        <em>Cell</em>, Vol. 187, Issue 1 (2024)<br />
+        Model: 3 Tumbuhan Darat &amp; 2 Alga Hijau Streptofita
+      </div>
+    </aside>
+
+    <main class="monograph-col">
+      <section class="sheet" id="hero">
+        <div class="sheet-inner">
+          <div class="folio-meta">
+            <span>Lembar 01 &bull; Biologi Molekuler &amp; Evolusi Tumbuhan</span>
+            <span>Cell (2024)</span>
+          </div>
+          <h1 class="hero-title">Protein Kinase Mirip RAF Menggerakkan Sinyal Hormon Auksin Ultra-Cepat dalam 2 Menit</h1>
+          <p class="hero-sub">Fosfoproteomik lintas lima spesies—mulai dari alga hijau hingga tumbuhan berbunga—membuktikan bahwa auksin memicu fosforilasi cepat dan mempercepat aliran sitoplasma melalui kinase mirip RAF, jauh sebelum jalur regulasi gen inti berevolusi.</p>
+
+          <div class="citation-box">
+            <p id="citation-text">Kuhn, A., Roosjen, M., Mutte, S., Dubey, S.M., Carrillo Carrasco, V.P., Boeren, S., Monzer, A., Koehorst, J., Kohchi, T., Nishihama, R., Fendrych, M., Sprakel, J., Friml, J. &amp; Weijers, D. (2024) 'RAF-like protein kinases mediate a deeply conserved, ultra-rapid auxin response', Cell, 187(1), pp. 130–148.e17. https://doi.org/10.1016/j.cell.2023.11.021</p>
+            <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+          </div>
+
+          <div class="kpi-strip">
+            <div class="kpi-box">
+              <span class="kpi-val">2 Menit</span>
+              <span class="kpi-lbl">Waktu aktivasi fosforilasi auksin</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">5 Spesies</span>
+              <span class="kpi-lbl">Alga hijau, lumut &amp; angiosperma</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">Kinase RAF</span>
+              <span class="kpi-lbl">Mediator utama sinyal cepat</span>
+            </div>
+            <div class="kpi-box">
+              <span class="kpi-val">Sitoplasma</span>
+              <span class="kpi-lbl">Aliran intraseluler dipercepat</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="metode">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">02</span>
+            <h2>Latar Belakang &amp; Metode Penelitian</h2>
+          </div>
+          <div class="method-grid">
+            <div>
+              <p>Auksin (<em>indole-3-acetic acid</em>/IAA) adalah hormon pengatur pertumbuhan utama tumbuhan. Selama puluhan tahun, mekanisme auksin paling dikenal adalah jalur nukleus <strong>TIR1/AFB</strong> yang mengubah transkripsi gen dalam belasan hingga puluhan menit. Namun, tumbuhan juga menunjukkan respons instan dalam hitungan menit—dan alga hijau yang tidak memiliki reseptor TIR1/AFB tetap merespons auksin.</p>
+              <ul class="method-ul">
+                <li><strong>Lima Spesies Lintas Evolusi:</strong> <em>Arabidopsis thaliana</em> (angiosperma), <em>Physcomitrium patens</em> (lumut daun), <em>Marchantia polymorpha</em> (lumut hati), serta dua alga hijau streptofita (<em>Klebsormidium nitens</em> dan <em>Penium margaritaceum</em>).</li>
+                <li><strong>Fosfoproteomik 2 Menit:</strong> Spektrometri massa memetakan protein yang langsung mengalami penambahan gugus fosfat hanya 120 detik setelah paparan auksin.</li>
+                <li><strong>Uji Mutan &amp; Mikroskopi Sel Hidup:</strong> Pelumpuhan gen kinase mirip RAF diuji pengaruhnya terhadap aliran sitoplasma dan penghambatan cepat pemanjangan akar.</li>
+              </ul>
+            </div>
+            <aside class="note-box">
+              <h3>Jalur Cepat vs Jalur Lambat Auksin</h3>
+              <p><strong>Jalur Cepat (Kinase RAF, ~2 menit):</strong> Bekerja langsung melalui fosforilasi protein di sitoplasma, hadir sejak alga hijau hingga tumbuhan berbunga.</p>
+              <p style="margin-top:0.55rem;"><strong>Jalur Transkripsi (TIR1/AFB, &gt;15 menit):</strong> Mengubah ekspresi gen di dalam inti sel, baru berkembang lengkap pada tumbuhan darat untuk membangun organ kompleks.</p>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="interaktif">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">03</span>
+            <h2>Konservasi Evolusi &amp; Simulator Aliran Sitoplasma Sel Tumbuhan</h2>
+          </div>
+
+          <div class="morph-grid">
+            <div class="svg-frame">
+              <svg viewBox="0 0 430 245" role="img" aria-label="Pohon evolusi 5 spesies hijau yang menunjukkan konservasi jalur kinase RAF sejak alga hijau">
+                <rect x="0" y="0" width="430" height="245" fill="#f7f3e8" />
+                <text x="14" y="22" fill="#1f4529" font-size="11" font-family="Georgia, serif" font-weight="bold">PLATE I — KONSERVASI JALUR AUKSIN (5 SPESIES UJI)</text>
+
+                <!-- Pohon Evolusi Horizontal -->
+                <path d="M 32 195 L 92 195 L 92 60 L 180 60" fill="none" stroke="#637338" stroke-width="2.4" />
+                <path d="M 92 195 L 146 195 L 146 105 L 220 105" fill="none" stroke="#637338" stroke-width="2.4" />
+                <path d="M 146 195 L 204 195 L 204 150 L 266 150" fill="none" stroke="#1f4529" stroke-width="2.8" />
+                <path d="M 204 195 L 275 195" fill="none" stroke="#1f4529" stroke-width="3" />
+
+                <!-- Penanda Munculnya Kinase RAF (Pangkal) -->
+                <rect x="34" y="176" width="52" height="14" rx="3" fill="#c99418" />
+                <text x="60" y="186" text-anchor="middle" fill="#1e241b" font-size="8.5" font-weight="bold">RAF (~2 mnt)</text>
+
+                <!-- Penanda Munculnya TIR1/AFB (Tumbuhan Darat) -->
+                <rect x="150" y="176" width="50" height="14" rx="3" fill="#1f4529" />
+                <text x="175" y="186" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="bold">TIR1/AFB</text>
+
+                <!-- Titik Spesies -->
+                <circle cx="188" cy="60" r="8" fill="#8fa065" stroke="#1f4529" stroke-width="1.5" />
+                <text x="202" y="64" fill="#1f4529" font-size="10.5" font-style="italic" font-weight="bold">Klebsormidium &amp; Penium</text>
+                <text x="202" y="76" fill="#565d4f" font-size="9">Alga Hijau (Hanya RAF)</text>
+
+                <circle cx="228" cy="105" r="8" fill="#637338" stroke="#1f4529" stroke-width="1.5" />
+                <text x="242" y="109" fill="#1f4529" font-size="10.5" font-style="italic" font-weight="bold">Marchantia polymorpha</text>
+                <text x="242" y="121" fill="#565d4f" font-size="9">Lumut Hati (RAF + TIR1)</text>
+
+                <circle cx="274" cy="150" r="8" fill="#4f7b58" stroke="#1f4529" stroke-width="1.5" />
+                <text x="288" y="154" fill="#1f4529" font-size="10.5" font-style="italic" font-weight="bold">Physcomitrium patens</text>
+                <text x="288" y="166" fill="#565d4f" font-size="9">Lumut Daun (RAF + TIR1)</text>
+
+                <circle cx="283" cy="195" r="9" fill="#1f4529" stroke="#c99418" stroke-width="2" />
+                <text x="298" y="199" fill="#1f4529" font-size="10.5" font-style="italic" font-weight="bold">Arabidopsis thaliana</text>
+                <text x="298" y="211" fill="#565d4f" font-size="9">Angiosperma (RAF + TIR1)</text>
+
+                <text x="16" y="236" fill="#565d4f" font-size="9.5">Sinyal fosforilasi 2 menit berbasis RAF telah ada sebelum transisi tumbuhan ke darat.</text>
+              </svg>
+            </div>
+
+            <div>
+              <div class="morph-tabs">
+                <button class="morph-btn active" type="button" data-sp="algae">Alga Hijau</button>
+                <button class="morph-btn" type="button" data-sp="bryo">Lumut (Briofita)</button>
+                <button class="morph-btn" type="button" data-sp="angio">Arabidopsis</button>
+              </div>
+              <div class="morph-card">
+                <span class="morph-tag" id="m-tag">Streptofita &bull; Tanpa TIR1/AFB</span>
+                <h3 id="m-title"><em>Klebsormidium</em> &amp; <em>Penium</em></h3>
+                <p id="m-desc">Meskipun tidak memiliki sistem reseptor transkripsi inti TIR1/AFB, kedua alga hijau ini tetap menunjukkan lonjakan fosforilasi protein dalam 2 menit setelah diberi auksin. Hal ini membuktikan bahwa jalur cepat berbasis kinase RAF merupakan sistem sinyal auksin purba.</p>
+              </div>
+            </div>
+          </div>
+
+          <div style="margin-bottom:0.85rem;">
+            <h3 class="serif" style="color:var(--forest); font-size:1.15rem; margin-bottom:0.2rem;">Simulator Sel Tumbuhan: Fosforilasi Kinase RAF (2 Menit) &amp; Aliran Sitoplasma</h3>
+            <p style="font-size:0.86rem; color:var(--muted);">Bandingkan tanaman <strong>Wild-Type (Kinase RAF Aktif)</strong> dengan <strong>Mutan RAF</strong>, lalu atur waktu pasca-paparan auksin (0–30 menit) dan dosis IAA untuk mengamati kecepatan aliran sitoplasma serta waktu aktifnya jalur cepat (RAF) vs jalur lambat (TIR1/AFB).</p>
+          </div>
+
+          <div class="sim-grid">
+            <div class="canvas-wrap">
+              <canvas id="auxinCanvas" width="560" height="330"></canvas>
+            </div>
+            <div class="sim-panel">
+              <div>
+                <div style="font-size:0.76rem; font-weight:700; color:var(--forest); text-transform:uppercase; margin-bottom:0.35rem;">Genotipe Sel Tumbuhan</div>
+                <div class="btn-row">
+                  <button class="btn-preset primary" type="button" data-geno="wt">Wild-Type (RAF Aktif)</button>
+                  <button class="btn-preset" type="button" data-geno="mut">Mutan Kinase RAF</button>
+                </div>
+              </div>
+
+              <div>
+                <label class="ctrl-label" for="timeSlider">
+                  <span>Waktu Setelah Paparan Auksin</span>
+                  <span id="timeVal">2 menit (Respons Cepat)</span>
+                </label>
+                <input type="range" id="timeSlider" min="0" max="30" step="1" value="2" />
+              </div>
+
+              <div>
+                <label class="ctrl-label" for="iaaSlider">
+                  <span>Konsentrasi Auksin (IAA)</span>
+                  <span id="iaaVal">80% (Tinggi)</span>
+                </label>
+                <input type="range" id="iaaSlider" min="0" max="100" step="10" value="80" />
+              </div>
+
+              <div class="readout-grid">
+                <div class="readout-cell">
+                  <span>Kecepatan Sitoplasma</span>
+                  <strong id="outStream">Cepat (2,1&times;)</strong>
+                </div>
+                <div class="readout-cell">
+                  <span>Jalur Aktif Saat Ini</span>
+                  <strong id="outPath">Kinase RAF</strong>
+                </div>
+              </div>
+
+              <p id="simCaption" style="font-size:0.79rem; color:var(--muted); line-height:1.45;">Pada menit ke-2, kinase mirip RAF langsung memfosforilasi protein sitoplasma dan mempercepat aliran organel, jauh sebelum transkripsi gen TIR1/AFB bekerja.</p>
+            </div>
+          </div>
+
+          <table class="taxon-table">
+            <thead>
+              <tr>
+                <th>Jalur Sinyal Auksin</th>
+                <th>Waktu Respons</th>
+                <th>Mekanisme Utama</th>
+                <th>Sebaran Evolusi (Kuhn et al., 2024)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Jalur Kinase Mirip RAF</strong></td>
+                <td><strong>~2 menit (Ultra-cepat)</strong></td>
+                <td>Fosforilasi protein langsung &rarr; aliran sitoplasma &amp; respons akar cepat</td>
+                <td>Alga hijau streptofita, lumut, hingga tumbuhan berbunga</td>
+              </tr>
+              <tr>
+                <td><strong>Jalur Reseptor TIR1/AFB</strong></td>
+                <td>~15–30+ menit (Lambat)</td>
+                <td>Degradasi represor Aux/IAA &rarr; perubahan transkripsi gen di inti sel</td>
+                <td>Khusus tumbuhan darat (lumut hingga tumbuhan berbunga)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sheet" id="kesimpulan">
+        <div class="sheet-inner">
+          <div class="sec-head">
+            <span class="sec-num">04</span>
+            <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+          </div>
+          <div class="two-col">
+            <div class="box-botany">
+              <h3>Kesimpulan Penelitian</h3>
+              <p>Protein kinase mirip RAF memediasi respons hormon auksin ultra-cepat dalam 2 menit yang mengatur fosforilasi protein dan aliran sitoplasma. Karena sistem ini sudah ditemukan pada alga hijau tanpa reseptor TIR1/AFB, mekanisme kinase RAF terbukti merupakan fondasi purba pensinyalan auksin sebelum evolusi tumbuhan darat.</p>
+            </div>
+            <div class="box-botany">
+              <h3>Manfaat Praktis</h3>
+              <ul>
+                <li><strong>Target Rekayasa Pertumbuhan:</strong> Membuka peluang pengendalian pertumbuhan akar dan respons cepat tanaman terhadap gravitasi serta lingkungan.</li>
+                <li><strong>Optimalisasi Transportasi Sel:</strong> Pemahaman regulasi aliran sitoplasma mendukung riset peningkatan distribusi nutrien dan pertumbuhan biomassa tanaman pangan.</li>
+                <li><strong>Pemetaan Evolusi Flora:</strong> Memperjelas transisi biokimia dari alga air menuju tumbuhan darat modern.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sheet" id="kuis">
+        <div class="sheet-inner">
+          <div class="quiz-head">
+            <div style="display:flex; align-items:baseline; gap:0.65rem;">
+              <span class="sec-num">05</span>
+              <h2 class="serif" style="color:var(--forest); font-size:1.38rem;">Kuis Singkat Pemahaman</h2>
+            </div>
+            <div class="quiz-meta">
+              <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+              <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+            </div>
+          </div>
+          <div id="quiz-container"></div>
+        </div>
+      </section>
+
+      <footer>
+        BioSci Brief &bull; Monograf Herbarium Modern &bull; Sumber: Kuhn et al., Cell (2024)
+      </footer>
+    </main>
+  </div>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Interaksi 3 Kelompok Evolusi
+    const SP_INFO = {
+      algae: {
+        tag: "Streptofita • Tanpa TIR1/AFB",
+        title: "Klebsormidium & Penium (Alga Hijau)",
+        desc: "Meskipun tidak memiliki sistem reseptor transkripsi inti TIR1/AFB, kedua alga hijau ini tetap menunjukkan lonjakan fosforilasi protein dalam 2 menit setelah diberi auksin. Hal ini membuktikan bahwa jalur cepat berbasis kinase RAF merupakan sistem sinyal auksin purba."
+      },
+      bryo: {
+        tag: "Tumbuhan Darat Awal • RAF + TIR1",
+        title: "Marchantia & Physcomitrium (Lumut)",
+        desc: "Kelompok briofita memiliki jalur transkripsi TIR1/AFB sederhana sekaligus mempertahankan respons fosforilasi 2 menit berbasis kinase RAF. Uji mutan pada Marchantia membuktikan peran langsung kinase RAF dalam respons cepat tersebut."
+      },
+      angio: {
+        tag: "Tumbuhan Berbunga • Sistem Lengkap",
+        title: "Arabidopsis thaliana (Angiosperma)",
+        desc: "Pada tumbuhan berbunga, jalur kinase RAF bekerja dalam 2 menit untuk mempercepat aliran sitoplasma dan respons akar cepat, melengkapi jalur transkripsi inti TIR1/AFB yang mengatur perkembangan organ jangka panjang."
+      }
+    };
+
+    const morphBtns = document.querySelectorAll(".morph-btn");
+    const mTag = document.getElementById("m-tag");
+    const mTitle = document.getElementById("m-title");
+    const mDesc = document.getElementById("m-desc");
+
+    morphBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        morphBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        const data = SP_INFO[btn.dataset.sp];
+        mTag.textContent = data.tag;
+        mTitle.textContent = data.title;
+        mDesc.textContent = data.desc;
+      });
+    });
+
+    // 3. Simulasi Canvas Sel Tumbuhan: Aliran Sitoplasma & Grafik Aktivasi RAF (2 mnt) vs TIR1/AFB (15-30 mnt)
+    const canvas = document.getElementById("auxinCanvas");
+    const ctx = canvas.getContext("2d");
+    const genoBtns = document.querySelectorAll("[data-geno]");
+    const timeSlider = document.getElementById("timeSlider");
+    const iaaSlider = document.getElementById("iaaSlider");
+    const timeVal = document.getElementById("timeVal");
+    const iaaVal = document.getElementById("iaaVal");
+    const outStream = document.getElementById("outStream");
+    const outPath = document.getElementById("outPath");
+    const simCaption = document.getElementById("simCaption");
+
+    let isWT = true;
+    let tick = 0;
+
+    // 22 organel/vesikel mengalir melingkari tepi sel tumbuhan (cytoplasmic streaming)
+    const organelles = [];
+    for (let i = 0; i < 22; i++) {
+      organelles.push({
+        pos: i / 22,
+        r: 4 + (i % 3) * 1.4,
+        isChloro: i % 3 === 0
+      });
+    }
+
+    function getCellState() {
+      const t = Number(timeSlider.value); // 0..30 menit
+      const iaa = Number(iaaSlider.value) / 100; // 0..1
+
+      // Aktivasi RAF cepat: melonjak tajam di menit 1-2 jika WT dan ada IAA
+      const rafActive = (isWT && iaa > 0 && t >= 1)
+        ? iaa * Math.min(1, t / 2)
+        : 0;
+
+      // Aktivasi transkripsi TIR1/AFB lambat: baru mulai naik setelah menit 10-15
+      const tirActive = (iaa > 0 && t >= 10)
+        ? iaa * Math.min(1, (t - 10) / 14)
+        : 0;
+
+      const streamMult = 1 + rafActive * 1.4;
+      return { t: t, iaa: iaa, rafActive: rafActive, tirActive: tirActive, streamMult: streamMult };
+    }
+
+    function updateMeta() {
+      const st = getCellState();
+      timeVal.textContent = st.t + " menit" + (st.t === 0 ? " (Baseline)" : st.t <= 5 ? " (Fase Cepat)" : " (Fase Lanjut)");
+      iaaVal.textContent = Math.round(st.iaa * 100) + "%";
+      outStream.textContent = st.streamMult >= 1.5 ? "Cepat (" + st.streamMult.toFixed(1) + "×)" : "Normal (" + st.streamMult.toFixed(1) + "×)";
+
+      if (st.iaa === 0 || st.t === 0) {
+        outPath.textContent = "Istirahat";
+        simCaption.textContent = "Belum ada paparan auksin aktif: aliran sitoplasma berjalan pada kecepatan dasar (1,0×).";
+      } else if (!isWT) {
+        outPath.textContent = st.tirActive > 0.2 ? "Hanya TIR1/AFB" : "RAF Gagal";
+        simCaption.textContent = st.tirActive > 0.2
+          ? "Pada mutan RAF, respons fosforilasi 2 menit dan percepatan aliran sitoplasma hilang, meski transkripsi lambat TIR1/AFB tetap muncul belakangan."
+          : "Pada mutan yang kehilangan kinase RAF, paparan auksin gagal memicu fosforilasi cepat maupun percepatan aliran sitoplasma pada menit ke-2.";
+      } else if (st.t < 12) {
+        outPath.textContent = "Kinase RAF";
+        simCaption.textContent = "Dalam 2 menit, kinase mirip RAF memfosforilasi protein target dan mempercepat aliran sitoplasma (" + st.streamMult.toFixed(1) + "×) sebelum gen di inti sel sempat ditranskripsi.";
+      } else {
+        outPath.textContent = "RAF + TIR1/AFB";
+        simCaption.textContent = "Setelah menit ke-15, jalur cepat kinase RAF di sitoplasma berjalan berdampingan dengan jalur transkripsi gen TIR1/AFB di inti sel.";
+      }
+    }
+
+    genoBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        genoBtns.forEach(function (b) { b.classList.remove("primary"); });
+        btn.classList.add("primary");
+        isWT = btn.dataset.geno === "wt";
+        updateMeta();
+      });
+    });
+
+    timeSlider.addEventListener("input", updateMeta);
+    iaaSlider.addEventListener("input", updateMeta);
+
+    // Fungsi posisi sepanjang lintasan persegi membulat di tepi sel tumbuhan
+    function getLoopPoint(frac, x, y, rw, rh) {
+      const p = ((frac % 1) + 1) % 1;
+      const perim = 2 * (rw + rh);
+      let d = p * perim;
+      if (d < rw) return { x: x + d, y: y };
+      d -= rw;
+      if (d < rh) return { x: x + rw, y: y + d };
+      d -= rh;
+      if (d < rw) return { x: x + rw - d, y: y + rh };
+      d -= rw;
+      return { x: x, y: y + rh - d };
+    }
+
+    function drawAuxinSim() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const st = getCellState();
+      tick += 0.04;
+
+      ctx.fillStyle = "#142117";
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid halus
+      ctx.strokeStyle = "rgba(247, 243, 232, 0.05)";
+      ctx.lineWidth = 1;
+      for (let gx = 0; gx < w; gx += 28) {
+        ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, h); ctx.stroke();
+      }
+
+      // Zona Atas: Penampang Sel Tumbuhan (Dinding Sel, Vakuola Tengah, Inti Sel, & Lintasan Sitoplasma)
+      const sx = 34;
+      const sy = 44;
+      const sw = w - 68;
+      const sh = 148;
+
+      // Dinding sel luar
+      ctx.fillStyle = "#1f3724";
+      ctx.strokeStyle = "#86a873";
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(sx, sy, sw, sh, 20);
+      ctx.fill();
+      ctx.stroke();
+
+      // Vakuola besar di tengah
+      ctx.fillStyle = "rgba(56, 189, 248, 0.12)";
+      ctx.strokeStyle = "rgba(125, 211, 252, 0.35)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.roundRect(sx + 56, sy + 32, sw - 185, sh - 64, 14);
+      ctx.fill();
+      ctx.stroke();
+
+      // Inti sel (Nukleus) di sisi kanan dalam sel — menyala saat jalur lambat TIR1/AFB aktif
+      const nucX = sx + sw - 74;
+      const nucY = sy + sh / 2;
+      ctx.fillStyle = st.tirActive > 0.2 ? "rgba(56, 189, 248, 0.34)" : "rgba(148, 163, 184, 0.16)";
+      ctx.strokeStyle = st.tirActive > 0.2 ? "#38bdf8" : "#94a3b8";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.arc(nucX, nucY, 34, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#f7f3e8";
+      ctx.font = "bold 9px -apple-system, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("NUKLEUS", nucX, nucY - 3);
+      ctx.fillStyle = st.tirActive > 0.2 ? "#7dd3fc" : "#94a3b8";
+      ctx.fillText(st.tirActive > 0.2 ? "TIR1 AKTIF" : "TIR1 DIAM", nucX, nucY + 10);
+      ctx.textAlign = "left";
+
+      // Animasi aliran sitoplasma (organel & fosfoprotein kuning bergerak mengelilingi sel)
+      const step = 0.0014 * st.streamMult;
+      organelles.forEach(function (org) {
+        org.pos = (org.pos + step) % 1;
+        const pt = getLoopPoint(org.pos, sx + 18, sy + 16, sw - 36, sh - 32);
+
+        if (org.isChloro) {
+          ctx.fillStyle = "#4ade80";
+          ctx.beginPath();
+          ctx.ellipse(pt.x, pt.y, org.r + 2, org.r - 1, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Vesikel / protein berpendar kuning keemasan saat terfosforilasi oleh kinase RAF
+          ctx.fillStyle = st.rafActive > 0.2 ? "#facc15" : "#a3b899";
+          ctx.beginPath();
+          ctx.arc(pt.x, pt.y, org.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // Label di dalam vakuola
+      ctx.fillStyle = st.rafActive > 0.2 ? "#fde047" : "#cbd5e1";
+      ctx.font = "bold 10.5px -apple-system, sans-serif";
+      ctx.fillText(
+        st.rafActive > 0.2
+          ? "KINASE RAF AKTIF -> FOSFORILASI CEPAT (" + st.streamMult.toFixed(1) + "×)"
+          : isWT
+          ? "ALIRAN SITOPLASMA DASAR (1,0×)"
+          : "MUTAN RAF: TIDAK ADA RESPON CEPAT",
+        sx + 68,
+        sy + 78
+      );
+
+      // Zona Bawah: Grafik Perbandingan Lini Masa 0-30 Menit (Kinase RAF vs Transkripsi TIR1/AFB)
+      const gx0 = 38;
+      const gx1 = w - 34;
+      const gyTop = 226;
+      const gyBot = 294;
+
+      ctx.fillStyle = "rgba(10, 18, 12, 0.78)";
+      ctx.strokeStyle = "rgba(207, 199, 178, 0.28)";
+      ctx.lineWidth = 1;
+      ctx.fillRect(gx0, 206, gx1 - gx0, 96);
+      ctx.strokeRect(gx0, 206, gx1 - gx0, 96);
+
+      // Kurva 1: Fosforilasi Kinase RAF (kuning, naik tajam di menit ke-2 jika WT)
+      ctx.strokeStyle = isWT ? "#facc15" : "rgba(250, 204, 21, 0.28)";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let m = 0; m <= 30; m += 1) {
+        const px = gx0 + (m / 30) * (gx1 - gx0);
+        const val = isWT ? st.iaa * (1 - Math.exp(-m / 1.1)) : 0.04;
+        const py = gyBot - val * (gyBot - gyTop);
+        if (m === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Kurva 2: Transkripsi Gen TIR1/AFB (biru, baru naik setelah menit 10-15)
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      for (let m = 0; m <= 30; m += 1) {
+        const px = gx0 + (m / 30) * (gx1 - gx0);
+        const val = m < 10 ? 0.03 : st.iaa * Math.min(1, (m - 10) / 14);
+        const py = gyBot - val * (gyBot - gyTop);
+        if (m === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.stroke();
+
+      // Garis penanda waktu aktif
+      const curX = gx0 + (st.t / 30) * (gx1 - gx0);
+      ctx.strokeStyle = "#f7f3e8";
+      ctx.lineWidth = 1.5;
+      ctx.setLineDash([4, 3]);
+      ctx.beginPath();
+      ctx.moveTo(curX, 212);
+      ctx.lineTo(curX, 298);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Label judul & legenda
+      ctx.fillStyle = "#f7f3e8";
+      ctx.font = "bold 12px Georgia, serif";
+      ctx.fillText("SEL TUMBUHAN: ALIRAN SITOPLASMA & KINETIKA SINYAL AUKSIN", 16, 26);
+
+      ctx.font = "10px -apple-system, sans-serif";
+      ctx.fillStyle = "#facc15";
+      ctx.fillText("— Fosforilasi Kinase RAF (~2 mnt)", gx0 + 8, 220);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillText("— Transkripsi Gen TIR1/AFB (>15 mnt)", gx0 + 215, 220);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillText("0 mnt", gx0, 316);
+      ctx.fillStyle = "#facc15";
+      ctx.fillText("2 mnt", gx0 + (2 / 30) * (gx1 - gx0) - 8, 316);
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillText("15 mnt", gx0 + (15 / 30) * (gx1 - gx0) - 14, 316);
+      ctx.fillText("30 mnt", gx1 - 28, 316);
+
+      requestAnimationFrame(drawAuxinSim);
+    }
+
+    updateMeta();
+    drawAuxinSim();
+
+    // 4. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Kelompok enzim apakah yang ditemukan Kuhn et al. (2024) sebagai mediator utama respons fosforilasi auksin ultra-cepat dalam 2 menit?",
+        options: [
+          "Protein kinase mirip RAF (RAF-like protein kinases)",
+          "Enzim pencerna selulosa di dinding sel mati",
+          "Pigmen klorofil b pada membran tilakoid"
+        ],
+        correct: 0,
+        okExp: "Benar. Protein kinase mirip RAF memediasi gelombang fosforilasi protein dalam waktu 2 menit setelah paparan auksin.",
+        errExp: "Kurang tepat. Studi ini mengidentifikasi protein kinase mirip RAF sebagai mediator kunci respons auksin ultra-cepat."
+      },
+      {
+        q: "2. Mengapa temuan respons auksin 2 menit pada alga hijau Klebsormidium nitens dan Penium margaritaceum sangat penting secara evolusi?",
+        options: [
+          "Karena kedua alga hijau tersebut tidak memiliki jalur transkripsi TIR1/AFB, membuktikan sistem kinase RAF berevolusi jauh lebih awal sebelum tumbuhan darat",
+          "Karena alga hijau dapat menghasilkan bunga dan buah dalam waktu 2 menit",
+          "Karena auksin hanya bisa bekerja di dalam air laut bersuhu dingin"
+        ],
+        correct: 0,
+        okExp: "Benar. Keberadaan respons cepat berbasis kinase RAF pada alga hijau tanpa reseptor TIR1/AFB membuktikan bahwa jalur ini adalah mekanisme sinyal auksin purba.",
+        errExp: "Kurang tepat. Alga hijau tersebut tidak memiliki jalur transkripsi TIR1/AFB, sehingga respons 2 menit ini membuktikan sistem kinase RAF lebih purba secara evolusi."
+      },
+      {
+        q: "3. Proses seluler cepat apa yang secara langsung diatur oleh aktivasi kinase mirip RAF akibat hormon auksin?",
+        options: [
+          "Pengguguran daun secara serentak dalam hitungan detik",
+          "Percepatan aliran sitoplasma (cytoplasmic streaming) di dalam sel dan respons pertumbuhan cepat akar",
+          "Perubahan struktur DNA inti menjadi RNA secara permanen"
+        ],
+        correct: 1,
+        okExp: "Benar. Aktivasi kinase RAF oleh auksin mempercepat aliran sitoplasma intraseluler dan mengatur respons pertumbuhan cepat pada akar.",
+        errExp: "Kurang tepat. Jalur cepat berbasis kinase RAF secara langsung mengatur aliran sitoplasma (cytoplasmic streaming) dan respons pertumbuhan cepat."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
