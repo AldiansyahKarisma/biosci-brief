@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terapi Gen Dual-AAV1 hOTOF untuk Ketulian Bawaan DFNB9 (The Lancet, 2024)</title>
+  <meta name="description" content="Uji klinis Lv et al. (2024) di The Lancet membuktikan terapi gen dual-AAV1-hOTOF memulihkan pendengaran dan persepsi bicara pada 5 dari 6 anak penderita tuli bawaan DFNB9." />
+  <meta name="category" content="Kesehatan & Terapi Gen" />
+  <meta name="date" content="2026-12-29" />
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --slate-dark: #0f172a;
+      --slate-mid: #1e293b;
+      --ink: #0f172a;
+      --muted: #475569;
+      --blue: #0284c7;
+      --blue-dark: #0369a1;
+      --blue-soft: #e0f2fe;
+      --teal: #0d9488;
+      --border: #cbd5e1;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+      padding-bottom: 3rem;
+    }
+
+    /* Sticky Clinical Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0.78rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .brand-link {
+      text-decoration: none;
+      color: var(--slate-dark);
+      font-weight: 800;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--blue);
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.84rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--blue); }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 1.6rem 1.25rem 0;
+    }
+
+    /* Hero 2 Kolom dengan Panel Hasil Klinis Gelap */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.35rem;
+      margin-bottom: 1.6rem;
+    }
+
+    @media (max-width: 820px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+
+    .hero-main {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+
+    .badge-clinical {
+      display: inline-block;
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.25rem 0.7rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+    }
+
+    .hero-main h1 {
+      font-size: clamp(1.55rem, 3.2vw, 2.12rem);
+      line-height: 1.24;
+      color: var(--slate-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 1.15rem;
+    }
+
+    .citation-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: 0 10px 10px 0;
+      padding: 0.85rem 1rem;
+      font-size: 0.82rem;
+      color: var(--slate-mid);
+    }
+
+    .citation-card p { margin-bottom: 0.6rem; }
+
+    .btn-copy {
+      background: var(--blue);
+      color: #ffffff;
+      border: none;
+      padding: 0.42rem 0.88rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: var(--blue-dark); }
+
+    /* Dark Clinical Outcome Panel */
+    .hero-dark-panel {
+      background: linear-gradient(155deg, #0f172a 0%, #1e293b 100%);
+      color: #f8fafc;
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+    }
+
+    .dark-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.22);
+      padding-bottom: 0.7rem;
+      margin-bottom: 1rem;
+    }
+
+    .dark-head span {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+
+    .kpi-dark-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .kpi-dark-item {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 0.8rem;
+    }
+
+    .kpi-dark-val {
+      display: block;
+      font-size: 1.48rem;
+      font-weight: 800;
+      color: #4ade80;
+      line-height: 1.15;
+    }
+
+    .kpi-dark-item:nth-child(2) .kpi-dark-val { color: #38bdf8; }
+    .kpi-dark-item:nth-child(3) .kpi-dark-val { color: #2dd4bf; }
+    .kpi-dark-item:nth-child(4) .kpi-dark-val { color: #a5b4fc; }
+
+    .kpi-dark-lbl {
+      font-size: 0.75rem;
+      color: #cbd5e1;
+      margin-top: 0.2rem;
+      display: block;
+    }
+
+    .dark-foot {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      background: rgba(15, 23, 42, 0.55);
+      border-radius: 8px;
+      padding: 0.65rem 0.8rem;
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      margin-bottom: 1.55rem;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.03);
+    }
+
+    .sec-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--blue);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-card h2 {
+      font-size: 1.38rem;
+      color: var(--slate-dark);
+      margin-bottom: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* Bento Grid Data Medis */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+    }
+
+    @media (max-width: 780px) {
+      .bento-grid { grid-template-columns: 1fr; }
+    }
+
+    .bento-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.05rem;
+      font-size: 0.89rem;
+    }
+
+    .bento-box.span-2 { grid-column: span 2; }
+    @media (max-width: 780px) { .bento-box.span-2 { grid-column: span 1; } }
+
+    .bento-box h3 {
+      font-size: 0.98rem;
+      color: var(--blue-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .bento-box ul {
+      padding-left: 1.1rem;
+      color: var(--muted);
+    }
+
+    .bento-box li + li { margin-top: 0.38rem; }
+
+    /* Interactive Clinical Lab */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.38fr 0.92fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .sim-layout { grid-template-columns: 1fr; }
+    }
+
+    .canvas-shell {
+      background: #0f172a;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid #1e293b;
+    }
+
+    .canvas-head {
+      background: #1e293b;
+      padding: 0.55rem 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    canvas#otofCanvas {
+      width: 100%;
+      height: 340px;
+      display: block;
+    }
+
+    .control-panel {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    .mode-pills {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    .mode-btn {
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 0.52rem 0.4rem;
+      font-size: 0.79rem;
+      font-weight: 700;
+      color: var(--slate-mid);
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--blue);
+      border-color: var(--blue);
+      color: #ffffff;
+    }
+
+    .slider-item label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--slate-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .slider-item input[type="range"] {
+      width: 100%;
+      accent-color: var(--blue);
+      cursor: pointer;
+    }
+
+    .metric-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.6rem;
+    }
+
+    .metric-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.65rem;
+    }
+
+    .metric-card span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .metric-card strong {
+      font-size: 1.06rem;
+      color: var(--blue-dark);
+    }
+
+    .chart-box {
+      margin-top: 1.3rem;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+    }
+
+    .chart-box h3 {
+      font-size: 0.95rem;
+      color: var(--slate-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .chart-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 175px 1fr 102px;
+      align-items: center;
+      gap: 0.65rem;
+      font-size: 0.81rem;
+      margin-bottom: 0.55rem;
+    }
+
+    @media (max-width: 600px) {
+      .bar-row { grid-template-columns: 118px 1fr 82px; font-size: 0.75rem; }
+    }
+
+    .bar-track {
+      height: 14px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0284c7, #0d9488);
+    }
+
+    .bar-fill.base {
+      background: #94a3b8;
+    }
+
+    /* Conclusion & Practical */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .sum-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      font-size: 0.9rem;
+    }
+
+    .sum-box h3 {
+      font-size: 1.02rem;
+      color: var(--blue-dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .sum-box ul {
+      padding-left: 1.1rem;
+      color: var(--muted);
+    }
+
+    .sum-box li + li { margin-top: 0.42rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .quiz-head h2 { border: none; margin: 0; padding: 0; }
+
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .score-badge {
+      background: var(--blue-soft);
+      color: var(--blue-dark);
+      border: 1px solid #7dd3fc;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: #f8fafc;
+      color: var(--slate-dark);
+      border: 1px solid var(--border);
+      padding: 0.3rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    .q-card {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 0.93rem;
+      margin-bottom: 0.65rem;
+      color: var(--slate-dark);
+    }
+
+    .q-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+    }
+
+    .q-opt {
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+      color: var(--slate-dark);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--blue); background: #f0f9ff; }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: #ecfdf5; border-color: #10b981; color: #065f46; font-weight: 700; }
+    .q-opt.wrong { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.62rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.83rem;
+    }
+
+    .q-exp.is-correct { background: #ecfdf5; color: #065f46; border-left: 3px solid #10b981; }
+    .q-exp.is-wrong { background: #fef2f2; color: #991b1b; border-left: 3px solid #ef4444; }
+
+    footer {
+      text-align: center;
+      font-size: 0.79rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a class="brand-link" href="index.html">
+        <span class="brand-dot"></span> &larr; Katalog BioSci Brief
+      </a>
+      <div class="nav-links">
+        <a href="#latar">Latar &amp; Metode</a>
+        <a href="#simulasi">Simulasi Koklea</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <section class="hero-grid">
+      <div class="hero-main">
+        <span class="badge-clinical">Clinical Dashboard &bull; Terapi Gen Dual-AAV1</span>
+        <h1>Terapi Gen <em>AAV1-hOTOF</em> Memulihkan Pendengaran pada 5 dari 6 Anak Penderita Tuli Bawaan DFNB9</h1>
+        <p class="hero-desc">Suntikan tunggal dua vektor virus AAV1 pembawa gen otoferlin (<em>OTOF</em>) langsung ke telinga dalam menurunkan ambang dengar dari &gt;95 dB menjadi 38–55 dB serta mengembalikan persepsi bicara tanpa efek samping serius.</p>
+        <div class="citation-card">
+          <p id="citation-text">Lv, J., Wang, H., Cheng, X., Chen, Y., Wang, D., Zhang, L., Cao, Q., Tang, H., Hu, S., Gao, K., Xun, M., Wang, J., Wang, Z., Zhu, B., Cui, C., Gao, Z., Guo, L., Yu, S., Jiang, L., Yin, Y., Zhang, J., Chen, B., Wang, W., Chai, R., Chen, Z.-Y., Li, H. &amp; Shu, Y. (2024) 'AAV1-hOTOF gene therapy for autosomal recessive deafness 9: a single-arm trial', The Lancet, 403(10441), pp. 2317–2325. https://doi.org/10.1016/S0140-6736(23)02874-X</p>
+          <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+        </div>
+      </div>
+
+      <aside class="hero-dark-panel" aria-label="Ringkasan Hasil Klinis">
+        <div>
+          <div class="dark-head">
+            <span>Clinical Outcome Summary</span>
+            <span>The Lancet &bull; 26 Minggu</span>
+          </div>
+          <div class="kpi-dark-grid">
+            <div class="kpi-dark-item">
+              <span class="kpi-dark-val">5 / 6</span>
+              <span class="kpi-dark-lbl">Anak pulih pendengaran &amp; bicara</span>
+            </div>
+            <div class="kpi-dark-item">
+              <span class="kpi-dark-val">38–55 dB</span>
+              <span class="kpi-dark-lbl">Ambang ABR minggu ke-26 (awal &gt;95 dB)</span>
+            </div>
+            <div class="kpi-dark-item">
+              <span class="kpi-dark-val">Dual-AAV1</span>
+              <span class="kpi-dark-lbl">2 vektor membawa gen <em>OTOF</em> (~6 kb)</span>
+            </div>
+            <div class="kpi-dark-item">
+              <span class="kpi-dark-val">0 SAE</span>
+              <span class="kpi-dark-lbl">Nol efek samping serius &amp; DLT</span>
+            </div>
+          </div>
+        </div>
+        <div class="dark-foot">
+          Mekanisme Kunci: Dua potongan gen <strong>hOTOF</strong> bergabung kembali di dalam sel rambut dalam koklea, memulihkan protein <strong>otoferlin</strong> agar sinapsis mampu melepaskan sinyal suara ke saraf auditori.
+        </div>
+      </aside>
+    </section>
+
+    <section class="section-card" id="latar">
+      <div class="sec-kicker">Bagian 01 &bull; Desain Studi &amp; Data Medis</div>
+      <h2>Latar Belakang &amp; Metode Uji Klinis <em>AAV1-hOTOF</em></h2>
+      <div class="bento-grid">
+        <div class="bento-box span-2">
+          <h3>Masalah Klinis: Mengapa Mutasi <em>OTOF</em> Memutus Sinyal Suara?</h3>
+          <p style="color:var(--muted);">Pada ketulian resesif autosomal tipe 9 (DFNB9), struktur koklea dan sel rambut dalam sebenarnya utuh, tetapi mutasi gen <em>OTOF</em> menghilangkan protein <strong>otoferlin</strong>. Tanpa otoferlin, vesikel neurotransmiter gagal dilepaskan di sinapsis sehingga getaran suara tidak pernah diteruskan ke saraf pendengaran dan otak.</p>
+        </div>
+        <div class="bento-box">
+          <h3>Kohort Pasien (n = 6)</h3>
+          <ul>
+            <li>Anak usia <strong>1–6 tahun</strong> dengan tuli berat–sangat berat (&gt;95 dB).</li>
+            <li>Dosis: 1 anak <strong>9&times;10<sup>11</sup> vg</strong> &amp; 5 anak <strong>1,5&times;10<sup>12</sup> vg</strong>.</li>
+          </ul>
+        </div>
+        <div class="bento-box">
+          <h3>Solusi Vektor Dual-AAV1</h3>
+          <p style="color:var(--muted);">Karena ukuran gen <em>OTOF</em> (~6 kb) melebihi kapasitas satu AAV (~4,7 kb), gen dibagi ke dua vektor (<strong>AAV1-5&prime;</strong> dan <strong>AAV1-3&prime;</strong>) yang disuntikkan bersama lewat tingkap bundar koklea.</p>
+        </div>
+        <div class="bento-box span-2">
+          <h3>Profil Keamanan 26 Minggu</h3>
+          <ul>
+            <li>Nol toksisitas pembatas dosis (DLT) dan nol kejadian buruk serius (SAE).</li>
+            <li>Dari 48 kejadian buruk yang tercatat, <strong>96% (46/48)</strong> berderajat ringan–sedang (derajat 1–2) dan <strong>4% (2/48)</strong> derajat 3 (penurunan sementara neutrofil pada satu pasien).</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="simulasi">
+      <div class="sec-kicker">Bagian 02 &bull; Simulasi Sinapsis Sel Rambut Koklea</div>
+      <h2>Simulator Perakitan Dual-AAV1 <em>hOTOF</em> &amp; Transmisi Sinyal Suara</h2>
+      <p style="font-size:0.9rem; color:var(--muted); margin-bottom:1rem;">Bandingkan sel rambut koklea <strong>DFNB9 (Tanpa Terapi)</strong> dengan <strong>Pascaterapi Dual-AAV1 <em>hOTOF</em></strong>, lalu geser intensitas suara (20–100 dB) untuk menguji apakah vesikel neurotransmiter dilepaskan dan saraf auditori menembakkan sinyal ke otak.</p>
+
+      <div class="sim-layout">
+        <div class="canvas-shell">
+          <div class="canvas-head">
+            <span id="sim-header-label">LIVE VIEW: PASCATERAPI DUAL-AAV1 hOTOF (OTOFERLIN PULIH)</span>
+            <span id="sim-status-tag">SINYAL SUARA TERDETEKSI</span>
+          </div>
+          <canvas id="otofCanvas" width="600" height="340"></canvas>
+        </div>
+
+        <div class="control-panel">
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--slate-dark); text-transform:uppercase; margin-bottom:0.45rem;">Kondisi Sel Rambut Koklea</div>
+            <div class="mode-pills">
+              <button class="mode-btn" type="button" data-mode="dfnb9">DFNB9 (Sebelum Terapi)</button>
+              <button class="mode-btn active" type="button" data-mode="treated">Dual-AAV1 hOTOF (Mgg 26)</button>
+            </div>
+          </div>
+
+          <div class="slider-item">
+            <label for="dbSlider">
+              <span>Intensitas Suara Masuk</span>
+              <span id="dbVal">60 dB (Percakapan Normal)</span>
+            </label>
+            <input type="range" id="dbSlider" min="20" max="100" step="5" value="60" />
+          </div>
+
+          <div class="metric-pair">
+            <div class="metric-card">
+              <span>Ambang Dengar (ABR)</span>
+              <strong id="outAbr">~45 dB</strong>
+            </div>
+            <div class="metric-card">
+              <span>Status Persepsi Suara</span>
+              <strong id="outHear">Terdengar Jelas</strong>
+            </div>
+          </div>
+
+          <div class="metric-card" style="background:#f0f9ff; border-color:#bae6fd;">
+            <span>Mekanisme Sinapsis</span>
+            <p id="clinNote" style="font-size:0.8rem; color:var(--slate-mid); margin-top:0.2rem;">Vektor AAV1-5&prime; dan AAV1-3&prime; bergabung membentuk gen hOTOF utuh. Protein otoferlin aktif memicu pelepasan vesikel glutamat saat suara 60 dB menggetarkan sel rambut.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="chart-box">
+        <h3>Perbaikan Ambang Pendengaran ABR (0,5–4,0 kHz) pada 5 Pasien yang Merespons (Lv et al., 2024)</h3>
+        <p class="chart-sub">Semakin rendah nilai desibel (dB), semakin peka pendengaran pasien. Sebelum terapi, seluruh pasien berada pada ambang &gt;95 dB (tuli berat–sangat berat).</p>
+        <div class="bar-row">
+          <strong>Baseline (Semua Pasien)</strong>
+          <div class="bar-track"><div class="bar-fill base" style="width:98%;"></div></div>
+          <strong>&gt;95 dB</strong>
+        </div>
+        <div class="bar-row">
+          <strong>Pasien 1 (9&times;10<sup>11</sup> vg)</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:45%;"></div></div>
+          <strong>45 dB</strong>
+        </div>
+        <div class="bar-row">
+          <strong>Pasien 2 (1,5&times;10<sup>12</sup> vg)</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:48%;"></div></div>
+          <strong>48 dB</strong>
+        </div>
+        <div class="bar-row">
+          <strong>Pasien 3 (1,5&times;10<sup>12</sup> vg)</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:38%;"></div></div>
+          <strong>38 dB</strong>
+        </div>
+        <div class="bar-row">
+          <strong>Pasien 4 (1,5&times;10<sup>12</sup> vg)</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:40%;"></div></div>
+          <strong>40 dB</strong>
+        </div>
+        <div class="bar-row" style="margin-bottom:0;">
+          <strong>Pasien 5 (1,5&times;10<sup>12</sup> vg)</strong>
+          <div class="bar-track"><div class="bar-fill" style="width:55%;"></div></div>
+          <strong>55 dB</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="kesimpulan">
+      <div class="sec-kicker">Bagian 03 &bull; Sintesis Klinis</div>
+      <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+      <div class="two-col">
+        <div class="sum-box">
+          <h3>Kesimpulan Penelitian</h3>
+          <p style="color:var(--muted);">Terapi gen <em>dual-AAV1-hOTOF</em> memulihkan fungsi pendengaran alami dan persepsi bicara pada 5 dari 6 anak penderita DFNB9 selama 26 minggu tanpa kejadian buruk serius, sekaligus memvalidasi sistem pengiriman dua vektor AAV untuk gen berukuran besar pada manusia.</p>
+        </div>
+        <div class="sum-box">
+          <h3>Manfaat Praktis</h3>
+          <ul>
+            <li><strong>Pemulihan Pendengaran Alami:</strong> Memulihkan transmisi sinapsis biologis di koklea tanpa bergantung pada perangkat elektronik implan koklea.</li>
+            <li><strong>Solusi Gen Berukuran Besar:</strong> Metode <em>dual-AAV</em> dapat diadaptasi untuk penyakit genetik lain dengan ukuran gen melampaui batas satu kapsid AAV.</li>
+            <li><strong>Intervensi Dini Balita:</strong> Membantu anak usia 1–6 tahun mengembangkan kemampuan bicara dan komunikasi pada masa tumbuh kembang kritis.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="kuis">
+      <div class="quiz-head">
+        <h2>Kuis Singkat Pemahaman</h2>
+        <div class="quiz-meta">
+          <span class="score-badge" id="quiz-score">Skor: 0 / 3</span>
+          <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer>
+      BioSci Brief &bull; Clinical Dashboard &bull; Sumber: Lv et al., The Lancet (2024)
+    </footer>
+  </main>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Simulasi Canvas: Perakitan Dual-AAV1 hOTOF di Sel Rambut Dalam -> Pelepasan Vesikel Otoferlin -> Saraf Auditori
+    const canvas = document.getElementById("otofCanvas");
+    const ctx = canvas.getContext("2d");
+    const modeBtns = document.querySelectorAll(".mode-btn");
+    const dbSlider = document.getElementById("dbSlider");
+    const dbVal = document.getElementById("dbVal");
+    const outAbr = document.getElementById("outAbr");
+    const outHear = document.getElementById("outHear");
+    const clinNote = document.getElementById("clinNote");
+    const simHeaderLabel = document.getElementById("sim-header-label");
+    const simStatusTag = document.getElementById("sim-status-tag");
+
+    let curMode = "treated"; // "treated" atau "dfnb9"
+    let tick = 0;
+
+    // 12 vesikel glutamat di dekat zona sinapsis sel rambut dalam
+    const vesicles = [];
+    for (let i = 0; i < 12; i++) {
+      vesicles.push({
+        t: i / 12,
+        yOff: (i % 4 - 1.5) * 18
+      });
+    }
+
+    // Pulsa listrik (potensial aksi) pada saraf auditori di kanan
+    const nervePulses = [];
+
+    function getSoundLabel(db) {
+      if (db <= 30) return db + " dB (Bisikan Pelan)";
+      if (db <= 50) return db + " dB (Suara Tenang)";
+      if (db <= 70) return db + " dB (Percakapan Normal)";
+      if (db <= 85) return db + " dB (Lalu Lintas Ramai)";
+      return db + " dB (Sangat Keras)";
+    }
+
+    function updateClinicalUI() {
+      const db = Number(dbSlider.value);
+      dbVal.textContent = getSoundLabel(db);
+
+      const threshold = curMode === "treated" ? 45 : 98;
+      const audible = db >= threshold;
+
+      if (curMode === "treated") {
+        simHeaderLabel.textContent = "LIVE VIEW: PASCATERAPI DUAL-AAV1 hOTOF (OTOFERLIN PULIH)";
+        outAbr.textContent = "~45 dB (38–55 dB)";
+        if (audible) {
+          simStatusTag.textContent = "SINYAL SUARA TERDETEKSI";
+          simStatusTag.style.color = "#4ade80";
+          outHear.textContent = "Terdengar Jelas";
+          clinNote.textContent = "Dual-AAV1 memulihkan protein otoferlin di sel rambut dalam. Suara " + db + " dB (di atas ambang ~45 dB) memicu pelepasan vesikel glutamat dan sinyal saraf auditori.";
+        } else {
+          simStatusTag.textContent = "DI BAWAH AMBANG DENGAR";
+          simStatusTag.style.color = "#fbbf24";
+          outHear.textContent = "Terlalu Pelan";
+          clinNote.textContent = "Protein otoferlin sudah aktif, namun suara " + db + " dB masih berada di bawah rata-rata ambang pendengaran pascaterapi (~45 dB).";
+        }
+      } else {
+        simHeaderLabel.textContent = "LIVE VIEW: DFNB9 TANPA TERAPI (DEFISIENSI OTOFERLIN)";
+        outAbr.textContent = ">95 dB (Tuli Berat)";
+        simStatusTag.textContent = "SINAPSIS TERPUTUS";
+        simStatusTag.style.color = "#f87171";
+        outHear.textContent = "Tidak Terdengar";
+        clinNote.textContent = "Tanpa protein otoferlin, vesikel glutamat menumpuk di dalam sel rambut dan gagal dilepaskan ke celah sinapsis meski gelombang suara " + db + " dB masuk ke koklea.";
+      }
+    }
+
+    modeBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        modeBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        curMode = btn.dataset.mode;
+        updateClinicalUI();
+      });
+    });
+
+    dbSlider.addEventListener("input", updateClinicalUI);
+
+    function drawOtofSim() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const db = Number(dbSlider.value);
+      const isTreated = curMode === "treated";
+      const threshold = isTreated ? 45 : 98;
+      const audible = db >= threshold;
+      tick += 0.05;
+
+      ctx.fillStyle = "#0b1220";
+      ctx.fillRect(0, 0, w, h);
+
+      // 1. Gelombang Suara Masuk dari Sisi Kiri (x: 20..126)
+      const ampWave = 6 + ((db - 20) / 80) * 26;
+      ctx.strokeStyle = "#38bdf8";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      for (let wx = 20; wx <= 122; wx += 3) {
+        const wy = 148 + Math.sin(wx * 0.14 - tick * 3) * ampWave;
+        if (wx === 20) ctx.moveTo(wx, wy);
+        else ctx.lineTo(wx, wy);
+      }
+      ctx.stroke();
+
+      ctx.fillStyle = "#7dd3fc";
+      ctx.font = "bold 10px -apple-system, sans-serif";
+      ctx.fillText("SUARA " + db + " dB", 24, 96);
+
+      // 2. Sel Rambut Dalam Koklea (Inner Hair Cell, x: 138..352)
+      ctx.fillStyle = "#15233c";
+      ctx.strokeStyle = isTreated ? "#2dd4bf" : "#64748b";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.roundRect(138, 56, 212, 188, 22);
+      ctx.fill();
+      ctx.stroke();
+
+      // Stereosilia (rambut halus di sisi kiri sel yang bergetar mengikuti gelombang suara)
+      const tilt = Math.sin(tick * 3) * (ampWave * 0.25);
+      ctx.strokeStyle = "#93c5fd";
+      ctx.lineWidth = 3;
+      for (let s = 0; s < 5; s++) {
+        const sy = 104 + s * 22;
+        ctx.beginPath();
+        ctx.moveTo(138, sy);
+        ctx.lineTo(124 + tilt * 0.3, sy - 6 + tilt * 0.4);
+        ctx.stroke();
+      }
+
+      // Diagram Perakitan Dual-AAV1 hOTOF di bagian atas dalam sel
+      ctx.fillStyle = "#0f172a";
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1.2;
+      ctx.fillRect(154, 72, 180, 56);
+      ctx.strokeRect(154, 72, 180, 56);
+
+      if (isTreated) {
+        // Dua potongan vektor AAV1-5' (biru) dan AAV1-3' (teal) tersambung utuh
+        ctx.fillStyle = "#0284c7";
+        ctx.fillRect(166, 92, 68, 16);
+        ctx.fillStyle = "#0d9488";
+        ctx.fillRect(236, 92, 68, 16);
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "bold 8.5px -apple-system, sans-serif";
+        ctx.fillText("AAV1-5'", 180, 103);
+        ctx.fillText("AAV1-3'", 250, 103);
+        ctx.fillStyle = "#5eead4";
+        ctx.font = "bold 9px -apple-system, sans-serif";
+        ctx.fillText("Gen hOTOF Utuh -> Otoferlin (+)", 166, 85);
+      } else {
+        ctx.fillStyle = "#7f1d1d";
+        ctx.fillRect(166, 92, 138, 16);
+        ctx.fillStyle = "#fecaca";
+        ctx.font = "bold 8.5px -apple-system, sans-serif";
+        ctx.fillText("MUTASI OTOF (OTOFERLIN = 0)", 172, 103);
+        ctx.fillStyle = "#fca5a5";
+        ctx.font = "bold 9px -apple-system, sans-serif";
+        ctx.fillText("Tanpa Terapi Gen", 166, 85);
+      }
+
+      // 3. Zona Sinapsis & Pelepasan Vesikel Glutamat (x: 315..405)
+      vesicles.forEach(function (v, idx) {
+        if (isTreated && audible) {
+          v.t += 0.015 + ((db - 40) / 100) * 0.014;
+          if (v.t > 1) v.t = 0;
+          const vx = 304 + v.t * 98;
+          const vy = 180 + v.yOff + Math.sin(tick * 2 + idx) * 3;
+          ctx.fillStyle = "#2dd4bf";
+          ctx.beginPath();
+          ctx.arc(vx, vy, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          // Vesikel tertahan di dalam sel rambut (tidak bisa fusi tanpa otoferlin atau suara terlalu pelan)
+          const vx = 296 + (idx % 3) * 14;
+          const vy = 180 + v.yOff + Math.sin(tick + idx) * 1.5;
+          ctx.fillStyle = isTreated ? "#64748b" : "#f87171";
+          ctx.beginPath();
+          ctx.arc(vx, vy, 4.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // 4. Serabut Saraf Auditori (Auditory Nerve, x: 406..576)
+      ctx.fillStyle = "#16243d";
+      ctx.strokeStyle = audible ? "#4ade80" : "#475569";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath();
+      ctx.roundRect(406, 134, 174, 86, 18);
+      ctx.fill();
+      ctx.stroke();
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 10px -apple-system, sans-serif";
+      ctx.fillText("SARAF AUDITORI -> OTAK", 422, 154);
+
+      // Osiloskop pulsa saraf di dalam serabut saraf auditori
+      const midNerveY = 192;
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.35)";
+      ctx.lineWidth = 1.2;
+      ctx.beginPath();
+      ctx.moveTo(418, midNerveY);
+      ctx.lineTo(568, midNerveY);
+      ctx.stroke();
+
+      if (audible && Math.random() < 0.14 + ((db - 45) / 100) * 0.25) {
+        nervePulses.push({ x: 422 });
+      }
+      for (let p = nervePulses.length - 1; p >= 0; p--) {
+        nervePulses[p].x += 3.2;
+        if (nervePulses[p].x > 566) {
+          nervePulses.splice(p, 1);
+        }
+      }
+
+      ctx.strokeStyle = "#4ade80";
+      ctx.lineWidth = 2;
+      nervePulses.forEach(function (np) {
+        ctx.beginPath();
+        ctx.moveTo(np.x - 4, midNerveY);
+        ctx.lineTo(np.x, midNerveY - 22);
+        ctx.lineTo(np.x + 3, midNerveY + 8);
+        ctx.lineTo(np.x + 6, midNerveY);
+        ctx.stroke();
+      });
+
+      // Label judul & footer keterangan
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "bold 11.5px -apple-system, sans-serif";
+      ctx.fillText("SEL RAMBUT DALAM KOKLEA — SINAPSIS OTOFERLIN & SARAF PENDENGARAN", 20, 28);
+
+      ctx.fillStyle = audible ? "#86efac" : "#fca5a5";
+      ctx.font = "bold 11px -apple-system, sans-serif";
+      ctx.fillText(
+        audible
+          ? "STATUS: VESIKEL GLUTAMAT DILEPASKAN -> POTENSIAL AKSI MENUJU OTAK AKTIF"
+          : isTreated
+          ? "STATUS: SUARA DI BAWAH AMBANG ~45 dB -> NAIKKAN SLIDER DESIBEL"
+          : "STATUS: TANPA OTOFERLIN -> VESIKEL GAGAL DILEPASKAN (SINAPSIS BISU)",
+        20,
+        292
+      );
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "10px -apple-system, sans-serif";
+      ctx.fillText("Data Uji Lv et al. (2024): 5 dari 6 anak memulihkan ambang ABR ke 38–55 dB pada minggu ke-26", 20, 316);
+
+      requestAnimationFrame(drawOtofSim);
+    }
+
+    updateClinicalUI();
+    drawOtofSim();
+
+    // 3. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Mengapa peneliti dalam studi Lv et al. (2024) menggunakan sistem dua vektor virus (dual-AAV1) untuk mengantarkan gen OTOF ke koklea?",
+        options: [
+          "Karena ukuran gen OTOF (~6 kb) melebihi kapasitas angkut satu vektor AAV standar (~4,7 kb), sehingga gen dibagi ke dua vektor yang bergabung kembali di dalam sel",
+          "Karena satu vektor AAV hanya mampu menginfeksi sel kulit dan tidak bisa masuk ke telinga",
+          "Karena pasien DFNB9 memerlukan dua gen yang sama sekali tidak berkaitan"
+        ],
+        correct: 0,
+        okExp: "Benar. Ukuran gen OTOF (~6 kb) terlalu besar bagi satu kapsid AAV (~4,7 kb), sehingga sistem dual-AAV1 digunakan agar kedua fragmen bergabung membentuk gen utuh di sel rambut dalam.",
+        errExp: "Kurang tepat. Sistem dual-AAV1 diperlukan karena panjang gen OTOF (~6 kb) melampaui kapasitas kemasan satu vektor AAV standar (~4,7 kb)."
+      },
+      {
+        q: "2. Apa fungsi utama protein otoferlin yang dipulihkan oleh terapi gen AAV1-hOTOF pada sel rambut dalam koklea?",
+        options: [
+          "Memicu pelepasan vesikel neurotransmiter di sinapsis agar sinyal suara diteruskan ke saraf pendengaran",
+          "Mengeraskan tulang gendang telinga agar tidak bergetar",
+          "Menghasilkan cairan pelumas di liang telinga luar"
+        ],
+        correct: 0,
+        okExp: "Benar. Otoferlin adalah sensor kalsium sinapsis yang diperlukan sel rambut dalam koklea untuk melepaskan vesikel neurotransmiter ke saraf auditori.",
+        errExp: "Kurang tepat. Protein otoferlin bertugas memediasi pelepasan vesikel neurotransmiter di sinapsis sel rambut dalam menuju saraf pendengaran."
+      },
+      {
+        q: "3. Bagaimana hasil pemulihan klinis setelah 26 minggu pemantauan pada 6 anak penderita DFNB9 dalam uji klinis tersebut?",
+        options: [
+          "Hanya 1 dari 6 anak yang merespons dengan perbaikan kecil",
+          "5 dari 6 anak mengalami pemulihan pendengaran nyata (ambang ABR membaik dari >95 dB menjadi 38–55 dB) serta pemulihan persepsi bicara tanpa efek samping serius",
+          "Tidak ada perubahan ambang pendengaran pada seluruh peserta"
+        ],
+        correct: 1,
+        okExp: "Benar. Sebanyak 5 dari 6 anak pulih pendengarannya ke kisaran 38–55 dB dan mulai memulihkan persepsi bicara tanpa kejadian buruk serius.",
+        errExp: "Kurang tepat. Uji klinis mencatat pemulihan pendengaran nyata pada 5 dari 6 anak (ambang ABR turun dari >95 dB menjadi 38–55 dB) tanpa efek samping serius."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-title";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
