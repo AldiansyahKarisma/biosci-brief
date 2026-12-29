@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lolamicin: Antibiotik Selektif Gram-Negatif yang Melindungi Mikrobioma Usus (Nature, 2024)</title>
+  <meta name="description" content="Penelitian Muñoz et al. (2024) di Nature mengembangkan lolamicin, antibiotik penghambat kompleks LolCDE yang membasmi lebih dari 130 isolat patogen MDR tanpa merusak mikrobioma usus." />
+  <meta name="category" content="Mikrobiologi" />
+  <meta name="date" content="2026-12-28" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-panel: #0e1628;
+      --bg-card: #131f38;
+      --border: rgba(148, 163, 184, 0.2);
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --cyan: #22d3ee;
+      --violet: #a78bfa;
+      --neon: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 10%, rgba(34, 211, 238, 0.08), transparent 36%),
+        radial-gradient(circle at 86% 20%, rgba(167, 139, 250, 0.08), transparent 38%);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      background: rgba(7, 11, 20, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 0.78rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .back-link:hover { color: var(--neon); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.83rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .wrap {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 0;
+    }
+
+    /* Hero Dark Microscope Lab */
+    .hero {
+      background: var(--bg-panel);
+      border: 1px solid rgba(34, 211, 238, 0.28);
+      border-radius: var(--radius);
+      padding: 1.9rem;
+      margin-bottom: 1.6rem;
+      box-shadow: 0 0 36px rgba(34, 211, 238, 0.06);
+    }
+
+    .lab-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--neon);
+      background: rgba(52, 211, 153, 0.1);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      padding: 0.28rem 0.75rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.58rem, 3.4vw, 2.28rem);
+      line-height: 1.22;
+      color: #f8fafc;
+      margin-bottom: 0.8rem;
+    }
+
+    .hero-lead {
+      color: var(--muted);
+      font-size: 0.97rem;
+      max-width: 810px;
+      margin-bottom: 1.25rem;
+    }
+
+    .citation-box {
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--violet);
+      border-radius: 0 12px 12px 0;
+      padding: 0.95rem 1.1rem;
+      margin-bottom: 1.35rem;
+      font-size: 0.83rem;
+      color: #cbd5e1;
+    }
+
+    .citation-box p { margin-bottom: 0.65rem; }
+
+    .btn-copy {
+      background: rgba(34, 211, 238, 0.14);
+      color: var(--cyan);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      padding: 0.42rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: rgba(34, 211, 238, 0.25); }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0.8rem;
+    }
+
+    @media (max-width: 760px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .hero { padding: 1.35rem; }
+    }
+
+    .kpi-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem 0.95rem;
+    }
+
+    .kpi-val {
+      display: block;
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--cyan);
+      line-height: 1.2;
+      margin-bottom: 0.2rem;
+    }
+
+    .kpi-card:nth-child(2) .kpi-val { color: var(--violet); }
+    .kpi-card:nth-child(3) .kpi-val { color: var(--neon); }
+    .kpi-card:nth-child(4) .kpi-val { color: var(--warn); }
+
+    .kpi-label {
+      font-size: 0.77rem;
+      color: var(--muted);
+    }
+
+    /* Section Panels */
+    .panel {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .sec-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--violet);
+      margin-bottom: 0.25rem;
+    }
+
+    .panel h2 {
+      font-size: 1.42rem;
+      color: #f8fafc;
+      margin-bottom: 1rem;
+      padding-bottom: 0.55rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .method-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 1.3rem;
+    }
+
+    @media (max-width: 760px) {
+      .method-grid { grid-template-columns: 1fr; }
+    }
+
+    .method-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem;
+      font-size: 0.9rem;
+    }
+
+    .method-card h3 {
+      font-size: 1rem;
+      color: var(--cyan);
+      margin-bottom: 0.55rem;
+    }
+
+    .method-card ul {
+      padding-left: 1.15rem;
+      color: #cbd5e1;
+    }
+
+    .method-card li + li { margin-top: 0.45rem; }
+
+    /* Interactive Microscope & Petri Dish Lab */
+    .lab-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.35rem;
+      align-items: start;
+    }
+
+    @media (max-width: 820px) {
+      .lab-grid { grid-template-columns: 1fr; }
+    }
+
+    .scope-frame {
+      background: #04070e;
+      border: 1.5px solid rgba(34, 211, 238, 0.35);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: inset 0 0 28px rgba(34, 211, 238, 0.08);
+    }
+
+    .scope-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.55rem 0.9rem;
+      background: rgba(19, 31, 56, 0.85);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.76rem;
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    canvas#lolCanvas {
+      width: 100%;
+      height: 335px;
+      display: block;
+    }
+
+    .petri-console {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.15rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .drug-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.45rem;
+    }
+
+    .drug-btn {
+      background: rgba(7, 11, 20, 0.75);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.52rem 0.3rem;
+      font-size: 0.77rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .drug-btn.active {
+      background: rgba(34, 211, 238, 0.16);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .slider-block label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #cbd5e1;
+      margin-bottom: 0.35rem;
+    }
+
+    .slider-block input[type="range"] {
+      width: 100%;
+      accent-color: var(--neon);
+      cursor: pointer;
+    }
+
+    .petri-wrap {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 0.85rem;
+    }
+
+    canvas#petriCanvas {
+      width: 126px;
+      height: 126px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 2px solid rgba(52, 211, 153, 0.5);
+      background: #050c12;
+      box-shadow: 0 0 16px rgba(52, 211, 153, 0.14);
+    }
+
+    .petri-stats {
+      font-size: 0.8rem;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 0.32rem;
+    }
+
+    .petri-stats strong {
+      color: var(--neon);
+      font-size: 0.94rem;
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.35rem;
+      font-size: 0.86rem;
+    }
+
+    .compare-table th, .compare-table td {
+      text-align: left;
+      padding: 0.65rem 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .compare-table th {
+      background: var(--bg-card);
+      color: var(--cyan);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Practical */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 720px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .info-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .info-box h3 {
+      color: var(--neon);
+      font-size: 1.02rem;
+      margin-bottom: 0.55rem;
+    }
+
+    .info-box ul {
+      padding-left: 1.15rem;
+      color: #cbd5e1;
+    }
+
+    .info-box li + li { margin-top: 0.45rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .quiz-head h2 { border: none; margin: 0; padding: 0; }
+    .quiz-meta { display: flex; align-items: center; gap: 0.6rem; }
+
+    .score-pill {
+      background: rgba(52, 211, 153, 0.14);
+      color: var(--neon);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.32rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--cyan); color: var(--cyan); }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .q-text {
+      font-weight: 700;
+      font-size: 0.94rem;
+      color: #f8fafc;
+      margin-bottom: 0.7rem;
+    }
+
+    .q-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.48rem;
+    }
+
+    .q-opt {
+      text-align: left;
+      background: rgba(7, 11, 20, 0.7);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 0.68rem 0.9rem;
+      font-size: 0.88rem;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--cyan); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: rgba(16, 185, 129, 0.18); border-color: #34d399; color: #a7f3d0; font-weight: 700; }
+    .q-opt.wrong { background: rgba(248, 113, 113, 0.16); border-color: #f87171; color: #fecaca; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    .q-exp.is-correct { background: rgba(16, 185, 129, 0.14); color: #a7f3d0; border-left: 3px solid #34d399; }
+    .q-exp.is-wrong { background: rgba(248, 113, 113, 0.14); color: #fecaca; border-left: 3px solid #f87171; }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <div class="nav-links">
+        <a href="#latar">Latar &amp; Metode</a>
+        <a href="#simulasi">Lab Mikroskop</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="hero">
+      <div class="lab-badge">Dark Microscope Lab &bull; Mikrobiologi &amp; Antibiotik Selektif</div>
+      <h1>Lolamicin: Antibiotik Penghambat LolCDE yang Membasmi Patogen Kebal Obat Tanpa Merusak Mikrobioma Usus</h1>
+      <p class="hero-lead">Penargetan selektif pada kompleks pengangkut lipoprotein LolCDE membunuh lebih dari 130 isolat klinis bakteri Gram-negatif kebal obat, menyelamatkan 100% mencit sepsis, dan mencegah infeksi sekunder <em>Clostridioides difficile</em>.</p>
+
+      <div class="citation-box">
+        <p id="citation-text">Muñoz, K.A., Ulrich, R.J., Vasan, A.K., Sinclair, M., Wen, P.-C., Holmes, J.R., Lee, H.Y., Hung, C.-C., Fields, C.J., Tajkhorshid, E., Lau, G.W. &amp; Hergenrother, P.J. (2024) 'A Gram-negative-selective antibiotic that spares the gut microbiome', Nature, 630(8016), pp. 429–436. https://doi.org/10.1038/s41586-024-07502-0</p>
+        <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span class="kpi-val">&gt;130</span>
+          <span class="kpi-label">Isolat klinis MDR dibasmi</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">LolCDE</span>
+          <span class="kpi-label">Target sistem transpor lipoprotein</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">100% &amp; 70%</span>
+          <span class="kpi-label">Kesintasan mencit sepsis &amp; pneumonia</span>
+        </div>
+        <div class="kpi-card">
+          <span class="kpi-val">0 Infeksi</span>
+          <span class="kpi-label">Mencegah kolonisasi <em>C. difficile</em></span>
+        </div>
+      </div>
+    </header>
+
+    <section class="panel" id="latar">
+      <div class="sec-tag">Bagian 01 &bull; Latar Belakang &amp; Desain Riset</div>
+      <h2>Mengapa Antibiotik Spektrum Luas Memicu Infeksi Sekunder di Usus?</h2>
+      <div class="method-grid">
+        <div class="method-card">
+          <h3>Masalah Riset &amp; Subjek</h3>
+          <p style="color:#cbd5e1; margin-bottom:0.65rem;">Sebagian besar antibiotik klinis membasmi bakteri patogen sekaligus membunuh bakteri komensal menguntungkan di saluran cerna. Hilangnya mikrobioma pelindung ini membuka ruang bagi patogen oportunis <em>Clostridioides difficile</em> untuk berkembang biak dan memicu kolitis berat.</p>
+          <p style="color:#cbd5e1;">Tim University of Illinois Urbana-Champaign merancang <strong>lolamicin</strong> untuk membidik bakteri Gram-negatif patogen MDR (<em>E. coli</em>, <em>K. pneumoniae</em>, <em>E. cloacae</em>) secara selektif tanpa merusak populasi bakteri baik usus.</p>
+        </div>
+        <div class="method-card">
+          <h3>Metode Penelitian</h3>
+          <ul>
+            <li><strong>Desain &amp; Dinamika Molekuler:</strong> Optimasi struktur penghambat LolCDE untuk memaksimalkan akumulasi di sel Gram-negatif patogen dan memetakan kantong ikatannya.</li>
+            <li><strong>Uji Isolat Klinis &amp; Hewan Model:</strong> Evaluasi pada &gt;130 isolat MDR serta uji terapi oral pada mencit model sepsis dan pneumonia akut.</li>
+            <li><strong>Metagenomik 16S rRNA:</strong> Membandingkan keragaman mikrobioma usus dan kerentanan terhadap <em>C. difficile</em> setelah pemberian lolamicin, amoksisilin, atau klindamisin.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="simulasi">
+      <div class="sec-tag">Bagian 02 &bull; Panel Eksperimen Fluoresen</div>
+      <h2>Simulasi Blokade Kompleks LolCDE &amp; Cawan Ekosistem Mikrobioma Usus</h2>
+
+      <div class="lab-grid">
+        <div class="scope-frame">
+          <div class="scope-bar">
+            <span id="scope-title">FLUORESCENCE VIEW: LOLAMICIN PADA PATOGEN VS KOMENSAL</span>
+            <span id="scope-status">PATOGEN MATI &bull; KOMENSAL AMAN</span>
+          </div>
+          <canvas id="lolCanvas" width="600" height="335"></canvas>
+        </div>
+
+        <div class="petri-console">
+          <div>
+            <div style="font-size:0.78rem; font-weight:700; color:var(--cyan); text-transform:uppercase; margin-bottom:0.45rem;">Pilih Antibiotik Uji</div>
+            <div class="drug-group">
+              <button class="drug-btn active" type="button" data-drug="lola">Lolamicin</button>
+              <button class="drug-btn" type="button" data-drug="amox">Amoksisilin</button>
+              <button class="drug-btn" type="button" data-drug="clinda">Klindamisin</button>
+            </div>
+          </div>
+
+          <div class="slider-block">
+            <label for="daySlider">
+              <span>Hari Paparan Terapi</span>
+              <span id="dayVal">Hari ke-5</span>
+            </label>
+            <input type="range" id="daySlider" min="0" max="10" step="1" value="5" />
+          </div>
+
+          <div class="petri-wrap">
+            <canvas id="petriCanvas" width="126" height="126"></canvas>
+            <div class="petri-stats">
+              <div>Keragaman Mikrobioma: <strong id="outDiv">Terjaga (~95%)</strong></div>
+              <div>Risiko <em>C. difficile</em>: <strong id="outCdiff">Sangat Rendah</strong></div>
+              <div id="petriNote" style="font-size:0.75rem; line-height:1.4;">Lolamicin menyumbat LolCDE pada patogen MDR (merah) tanpa mengganggu bakteri komensal usus (hijau/ungu), sehingga <em>C. difficile</em> tidak dapat menginvasi.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Antibiotik</th>
+            <th>Efek pada Patogen Gram-Negatif MDR</th>
+            <th>Dampak pada Mikrobioma Usus</th>
+            <th>Risiko Infeksi Sekunder <em>C. difficile</em></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Lolamicin (Muñoz et al., 2024)</strong></td>
+            <td>Aktif kuat (&gt;130 isolat; 100% selamat di sepsis)</td>
+            <td>Minimal / keragaman tetap utuh</td>
+            <td><strong>Sangat rendah (tercegah)</strong></td>
+          </tr>
+          <tr>
+            <td>Amoksisilin (Spektrum Luas)</td>
+            <td>Banyak galur MDR sudah resisten</td>
+            <td>Mengurangi bakteri komensal secara drastis</td>
+            <td>Tinggi (kolonisasi <em>C. difficile</em>)</td>
+          </tr>
+          <tr>
+            <td>Klindamisin (Anti-Anaerob/Gram+)</td>
+            <td>Tidak aktif terhadap Gram-negatif MDR</td>
+            <td>Merusak berat mikrobioma komensal usus</td>
+            <td>Sangat tinggi (pemicu klasik <em>C. difficile</em>)</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="panel" id="kesimpulan">
+      <div class="sec-tag">Bagian 03 &bull; Sintesis &amp; Aplikasi</div>
+      <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+      <div class="two-col">
+        <div class="info-box">
+          <h3>Kesimpulan Riset</h3>
+          <p style="color:#cbd5e1;">Lolamicin membuktikan bahwa perbedaan urutan protein transpor lipoprotein LolCDE antara bakteri patogen dan bakteri komensal dapat dimanfaatkan untuk menciptakan antibiotik selektif Gram-negatif yang kuat melawan isolat MDR sekaligus menjaga keutuhan mikrobioma usus.</p>
+        </div>
+        <div class="info-box">
+          <h3>Manfaat Praktis</h3>
+          <ul>
+            <li><strong>Mencegah Komplikasi <em>C. difficile</em>:</strong> Mengurangi risiko infeksi usus sekunder pasca-terapi antibiotik di rumah sakit.</li>
+            <li><strong>Terapi Oral Praktis:</strong> Menunjukkan efektivitas tinggi secara oral pada model pneumonia dan sepsis akibat patogen kebal obat.</li>
+            <li><strong>Paradigma Baru Antibiotik:</strong> Mendorong desain obat antibakteri yang menghormati keseimbangan ekosistem mikroba tubuh manusia.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" id="kuis">
+      <div class="quiz-head">
+        <h2>Kuis Singkat Pemahaman</h2>
+        <div class="quiz-meta">
+          <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+          <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer>
+      BioSci Brief &bull; Dark Microscope Lab &bull; Sumber: Muñoz et al., Nature (2024)
+    </footer>
+  </main>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Simulasi Canvas: Blokade LolCDE pada Patogen vs Komensal + Cawan Ekosistem Usus & C. difficile
+    const lolCanvas = document.getElementById("lolCanvas");
+    const ctx = lolCanvas.getContext("2d");
+    const petriCanvas = document.getElementById("petriCanvas");
+    const pCtx = petriCanvas.getContext("2d");
+
+    const drugBtns = document.querySelectorAll(".drug-btn");
+    const daySlider = document.getElementById("daySlider");
+    const dayVal = document.getElementById("dayVal");
+    const scopeTitle = document.getElementById("scope-title");
+    const scopeStatus = document.getElementById("scope-status");
+    const outDiv = document.getElementById("outDiv");
+    const outCdiff = document.getElementById("outCdiff");
+    const petriNote = document.getElementById("petriNote");
+
+    let curDrug = "lola"; // lola, amox, clinda
+    let tick = 0;
+
+    // Partikel lipoprotein di sisi kiri (Patogen MDR) dan sisi kanan (Komensal Usus)
+    const liposL = [];
+    const liposR = [];
+    for (let i = 0; i < 12; i++) {
+      liposL.push({ t: i / 12, xOff: (Math.random() - 0.5) * 140 });
+      liposR.push({ t: i / 12, xOff: (Math.random() - 0.5) * 140 });
+    }
+
+    // 46 koloni mikrobioma usus pada cawan petri (hijau/ungu = komensal, merah = patogen MDR, kuning = C. difficile)
+    const gutCols = [];
+    for (let i = 0; i < 46; i++) {
+      const ang = (i * 2.39996) % (Math.PI * 2);
+      const rad = 10 + Math.sqrt(i / 46) * 44;
+      let kind = "commensal";
+      if (i % 6 === 0) kind = "pathogen";
+      else if (i % 9 === 0) kind = "cdiff";
+      gutCols.push({
+        x: 63 + Math.cos(ang) * rad,
+        y: 63 + Math.sin(ang) * rad,
+        r: 2.5 + (i % 3) * 0.6,
+        kind: kind,
+        id: i
+      });
+    }
+
+    function getState() {
+      const day = Number(daySlider.value); // 0..10
+      const prog = day / 10;
+      let pathKill = 0;
+      let commSurvival = 1;
+      let cdiffRisk = 0;
+
+      if (curDrug === "lola") {
+        pathKill = Math.min(1, prog * 1.8);
+        commSurvival = 0.96 - prog * 0.04;
+        cdiffRisk = 0.04;
+      } else if (curDrug === "amox") {
+        pathKill = Math.min(0.25, prog * 0.3); // galur MDR resisten
+        commSurvival = Math.max(0.22, 1 - prog * 0.85);
+        cdiffRisk = Math.min(0.85, prog * 0.95);
+      } else {
+        pathKill = 0.05; // tidak aktif terhadap Gram-negatif MDR
+        commSurvival = Math.max(0.12, 1 - prog * 0.95);
+        cdiffRisk = Math.min(0.95, prog * 1.1);
+      }
+      return { day: day, prog: prog, pathKill: pathKill, commSurvival: commSurvival, cdiffRisk: cdiffRisk };
+    }
+
+    function updateUI() {
+      const st = getState();
+      dayVal.textContent = st.day === 0 ? "Hari ke-0 (Baseline)" : "Hari ke-" + st.day;
+      outDiv.textContent = (st.commSurvival >= 0.85 ? "Terjaga" : st.commSurvival >= 0.5 ? "Menurun" : "Rusak") + " (~" + Math.round(st.commSurvival * 100) + "%)";
+
+      if (curDrug === "lola") {
+        scopeTitle.textContent = "FLUORESCENCE VIEW: LOLAMICIN (PENGHAMBAT LolCDE)";
+        if (st.day === 0) {
+          scopeStatus.textContent = "SEBELUM TERAPI (BASELINE)";
+          scopeStatus.style.color = "#94a3b8";
+          outCdiff.textContent = "Rendah";
+          petriNote.textContent = "Kondisi awal sebelum obat diberikan: patogen MDR hadir di samping bakteri komensal usus.";
+        } else {
+          scopeStatus.textContent = "PATOGEN MATI • KOMENSAL AMAN";
+          scopeStatus.style.color = "#34d399";
+          outCdiff.textContent = "Sangat Rendah";
+          petriNote.textContent = "Lolamicin memblokir LolCDE milik patogen MDR (kiri) sambil membiarkan komensal usus (kanan) tetap utuh, mencegah invasi C. difficile.";
+        }
+      } else if (curDrug === "amox") {
+        scopeTitle.textContent = "FLUORESCENCE VIEW: AMOKSISILIN (SPEKTRUM LUAS)";
+        scopeStatus.textContent = st.day >= 3 ? "MIKROBIOMA RUSAK • C. DIFFICILE NAIK" : "TERAPI DIMULAI";
+        scopeStatus.style.color = "#fbbf24";
+        outCdiff.textContent = st.day >= 3 ? "Tinggi (Kolonisasi)" : "Mulai Naik";
+        petriNote.textContent = "Amoksisilin gagal membasmi banyak patogen MDR, tetapi ikut membunuh bakteri komensal sehingga C. difficile (kuning) mulai mendominasi.";
+      } else {
+        scopeTitle.textContent = "FLUORESCENCE VIEW: KLINDAMISIN (PEMICU C. DIFFICILE)";
+        scopeStatus.textContent = st.day >= 2 ? "DISBIOSIS BERAT • C. DIFFICILE TINGGI" : "TERAPI DIMULAI";
+        scopeStatus.style.color = "#f87171";
+        outCdiff.textContent = st.day >= 2 ? "Sangat Tinggi" : "Meningkat";
+        petriNote.textContent = "Klindamisin tidak mempan terhadap Gram-negatif MDR dan menyapu bersih bakteri baik usus, memicu ledakan infeksi sekunder C. difficile.";
+      }
+      drawPetri(st);
+    }
+
+    function drawPetri(st) {
+      pCtx.clearRect(0, 0, 126, 126);
+      const grad = pCtx.createRadialGradient(63, 63, 6, 63, 63, 62);
+      grad.addColorStop(0, "#0b1a24");
+      grad.addColorStop(1, "#040910");
+      pCtx.fillStyle = grad;
+      pCtx.beginPath();
+      pCtx.arc(63, 63, 61, 0, Math.PI * 2);
+      pCtx.fill();
+
+      gutCols.forEach(function (c, idx) {
+        if (c.kind === "pathogen") {
+          // Patogen MDR (merah) hilang saat lolamicin bekerja
+          if (st.pathKill > 0.5 && curDrug === "lola") return;
+          pCtx.fillStyle = "#f87171";
+          pCtx.shadowColor = "#f87171";
+          pCtx.shadowBlur = 5;
+        } else if (c.kind === "cdiff") {
+          // C. difficile (kuning) hanya meledak saat komensal rusak
+          if (st.cdiffRisk < 0.25) return;
+          pCtx.fillStyle = "#fbbf24";
+          pCtx.shadowColor = "#fbbf24";
+          pCtx.shadowBlur = 6;
+        } else {
+          // Komensal usus (hijau/ungu) bertahan pada lolamicin, hilang pada amox/clinda
+          const keepThresh = (idx % 10) / 10;
+          if (keepThresh > st.commSurvival) {
+            // Tempat kosong diambil alih C. difficile jika risiko tinggi
+            if (st.cdiffRisk > 0.55 && idx % 3 === 0) {
+              pCtx.fillStyle = "#fbbf24";
+              pCtx.shadowColor = "#fbbf24";
+              pCtx.shadowBlur = 5;
+            } else {
+              return;
+            }
+          } else {
+            pCtx.fillStyle = idx % 2 === 0 ? "#34d399" : "#a78bfa";
+            pCtx.shadowBlur = 0;
+          }
+        }
+        pCtx.beginPath();
+        pCtx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        pCtx.fill();
+      });
+      pCtx.shadowBlur = 0;
+    }
+
+    function drawLolScope() {
+      const w = lolCanvas.width;
+      const h = lolCanvas.height;
+      const st = getState();
+      tick += 0.04;
+
+      ctx.fillStyle = "#050912";
+      ctx.fillRect(0, 0, w, h);
+
+      // Garis pemisah dua panel: Kiri (Patogen Gram-Negatif MDR) | Kanan (Komensal Usus)
+      const midX = w / 2;
+      ctx.strokeStyle = "rgba(148, 163, 184, 0.28)";
+      ctx.lineWidth = 1.4;
+      ctx.setLineDash([5, 4]);
+      ctx.beginPath();
+      ctx.moveTo(midX, 34);
+      ctx.lineTo(midX, h - 32);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      const patBlocked = curDrug === "lola" && st.day > 0;
+      const commDamaged = curDrug !== "lola" && st.day >= 2;
+
+      function drawCellPanel(x0, panelW, title, isBlocked, isDamaged, lipos, isPathogen) {
+        const cx = x0 + panelW / 2;
+        // Membran Luar (atas, y: 66..92)
+        ctx.fillStyle = isBlocked || isDamaged ? "rgba(248, 113, 113, 0.14)" : "rgba(52, 211, 153, 0.16)";
+        ctx.strokeStyle = isBlocked || isDamaged ? "#f87171" : "#34d399";
+        ctx.lineWidth = 2;
+        ctx.fillRect(x0 + 16, 66, panelW - 32, 24);
+        ctx.strokeRect(x0 + 16, 66, panelW - 32, 24);
+
+        // Membran Dalam (bawah, y: 210..236)
+        ctx.fillStyle = "rgba(167, 139, 250, 0.16)";
+        ctx.strokeStyle = "#a78bfa";
+        ctx.lineWidth = 2;
+        ctx.fillRect(x0 + 16, 210, panelW - 32, 24);
+        ctx.strokeRect(x0 + 16, 210, panelW - 32, 24);
+
+        // Kompleks LolCDE di membran dalam
+        ctx.fillStyle = isBlocked ? "rgba(248, 113, 113, 0.25)" : "rgba(34, 211, 238, 0.2)";
+        ctx.strokeStyle = isBlocked ? "#f87171" : "#22d3ee";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(cx - 38, 196, 76, 48, 10);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8fafc";
+        ctx.font = "bold 9px -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(isPathogen ? "LolCDE Patogen" : "LolCDE Komensal", cx, 224);
+        ctx.textAlign = "left";
+
+        // Molekul Lolamicin (cyan) hanya menempel kuat di LolCDE Patogen
+        if (curDrug === "lola" && st.day > 0) {
+          if (isPathogen) {
+            ctx.fillStyle = "rgba(34, 211, 238, 0.35)";
+            ctx.strokeStyle = "#22d3ee";
+            ctx.lineWidth = 2.6;
+            ctx.shadowColor = "#22d3ee";
+            ctx.shadowBlur = 10;
+            ctx.beginPath();
+            ctx.arc(cx, 198, 11 + Math.sin(tick * 2) * 1.2, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.stroke();
+            ctx.shadowBlur = 0;
+          } else {
+            // Di komensal, lolamicin tidak cocok bentuk kantong LolCDE-nya -> melayang lewat
+            const fx = x0 + 36 + ((tick * 22) % (panelW - 72));
+            ctx.strokeStyle = "rgba(34, 211, 238, 0.65)";
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.arc(fx, 148 + Math.sin(tick * 2) * 12, 7, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+        }
+
+        // Animasi transportasi lipoprotein (hijau saat normal, terjebak merah di bawah saat LolCDE diblokir)
+        lipos.forEach(function (lp, idx) {
+          if (!isBlocked && !isDamaged) {
+            lp.t += 0.008;
+            if (lp.t > 1) lp.t = 0;
+            const py = 266 - lp.t * 184;
+            const px = cx + Math.sin(tick + idx) * 26;
+            ctx.fillStyle = "#34d399";
+            ctx.beginPath();
+            ctx.arc(px, py, 4.2, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            const px = cx + lp.xOff * 0.55 + Math.sin(tick * 2 + idx) * 5;
+            const py = 258 + (idx % 3) * 8;
+            ctx.fillStyle = "#f87171";
+            ctx.beginPath();
+            ctx.arc(px, py, 4.5, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+
+        // Judul panel & status bawah
+        ctx.fillStyle = isPathogen ? "#fca5a5" : "#86efac";
+        ctx.font = "bold 10.5px -apple-system, sans-serif";
+        ctx.fillText(title, x0 + 18, 52);
+
+        ctx.fillStyle = isBlocked || isDamaged ? "#fca5a5" : "#86efac";
+        ctx.font = "bold 9.5px -apple-system, sans-serif";
+        ctx.fillText(
+          isBlocked
+            ? "LolCDE TERSUMBAT -> SEL PATOGEN MATI"
+            : isDamaged
+            ? "KOMENSAL IKUT MATI -> RISIKO C. DIFFICILE"
+            : "TRANSPOR LIPOPROTEIN LANCAR (SEL HIDUP)",
+          x0 + 18,
+          292
+        );
+      }
+
+      drawCellPanel(0, midX, "PATOGEN MDR (E. coli / K. pneumoniae)", patBlocked, false, liposL, true);
+      drawCellPanel(midX, midX, "BAKTERI KOMENSAL USUS (PELINDUNG)", false, commDamaged, liposR, false);
+
+      ctx.fillStyle = "#f8fafc";
+      ctx.font = "bold 11.5px -apple-system, sans-serif";
+      ctx.fillText("SELEKTIVITAS TARGET LolCDE: PATOGEN MDR VS MIKROBIOMA KOMENSAL", 18, 24);
+
+      ctx.font = "10px -apple-system, sans-serif";
+      ctx.fillStyle = "#22d3ee";
+      ctx.fillText("○ Molekul Lolamicin", 18, 318);
+      ctx.fillStyle = "#34d399";
+      ctx.fillText("● Lipoprotein Normal", 150, 318);
+      ctx.fillStyle = "#f87171";
+      ctx.fillText("● Lipoprotein Terjebak / Membran Rusak", 285, 318);
+
+      requestAnimationFrame(drawLolScope);
+    }
+
+    drugBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        drugBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        curDrug = btn.dataset.drug;
+        updateUI();
+      });
+    });
+
+    daySlider.addEventListener("input", updateUI);
+
+    updateUI();
+    drawLolScope();
+
+    // 3. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Kompleks protein apakah yang dihambat oleh lolamicin untuk mematikan bakteri Gram-negatif patogen kebal obat?",
+        options: [
+          "Kompleks pengangkut lipoprotein LolCDE",
+          "Enzim penyintesis klorofil fotosistem II",
+          "Reseptor hormon insulin pada sel manusia"
+        ],
+        correct: 0,
+        okExp: "Benar. Lolamicin secara selektif menghambat kompleks LolCDE yang bertugas memindahkan lipoprotein ke membran luar bakteri Gram-negatif.",
+        errExp: "Kurang tepat. Target molekuler lolamicin adalah sistem transpor lipoprotein LolCDE pada bakteri Gram-negatif."
+      },
+      {
+        q: "2. Mengapa lolamicin mampu melindungi bakteri komensal baik di usus meskipun efektif membasmi bakteri patogen MDR seperti E. coli dan K. pneumoniae?",
+        options: [
+          "Karena bakteri Gram-positif tidak memiliki LolCDE dan urutan protein LolCDE pada Gram-negatif komensal berbeda cukup jauh dari patogen target",
+          "Karena lolamicin hanya disuntikkan ke rambut dan tidak pernah mencapai usus",
+          "Karena bakteri komensal usus tidak memiliki membran sel"
+        ],
+        correct: 0,
+        okExp: "Benar. Perbedaan homolog protein LolCDE antara patogen target dan bakteri komensal (serta ketiadaan LolCDE pada Gram-positif) membuat lolamicin bekerja sangat selektif.",
+        errExp: "Kurang tepat. Selektivitas lolamicin berasal dari ketiadaan LolCDE pada bakteri Gram-positif dan rendahnya kemiripan urutan LolCDE pada bakteri komensal usus."
+      },
+      {
+        q: "3. Infeksi sekunder berbahaya apa yang berhasil dicegah pada mencit yang diberi lolamicin dibandingkan mencit yang diberi amoksisilin atau klindamisin?",
+        options: [
+          "Infeksi sekunder bakteri Clostridioides difficile",
+          "Infeksi virus flu burung H5N1",
+          "Infeksi jamur kulit amfibi"
+        ],
+        correct: 0,
+        okExp: "Benar. Karena lolamicin menjaga kelestarian mikrobioma pelindung usus, mencit terhindar dari kolonisasi sekunder Clostridioides difficile.",
+        errExp: "Kurang tepat. Pelestarian mikrobioma usus oleh lolamicin mencegah infeksi sekunder oleh bakteri Clostridioides difficile."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
