@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Peta Konektom Lengkap Otak Lalat Buah Dewasa: 139.255 Neuron (Nature, 2024)</title>
+  <meta name="description" content="Penelitian Dorkenwald et al. (2024) di Nature memetakan 139.255 neuron dan lebih dari 50 juta sinapsis kimia pada otak dewasa Drosophila melanogaster melalui Konsorsium FlyWire." />
+  <meta name="category" content="Zoologi" />
+  <meta name="date" content="2026-12-23" />
+  <style>
+    :root {
+      --bg: #f8f4ec;
+      --paper: #fffdf8;
+      --paper-warm: #efe7d6;
+      --ink: #221f1a;
+      --muted: #5b5346;
+      --forest: #244738;
+      --forest-soft: #e2eee7;
+      --terracotta: #b85027;
+      --terracotta-soft: #f9e8df;
+      --ochre: #c68627;
+      --line: #d7ccb8;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    h1, h2, h3, .editorial {
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+      letter-spacing: -0.015em;
+    }
+
+    .topbar {
+      background: var(--paper);
+      border-bottom: 1.5px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .back-link:hover { color: var(--terracotta); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.95rem;
+      font-size: 0.83rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--terracotta); }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 0;
+    }
+
+    /* Field Guide Editorial Masthead */
+    .masthead {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-top: 5px solid var(--forest);
+      border-radius: var(--radius);
+      padding: 1.95rem;
+      margin-bottom: 1.7rem;
+      box-shadow: 0 6px 22px rgba(34, 31, 26, 0.05);
+    }
+
+    .issue-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      font-weight: 700;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.7rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .masthead { padding: 1.35rem; }
+    }
+
+    .masthead h1 {
+      font-size: clamp(1.7rem, 3.5vw, 2.34rem);
+      line-height: 1.2;
+      color: var(--forest);
+      margin-bottom: 0.85rem;
+    }
+
+    .lead {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .citation-box {
+      background: var(--paper-warm);
+      border-left: 4px solid var(--terracotta);
+      padding: 0.9rem 1rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.83rem;
+      color: var(--ink);
+    }
+
+    .citation-box p { margin-bottom: 0.65rem; }
+
+    .btn-copy {
+      background: var(--forest);
+      color: #ffffff;
+      border: none;
+      padding: 0.44rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: #1a3529; }
+
+    .specimen-card {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .specimen-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .specimen-latin {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+
+    .stat-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .stat-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .stat-val {
+      font-family: Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .stat-desc {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .sec-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-card h2 {
+      font-size: 1.48rem;
+      color: var(--forest);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Asymmetric 2-Column Editorial Method Block */
+    .asym-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      gap: 1.45rem;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .asym-grid { grid-template-columns: 1fr; }
+    }
+
+    .method-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 0.75rem;
+    }
+
+    .method-list li {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--forest);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+
+    .field-note {
+      background: var(--forest-soft);
+      border: 1px solid #b8d2c3;
+      border-radius: 12px;
+      padding: 1.1rem;
+      font-size: 0.88rem;
+    }
+
+    .field-note h3 {
+      font-size: 1.04rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .field-note p + p { margin-top: 0.6rem; }
+
+    /* Interactive Part 1: Brain Anatomy Hotspots */
+    .anatomy-wrap {
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      gap: 1.3rem;
+      align-items: center;
+      margin-bottom: 1.7rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    @media (max-width: 760px) {
+      .anatomy-wrap { grid-template-columns: 1fr; }
+    }
+
+    .svg-stage {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 0.9rem;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hotspot-dot {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hotspot-dot:hover { transform: scale(1.18); }
+
+    .hotspot-info {
+      background: var(--paper-warm);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .hotspot-tag {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hotspot-info h3 {
+      font-size: 1.18rem;
+      color: var(--forest);
+      margin-bottom: 0.45rem;
+    }
+
+    .hotspot-info p {
+      font-size: 0.89rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hotspot-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .hs-btn {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hs-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    /* Interactive Part 2: Live Canvas Connectome Signal Simulator */
+    .sim-header { margin-bottom: 0.9rem; }
+    .sim-header h3 { font-size: 1.2rem; color: var(--forest); margin-bottom: 0.25rem; }
+    .sim-header p { font-size: 0.88rem; color: var(--muted); }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .canvas-box {
+      background: #14201a;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--forest);
+    }
+
+    canvas#connectomeCanvas {
+      width: 100%;
+      height: 330px;
+      display: block;
+    }
+
+    .sim-controls {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.88rem;
+    }
+
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.3rem;
+    }
+
+    .sim-controls input[type="range"] {
+      width: 100%;
+      accent-color: var(--terracotta);
+      cursor: pointer;
+    }
+
+    .btn-row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.4rem;
+    }
+
+    .choice-btn {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      padding: 0.48rem 0.3rem;
+      border-radius: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .choice-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    .sim-readout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .readout-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.52rem 0.65rem;
+    }
+
+    .readout-label {
+      font-size: 0.71rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .readout-num {
+      font-family: Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .compare-table th, .compare-table td {
+      text-align: left;
+      padding: 0.62rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compare-table th {
+      background: var(--paper-warm);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Benefits */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .benefit-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .benefit-box h3 {
+      font-size: 1.06rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .benefit-box ul { padding-left: 1.15rem; }
+    .benefit-box li + li { margin-top: 0.42rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quiz-head h2 { border: none; margin: 0; padding: 0; }
+    .quiz-meta { display: flex; align-items: center; gap: 0.6rem; }
+
+    .score-pill {
+      background: var(--forest-soft);
+      color: var(--forest);
+      border: 1.5px solid #9cc0ad;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--paper-warm);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      padding: 0.3rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+    .q-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .q-text { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.7rem; }
+    .q-opts { display: flex; flex-direction: column; gap: 0.45rem; }
+
+    .q-opt {
+      text-align: left;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 9px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--forest); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: #e3f4ea; border-color: #2f855a; color: #1c4d34; font-weight: 700; }
+    .q-opt.wrong { background: #fdeaea; border-color: #c53030; color: #742a2a; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    .q-exp.is-correct { background: #e3f4ea; color: #1c4d34; border-left: 3px solid #2f855a; }
+    .q-exp.is-wrong { background: #fdeaea; color: #742a2a; border-left: 3px solid #c53030; }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <div class="nav-links">
+        <a href="#latar">Latar &amp; Metode</a>
+        <a href="#interaktif">Anatomi &amp; Simulasi</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="masthead">
+      <div class="issue-line">
+        <span>Field Guide Editorial &bull; Zoologi / Entomologi &amp; Neurobiologi</span>
+        <span>Nature (2024)</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <h1>Peta Konektom Lengkap Otak Lalat Buah Dewasa: 139.255 Neuron dan Lebih dari 50 Juta Sinapsis</h1>
+          <p class="lead">Konsorsium FlyWire merekonstruksi seluruh diagram pengkabelan otak betina dewasa <em>Drosophila melanogaster</em> bervolume kurang dari 1 mm<sup>3</sup>, menghubungkan jalur indera hingga perintah gerak otot secara utuh.</p>
+          <div class="citation-box">
+            <p id="citation-text">Dorkenwald, S., Matsliah, A., Sterling, A.R., Schlegel, P., Yu, S.-c., McKellar, C.E., Lin, A., Costa, M., Eichler, K., Jefferis, G.S.X.E., Seung, H.S., Murthy, M. &amp; The FlyWire Consortium (2024) 'Neuronal wiring diagram of an adult brain', Nature, 634(8032), pp. 124–138. https://doi.org/10.1038/s41586-024-07558-y</p>
+            <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+          </div>
+        </div>
+
+        <aside class="specimen-card" aria-label="Ringkasan Data Spesimen">
+          <div class="specimen-label">Catatan Spesimen Utama</div>
+          <div class="specimen-latin">Drosophila melanogaster</div>
+          <div class="stat-list">
+            <div class="stat-item">
+              <span class="stat-val">139.255</span>
+              <span class="stat-desc">Total neuron otak dewasa</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">&gt;50 Juta</span>
+              <span class="stat-desc">Sinapsis kimia terpetakan</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">~150 m</span>
+              <span class="stat-desc">Total panjang kabel saraf</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">&lt;1 mm&sup3;</span>
+              <span class="stat-desc">Volume fisik otak lalat</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="section-card" id="latar">
+      <div class="sec-kicker">Bagian 01 &bull; Konteks Riset</div>
+      <h2>Latar Belakang &amp; Metode Penelitian</h2>
+      <div class="asym-grid">
+        <div>
+          <p>Sebelumnya, peta pengkabelan saraf utuh (<em>connectome</em>) baru tersedia untuk organisme sederhana seperti cacing <em>Caenorhabditis elegans</em> (302 neuron) dan larva lalat buah (3.016 neuron). Untuk memahami perilaku kompleks seperti terbang, menghindari predator, dan navigasi visual, peneliti memerlukan peta utuh otak hewan dewasa.</p>
+          <ul class="method-list">
+            <li><strong>Sampel &amp; Citra Mikroskop Elektron:</strong> Seluruh otak betina dewasa <em>Drosophila melanogaster</em> diiris tipis berseri dan dipotret menggunakan mikroskop elektron transmisi beresolusi nanometer.</li>
+            <li><strong>Kolaborasi AI &amp; Komunitas FlyWire:</strong> Algoritma pembelajaran mendalam melacak bentuk 3D neuron dan sinapsis, lalu diperiksa ulang secara manual oleh ratusan peneliti serta kontributor lintas laboratorium dunia.</li>
+            <li><strong>Analisis Sirkuit &amp; Akses Terbuka:</strong> Peta konektivitas dianalisis sebagai graf jejaring saraf (termasuk deteksi klaster penghubung <em>rich-club</em>) dan dibuka gratis melalui portal Codex.</li>
+          </ul>
+        </div>
+        <aside class="field-note">
+          <h3>Mengapa Otak Sekecil Biji Wijen Ini Penting?</h3>
+          <p>Di dalam ruang kurang dari satu milimeter kubik, 139.255 neuron lalat buah terhubung oleh kabel saraf sepanjang sekitar <strong>150 meter</strong> bila disambung lurus.</p>
+          <p>Sirkuit ini mampu menghitung arah gerak visual, membedakan aroma makanan, dan menggerakkan sayap secara seketika dengan konsumsi energi jauh lebih rendah dibandingkan komputer modern.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-card" id="interaktif">
+      <div class="sec-kicker">Bagian 02 &bull; Eksplorasi Anatomi &amp; Simulasi</div>
+      <h2>Wilayah Utama Otak <em>Drosophila</em> &amp; Simulator Aliran Sinyal Konektom</h2>
+
+      <div class="anatomy-wrap">
+        <div class="svg-stage">
+          <svg viewBox="0 0 430 250" role="img" aria-label="Diagram tampak depan otak lalat buah Drosophila melanogaster dengan 4 hotspot wilayah saraf">
+            <rect x="0" y="0" width="430" height="250" fill="#f8f4ec" rx="10" />
+            <text x="16" y="22" fill="#244738" font-size="11" font-family="Georgia, serif" font-weight="bold">PETA ANATOMI OTAK DEWASA — DROSOPHILA MELANOGASTER</text>
+
+            <!-- Lobus Optik Kiri & Kanan (sayap besar di samping) -->
+            <ellipse cx="92" cy="126" rx="56" ry="64" fill="#d7ccb8" stroke="#244738" stroke-width="2" />
+            <ellipse cx="338" cy="126" rx="56" ry="64" fill="#d7ccb8" stroke="#244738" stroke-width="2" />
+
+            <!-- Otak Tengah (Central Brain) -->
+            <path d="M 142 74 Q 215 48 288 74 L 292 162 Q 215 194 138 162 Z" fill="#e2eee7" stroke="#244738" stroke-width="2.2" />
+
+            <!-- Kompleks Pusat & Badan Jamur (Central Complex / Mushroom Body) -->
+            <ellipse cx="215" cy="108" rx="34" ry="20" fill="#c68627" opacity="0.72" stroke="#244738" stroke-width="1.5" />
+
+            <!-- Lobus Antena Kiri & Kanan -->
+            <circle cx="182" cy="146" r="17" fill="#b85027" opacity="0.78" stroke="#ffffff" stroke-width="1.5" />
+            <circle cx="248" cy="146" r="17" fill="#b85027" opacity="0.78" stroke="#ffffff" stroke-width="1.5" />
+
+            <!-- Jalur Neuron Desendens menuju Korda Saraf Ventral (bawah) -->
+            <path d="M 196 176 L 196 220 M 215 178 L 215 224 M 234 176 L 234 220" stroke="#244738" stroke-width="3" />
+
+            <!-- 4 Hotspot Klik -->
+            <g class="hotspot-dot" data-part="optic" tabindex="0">
+              <circle cx="92" cy="126" r="11" fill="#244738" stroke="#ffffff" stroke-width="2.5" />
+              <text x="92" y="130" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">1</text>
+            </g>
+            <g class="hotspot-dot" data-part="antennal" tabindex="0">
+              <circle cx="182" cy="146" r="11" fill="#b85027" stroke="#ffffff" stroke-width="2.5" />
+              <text x="182" y="150" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">2</text>
+            </g>
+            <g class="hotspot-dot" data-part="central" tabindex="0">
+              <circle cx="215" cy="104" r="11" fill="#c68627" stroke="#ffffff" stroke-width="2.5" />
+              <text x="215" y="108" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">3</text>
+            </g>
+            <g class="hotspot-dot" data-part="descending" tabindex="0">
+              <circle cx="215" cy="202" r="11" fill="#5b5346" stroke="#ffffff" stroke-width="2.5" />
+              <text x="215" y="206" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">4</text>
+            </g>
+
+            <text x="16" y="240" fill="#5b5346" font-size="10">Klik nomor 1–4 pada diagram otak untuk melihat peran tiap wilayah konektom.</text>
+          </svg>
+        </div>
+
+        <div class="hotspot-info">
+          <span class="hotspot-tag" id="hs-tag">Titik 1 &bull; Pemroses Visual</span>
+          <h3 id="hs-title">Lobus Optik (<em>Optic Lobes</em>)</h3>
+          <p id="hs-desc">Dua lobus besar di sisi kiri dan kanan otak yang menampung porsi terbesar neuron lalat buah. Wilayah ini memproses warna, pola cahaya, serta arah gerakan benda yang mendekat secara cepat dari mata majemuk.</p>
+          <div class="hotspot-btns" id="hs-btns">
+            <button class="hs-btn active" type="button" data-part="optic">1. Lobus Optik</button>
+            <button class="hs-btn" type="button" data-part="antennal">2. Lobus Antena</button>
+            <button class="hs-btn" type="button" data-part="central">3. Pusat Integrasi</button>
+            <button class="hs-btn" type="button" data-part="descending">4. Neuron Desendens</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-header">
+        <h3>Simulator Aliran Sinyal Sensorik &rarr; Rich-Club Hub &rarr; Motorik</h3>
+        <p>Pilih jenis rangsangan indera, lalu atur kekuatan stimulus dan ambang aktivasi sinapsis untuk melihat perambatan pulsa listrik melintasi sirkuit konektom FlyWire hingga memicu respons gerak lalat buah.</p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="canvas-box">
+          <canvas id="connectomeCanvas" width="560" height="330"></canvas>
+        </div>
+        <div class="sim-controls">
+          <div>
+            <div style="font-size:0.76rem; font-weight:700; color:var(--forest); text-transform:uppercase; margin-bottom:0.35rem;">Pilih Rangsangan Sensorik</div>
+            <div class="btn-row-3">
+              <button class="choice-btn active" type="button" data-stim="visual">Bayangan Visual</button>
+              <button class="choice-btn" type="button" data-stim="odor">Aroma Buah</button>
+              <button class="choice-btn" type="button" data-stim="touch">Debu Antena</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="ctrl-label" for="stimSlider">
+              <span>Kekuatan Stimulus Indera</span>
+              <span id="stimVal">80% (Kuat)</span>
+            </label>
+            <input type="range" id="stimSlider" min="10" max="100" step="5" value="80" />
+          </div>
+
+          <div>
+            <label class="ctrl-label" for="threshSlider">
+              <span>Ambang Aktivasi Sinapsis</span>
+              <span id="threshVal">45%</span>
+            </label>
+            <input type="range" id="threshSlider" min="20" max="85" step="5" value="45" />
+          </div>
+
+          <div class="sim-readout">
+            <div class="readout-box">
+              <span class="readout-label">Status Sirkuit Motorik</span>
+              <span class="readout-num" id="outStatus">Aktif (Menembak)</span>
+            </div>
+            <div class="readout-box">
+              <span class="readout-label">Perilaku Terpicu</span>
+              <span class="readout-num" id="outAction" style="font-size:0.92rem;">Terbang Menghindar</span>
+            </div>
+          </div>
+
+          <p id="simNote" style="font-size:0.79rem; color:var(--muted); line-height:1.45;">Sinyal bayangan mendekat dari lobus optik melewati inti penghubung (rich-club) dan mengaktifkan neuron desendens untuk melompat dan terbang menghindar.</p>
+        </div>
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Organisme Model</th>
+            <th>Jumlah Neuron Terpetakan</th>
+            <th>Skala Sinapsis</th>
+            <th>Status Peta Konektom</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><em>Caenorhabditis elegans</em> (Cacing)</td>
+            <td>302 neuron</td>
+            <td>~7.000 sinapsis</td>
+            <td>Konektom hewan pertama (1986)</td>
+          </tr>
+          <tr>
+            <td>Larva <em>Drosophila melanogaster</em></td>
+            <td>3.016 neuron</td>
+            <td>~548.000 sinapsis</td>
+            <td>Otak larva lengkap (2023)</td>
+          </tr>
+          <tr>
+            <td><strong>Dewasa <em>Drosophila melanogaster</em></strong></td>
+            <td><strong>139.255 neuron</strong></td>
+            <td><strong>&gt;50 juta sinapsis kimia</strong></td>
+            <td><strong>Otak dewasa kompleks pertama (FlyWire, 2024)</strong></td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="kesimpulan">
+      <div class="sec-kicker">Bagian 03 &bull; Sintesis Temuan</div>
+      <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+      <div class="two-col">
+        <div class="benefit-box">
+          <h3>Kesimpulan Riset</h3>
+          <p>Peta konektom FlyWire mencakup seluruh 139.255 neuron dan lebih dari 50 juta sinapsis kimia otak dewasa <em>Drosophila melanogaster</em>. Ketersediaan diagram pengkabelan lengkap ini menghubungkan langsung anatomi sirkuit saraf dengan pemrosesan indera dan eksekusi perilaku motorik serangga.</p>
+        </div>
+        <div class="benefit-box">
+          <h3>Manfaat Praktis</h3>
+          <ul>
+            <li><strong>Rujukan Neurobiologi Terbuka:</strong> Peneliti di seluruh dunia dapat menelusuri sirkuit spesifik secara gratis melalui portal Codex tanpa harus memetakan ulang dari nol.</li>
+            <li><strong>Inspirasi AI Hemat Energi:</strong> Menjadi dasar perancangan algoritma kendali dan navigasi otonom yang bekerja efisien dengan jumlah neuron ringkas.</li>
+            <li><strong>Riset Gangguan Saraf:</strong> Mendukung studi perbandingan kelainan konektivitas sinapsis pada model genetik penyakit neurodegeneratif.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="kuis">
+      <div class="quiz-head">
+        <h2>Kuis Singkat Pemahaman</h2>
+        <div class="quiz-meta">
+          <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+          <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer>
+      BioSci Brief &bull; Field Guide Editorial &bull; Sumber: Dorkenwald et al., Nature (2024)
+    </footer>
+  </main>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Hotspot 4 Wilayah Otak Drosophila
+    const PARTS = {
+      optic: {
+        tag: "Titik 1 • Pemroses Visual",
+        title: "Lobus Optik (Optic Lobes)",
+        desc: "Dua lobus besar di sisi kiri dan kanan otak yang menampung porsi terbesar neuron lalat buah. Wilayah ini memproses warna, pola cahaya, serta arah gerakan benda yang mendekat secara cepat dari mata majemuk."
+      },
+      antennal: {
+        tag: "Titik 2 • Penciuman & Peraba",
+        title: "Lobus Antena (Antennal Lobes)",
+        desc: "Pusat penerima pertama bau dan getaran mekanik dari antena. Informasi aroma makanan maupun sentuhan debu diolah di glomerulus sebelum dikirim ke pusat memori dan sirkuit gerak."
+      },
+      central: {
+        tag: "Titik 3 • Memori & Integrasi",
+        title: "Badan Jamur & Kompleks Pusat",
+        desc: "Menggabungkan masukan dari berbagai indera bersama klaster penghubung padat (rich-club) untuk menyimpan memori asosiatif, menghitung arah navigasi ruang, dan menentukan keputusan perilaku."
+      },
+      descending: {
+        tag: "Titik 4 • Jalur Perintah Motorik",
+        title: "Neuron Desendens (Descending Neurons)",
+        desc: "Kelompok neuron penghubung yang meneruskan keputusan akhir dari otak menuju korda saraf ventral (VNC) di dada untuk mengoordinasikan gerakan kaki, sayap, serta refleks membersihkan antena."
+      }
+    };
+
+    const hsTag = document.getElementById("hs-tag");
+    const hsTitle = document.getElementById("hs-title");
+    const hsDesc = document.getElementById("hs-desc");
+    const hsBtns = document.querySelectorAll(".hs-btn");
+    const hsDots = document.querySelectorAll(".hotspot-dot");
+
+    function selectPart(key) {
+      const p = PARTS[key];
+      if (!p) return;
+      hsTag.textContent = p.tag;
+      hsTitle.textContent = p.title;
+      hsDesc.textContent = p.desc;
+      hsBtns.forEach(function (b) {
+        b.classList.toggle("active", b.dataset.part === key);
+      });
+    }
+
+    hsBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () { selectPart(btn.dataset.part); });
+    });
+    hsDots.forEach(function (dot) {
+      dot.addEventListener("click", function () { selectPart(dot.dataset.part); });
+    });
+
+    // 3. Simulasi Canvas Aliran Sinyal Konektom FlyWire (Sensorik -> Rich-Club Hub -> Neuron Desendens)
+    const canvas = document.getElementById("connectomeCanvas");
+    const ctx = canvas.getContext("2d");
+    const stimBtns = document.querySelectorAll("[data-stim]");
+    const stimSlider = document.getElementById("stimSlider");
+    const threshSlider = document.getElementById("threshSlider");
+    const stimVal = document.getElementById("stimVal");
+    const threshVal = document.getElementById("threshVal");
+    const outStatus = document.getElementById("outStatus");
+    const outAction = document.getElementById("outAction");
+    const simNote = document.getElementById("simNote");
+
+    const STIM_META = {
+      visual: {
+        label: "Lobus Optik (Visual)",
+        action: "Terbang Menghindar",
+        col: "#f97316",
+        note: "Sinyal bayangan mendekat dari lobus optik melewati inti penghubung (rich-club) dan mengaktifkan neuron desendens untuk melompat dan terbang menghindar."
+      },
+      odor: {
+        label: "Lobus Antena (Aroma)",
+        action: "Terbang Mendekat",
+        col: "#4ade80",
+        note: "Sinyal aroma buah dari lobus antena diteruskan ke badan jamur dan pusat navigasi untuk mengarahkan lalat terbang melawan arah angin menuju sumber makanan."
+      },
+      touch: {
+        label: "Mekanosensor Antena",
+        action: "Membersihkan Antena",
+        col: "#38bdf8",
+        note: "Partikel debu pada antena memicu sirkuit refleks mekanosensorik yang memerintahkan kaki depan menyapu dan membersihkan antena secara berurutan."
+      }
+    };
+
+    let curStim = "visual";
+    let tick = 0;
+
+    // 3 Lapisan Node Sirkuit: Kiri (Sensorik), Tengah (Rich-Club Interneuron), Kanan (Neuron Desendens)
+    const layers = {
+      sensory: [
+        { x: 86, y: 92, key: "visual", name: "Visual" },
+        { x: 86, y: 170, key: "odor", name: "Aroma" },
+        { x: 86, y: 248, key: "touch", name: "Sentuh" }
+      ],
+      hubs: [
+        { x: 268, y: 82 },
+        { x: 288, y: 140 },
+        { x: 262, y: 198 },
+        { x: 286, y: 254 }
+      ],
+      motor: [
+        { x: 472, y: 96, key: "visual", name: "Hindar" },
+        { x: 472, y: 170, key: "odor", name: "Dekati" },
+        { x: 472, y: 244, key: "touch", name: "Grooming" }
+      ]
+    };
+
+    // Pulsa sinyal bergerak sepanjang sinapsis
+    const pulses = [];
+    for (let i = 0; i < 18; i++) {
+      pulses.push({
+        stage: i % 2, // 0: sensory -> hub, 1: hub -> motor
+        hubIdx: i % 4,
+        t: Math.random()
+      });
+    }
+
+    function updateMeta() {
+      const sVal = Number(stimSlider.value);
+      const tVal = Number(threshSlider.value);
+      const meta = STIM_META[curStim];
+      const fired = sVal >= tVal;
+
+      stimVal.textContent = sVal + "%" + (sVal >= 70 ? " (Kuat)" : sVal >= 40 ? " (Sedang)" : " (Lemah)");
+      threshVal.textContent = tVal + "%";
+
+      if (fired) {
+        outStatus.textContent = "Aktif (Menembak)";
+        outAction.textContent = meta.action;
+        simNote.textContent = meta.note;
+      } else {
+        outStatus.textContent = "Di Bawah Ambang";
+        outAction.textContent = "Tetap Diam";
+        simNote.textContent = "Kekuatan stimulus (" + sVal + "%) belum melampaui ambang aktivasi sinapsis (" + tVal + "%), sehingga sinyal tertahan di interneuron dan tidak memicu gerak.";
+      }
+    }
+
+    stimBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        stimBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        curStim = btn.dataset.stim;
+        updateMeta();
+      });
+    });
+
+    stimSlider.addEventListener("input", updateMeta);
+    threshSlider.addEventListener("input", updateMeta);
+
+    function drawConnectome() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const sVal = Number(stimSlider.value);
+      const tVal = Number(threshSlider.value);
+      const fired = sVal >= tVal;
+      const meta = STIM_META[curStim];
+      const activeIdx = curStim === "visual" ? 0 : curStim === "odor" ? 1 : 2;
+      tick += 0.04;
+
+      ctx.fillStyle = "#14201a";
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid halus
+      ctx.strokeStyle = "rgba(248, 244, 236, 0.05)";
+      ctx.lineWidth = 1;
+      for (let gx = 32; gx < w; gx += 40) {
+        ctx.beginPath(); ctx.moveTo(gx, 36); ctx.lineTo(gx, h - 24); ctx.stroke();
+      }
+
+      // Garis koneksi latar belakang (semua sinapsis)
+      ctx.lineWidth = 1.2;
+      layers.sensory.forEach(function (sn, sIdx) {
+        layers.hubs.forEach(function (hb) {
+          ctx.strokeStyle = sIdx === activeIdx ? "rgba(251, 191, 36, 0.35)" : "rgba(148, 163, 184, 0.14)";
+          ctx.beginPath();
+          ctx.moveTo(sn.x, sn.y);
+          ctx.lineTo(hb.x, hb.y);
+          ctx.stroke();
+        });
+      });
+
+      // Koneksi internal antar-hub (Rich-Club Core)
+      ctx.strokeStyle = fired ? "rgba(250, 204, 21, 0.48)" : "rgba(148, 163, 184, 0.2)";
+      for (let a = 0; a < layers.hubs.length; a++) {
+        for (let b = a + 1; b < layers.hubs.length; b++) {
+          ctx.beginPath();
+          ctx.moveTo(layers.hubs[a].x, layers.hubs[a].y);
+          ctx.lineTo(layers.hubs[b].x, layers.hubs[b].y);
+          ctx.stroke();
+        }
+      }
+
+      // Koneksi hub -> motorik
+      layers.hubs.forEach(function (hb) {
+        layers.motor.forEach(function (mt, mIdx) {
+          ctx.strokeStyle = (fired && mIdx === activeIdx) ? "rgba(74, 222, 128, 0.45)" : "rgba(148, 163, 184, 0.14)";
+          ctx.beginPath();
+          ctx.moveTo(hb.x, hb.y);
+          ctx.lineTo(mt.x, mt.y);
+          ctx.stroke();
+        });
+      });
+
+      // Animasi pulsa sinyal melintasi sinapsis
+      const srcNode = layers.sensory[activeIdx];
+      const dstNode = layers.motor[activeIdx];
+      const pulseSpeed = 0.008 + (sVal / 100) * 0.018;
+
+      pulses.forEach(function (p) {
+        p.t += pulseSpeed;
+        if (p.t > 1) p.t = 0;
+
+        const hb = layers.hubs[p.hubIdx];
+        if (p.stage === 0) {
+          const px = srcNode.x + (hb.x - srcNode.x) * p.t;
+          const py = srcNode.y + (hb.y - srcNode.y) * p.t;
+          ctx.fillStyle = meta.col;
+          ctx.beginPath();
+          ctx.arc(px, py, 3.6, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (fired) {
+          const px = hb.x + (dstNode.x - hb.x) * p.t;
+          const py = hb.y + (dstNode.y - hb.y) * p.t;
+          ctx.fillStyle = "#4ade80";
+          ctx.beginPath();
+          ctx.arc(px, py, 3.8, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+
+      // Gambar Node Sensorik (Kiri)
+      layers.sensory.forEach(function (sn, idx) {
+        const isAct = idx === activeIdx;
+        ctx.fillStyle = isAct ? meta.col : "#2b3b32";
+        ctx.strokeStyle = isAct ? "#ffffff" : "#6b8475";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(sn.x, sn.y, isAct ? 17 : 13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8f4ec";
+        ctx.font = "bold 9.5px -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(sn.name, sn.x, sn.y + 3);
+      });
+
+      // Gambar Node Hub Rich-Club (Tengah)
+      layers.hubs.forEach(function (hb, idx) {
+        const glow = fired ? 13 + Math.sin(tick * 2 + idx) * 1.8 : 11;
+        ctx.fillStyle = fired ? "#c68627" : "#3a4940";
+        ctx.strokeStyle = fired ? "#fde68a" : "#7e9688";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(hb.x, hb.y, glow, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // Gambar Node Neuron Desendens / Motorik (Kanan)
+      layers.motor.forEach(function (mt, idx) {
+        const isAct = fired && idx === activeIdx;
+        ctx.fillStyle = isAct ? "#22c55e" : "#2b3b32";
+        ctx.strokeStyle = isAct ? "#dcfce7" : "#6b8475";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(mt.x, mt.y, isAct ? 18 : 13, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#f8f4ec";
+        ctx.font = "bold 9px -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(mt.name, mt.x, mt.y + 3);
+      });
+      ctx.textAlign = "left";
+
+      // Label judul & 3 zona kolom
+      ctx.fillStyle = "#f8f4ec";
+      ctx.font = "bold 12px Georgia, serif";
+      ctx.fillText("ALIRAN SINYAL KONEKTOM FLYWIRE — " + meta.label.toUpperCase(), 16, 24);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "bold 10px -apple-system, sans-serif";
+      ctx.fillText("1. MASUKAN SENSORIK", 28, 306);
+      ctx.fillStyle = "#fde68a";
+      ctx.fillText("2. INTI RICH-CLUB (HUB)", 206, 306);
+      ctx.fillStyle = fired ? "#86efac" : "#94a3b8";
+      ctx.fillText("3. NEURON DESENDENS", 408, 306);
+
+      requestAnimationFrame(drawConnectome);
+    }
+
+    updateMeta();
+    drawConnectome();
+
+    // 4. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Berapa jumlah total neuron dan perkiraan jumlah sinapsis kimia yang dipetakan pada otak dewasa Drosophila melanogaster oleh Konsorsium FlyWire (2024)?",
+        options: [
+          "139.255 neuron dan lebih dari 50 juta sinapsis kimia",
+          "302 neuron dan 7.000 sinapsis kimia",
+          "3.016 neuron dan 500.000 sinapsis kimia"
+        ],
+        correct: 0,
+        okExp: "Benar. Konektom otak dewasa lalat buah ini mencakup 139.255 neuron dan lebih dari 50 juta sinapsis kimia.",
+        errExp: "Kurang tepat. Angka 302 neuron adalah milik cacing C. elegans dan 3.016 neuron milik larva lalat buah; otak dewasa Drosophila memiliki 139.255 neuron dan >50 juta sinapsis."
+      },
+      {
+        q: "2. Bagaimana pendekatan teknis yang digunakan tim Dorkenwald et al. (2024) untuk menyelesaikan rekonstruksi 3D seluruh otak tersebut?",
+        options: [
+          "Hanya menggunakan pengamatan mata telanjang di bawah kaca pembesar",
+          "Menggabungkan segmentasi kecerdasan buatan (AI) pada citra mikroskop elektron dengan verifikasi manual komunitas peneliti FlyWire",
+          "Memindai otak lalat menggunakan alat MRI rumah sakit"
+        ],
+        correct: 1,
+        okExp: "Benar. Rekonstruksi 3D dicapai melalui kombinasi segmentasi AI dari citra mikroskop elektron resolusi nanometer dan pemeriksaan manual ratusan peneliti lintas laboratorium.",
+        errExp: "Kurang tepat. Tim menggabungkan segmentasi AI pada citra mikroskop elektron dengan verifikasi manual oleh komunitas terbuka FlyWire."
+      },
+      {
+        q: "3. Apa fungsi utama kelompok neuron desendens (descending neurons) yang ikut terpetakan dalam konektom otak lalat buah ini?",
+        options: [
+          "Menghasilkan energi gula dari cahaya matahari",
+          "Meneruskan sinyal keputusan dari pusat otak menuju korda saraf ventral untuk mengendalikan gerakan kaki dan sayap",
+          "Menyimpan sel telur di bagian kepala serangga"
+        ],
+        correct: 1,
+        okExp: "Benar. Neuron desendens berfungsi sebagai jembatan perintah dari otak menuju korda saraf ventral (VNC) untuk menggerakkan otot kaki dan sayap.",
+        errExp: "Kurang tepat. Neuron desendens menyalurkan perintah motorik dari otak menuju korda saraf ventral guna mengoordinasikan gerak tubuh."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
