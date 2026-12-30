@@ -1,0 +1,1331 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pembelajaran Sosial Kompleks pada Lebah Dengung Bombus terrestris (Nature, 2024)</title>
+  <meta name="description" content="Penelitian Bridges et al. (2024) di Nature membuktikan lebah dengung Bombus terrestris mampu mempelajari teka-teki dua langkah secara sosial yang gagal mereka pecahkan sendiri." />
+  <meta name="category" content="Zoologi" />
+  <meta name="date" content="2026-12-30" />
+  <style>
+    :root {
+      --bg: #f8f4ec;
+      --paper: #fffdf8;
+      --paper-warm: #efe7d6;
+      --ink: #221f1a;
+      --muted: #5b5346;
+      --forest: #244738;
+      --forest-soft: #e2eee7;
+      --terracotta: #b85027;
+      --terracotta-soft: #f9e8df;
+      --ochre: #c68627;
+      --line: #d7ccb8;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      padding-bottom: 3rem;
+    }
+
+    h1, h2, h3, .editorial {
+      font-family: Georgia, "Times New Roman", Cambria, serif;
+      letter-spacing: -0.015em;
+    }
+
+    .topbar {
+      background: var(--paper);
+      border-bottom: 1.5px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 25;
+    }
+
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .back-link {
+      text-decoration: none;
+      color: var(--forest);
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .back-link:hover { color: var(--terracotta); }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.95rem;
+      font-size: 0.83rem;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .nav-links a:hover { color: var(--terracotta); }
+
+    .wrap {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 0;
+    }
+
+    /* Field Guide Editorial Masthead */
+    .masthead {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-top: 5px solid var(--terracotta);
+      border-radius: var(--radius);
+      padding: 1.95rem;
+      margin-bottom: 1.7rem;
+      box-shadow: 0 6px 22px rgba(34, 31, 26, 0.05);
+    }
+
+    .issue-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      font-size: 0.77rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--forest);
+      font-weight: 700;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 0.65rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 1.7rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .masthead { padding: 1.35rem; }
+    }
+
+    .masthead h1 {
+      font-size: clamp(1.7rem, 3.5vw, 2.34rem);
+      line-height: 1.2;
+      color: var(--forest);
+      margin-bottom: 0.85rem;
+    }
+
+    .lead {
+      font-size: 0.98rem;
+      color: var(--muted);
+      margin-bottom: 1.2rem;
+    }
+
+    .citation-box {
+      background: var(--paper-warm);
+      border-left: 4px solid var(--terracotta);
+      padding: 0.9rem 1rem;
+      border-radius: 0 10px 10px 0;
+      font-size: 0.83rem;
+      color: var(--ink);
+    }
+
+    .citation-box p { margin-bottom: 0.65rem; }
+
+    .btn-copy {
+      background: var(--forest);
+      color: #ffffff;
+      border: none;
+      padding: 0.44rem 0.9rem;
+      border-radius: 8px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-copy:hover { background: #1a3529; }
+
+    .specimen-card {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .specimen-label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      font-weight: 700;
+      margin-bottom: 0.3rem;
+    }
+
+    .specimen-latin {
+      font-family: Georgia, serif;
+      font-style: italic;
+      font-size: 1.22rem;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+
+    .stat-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65rem;
+    }
+
+    .stat-item {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 0.65rem 0.75rem;
+    }
+
+    .stat-val {
+      font-family: Georgia, serif;
+      font-size: 1.22rem;
+      font-weight: 700;
+      color: var(--terracotta);
+      display: block;
+      line-height: 1.2;
+    }
+
+    .stat-desc {
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+
+    /* Section Card */
+    .section-card {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.65rem;
+      margin-bottom: 1.6rem;
+    }
+
+    .sec-kicker {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--terracotta);
+      margin-bottom: 0.25rem;
+    }
+
+    .section-card h2 {
+      font-size: 1.48rem;
+      color: var(--forest);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    /* Asymmetric 2-Column Editorial Method Block */
+    .asym-grid {
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      gap: 1.45rem;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .asym-grid { grid-template-columns: 1fr; }
+    }
+
+    .method-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      margin-top: 0.75rem;
+    }
+
+    .method-list li {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--forest);
+      padding: 0.65rem 0.85rem;
+      border-radius: 0 8px 8px 0;
+      font-size: 0.9rem;
+    }
+
+    .field-note {
+      background: var(--forest-soft);
+      border: 1px solid #b8d2c3;
+      border-radius: 12px;
+      padding: 1.1rem;
+      font-size: 0.88rem;
+    }
+
+    .field-note h3 {
+      font-size: 1.04rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .field-note p + p { margin-top: 0.6rem; }
+
+    /* Interactive Part 1: Puzzle Box & Bee Sensory Hotspots */
+    .anatomy-wrap {
+      display: grid;
+      grid-template-columns: 1.18fr 1fr;
+      gap: 1.3rem;
+      align-items: center;
+      margin-bottom: 1.7rem;
+      padding-bottom: 1.5rem;
+      border-bottom: 1px dashed var(--line);
+    }
+
+    @media (max-width: 760px) {
+      .anatomy-wrap { grid-template-columns: 1fr; }
+    }
+
+    .svg-stage {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 0.9rem;
+    }
+
+    .svg-stage svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .hotspot-dot {
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+
+    .hotspot-dot:hover { transform: scale(1.18); }
+
+    .hotspot-info {
+      background: var(--paper-warm);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+    }
+
+    .hotspot-tag {
+      display: inline-block;
+      background: var(--terracotta);
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 0.2rem 0.6rem;
+      border-radius: 999px;
+      margin-bottom: 0.5rem;
+    }
+
+    .hotspot-info h3 {
+      font-size: 1.18rem;
+      color: var(--forest);
+      margin-bottom: 0.45rem;
+    }
+
+    .hotspot-info p {
+      font-size: 0.89rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .hotspot-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .hs-btn {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      padding: 0.35rem 0.7rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hs-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    /* Interactive Part 2: Live Canvas Two-Step Puzzle Box Simulator */
+    .sim-header { margin-bottom: 0.9rem; }
+    .sim-header h3 { font-size: 1.2rem; color: var(--forest); margin-bottom: 0.25rem; }
+    .sim-header p { font-size: 0.88rem; color: var(--muted); }
+
+    .sim-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 0.95fr;
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    @media (max-width: 780px) {
+      .sim-grid { grid-template-columns: 1fr; }
+    }
+
+    .canvas-box {
+      background: #14201a;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 2px solid var(--forest);
+    }
+
+    canvas#beeCanvas {
+      width: 100%;
+      height: 330px;
+      display: block;
+    }
+
+    .sim-controls {
+      background: var(--bg);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.88rem;
+    }
+
+    .ctrl-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--forest);
+      margin-bottom: 0.3rem;
+    }
+
+    .sim-controls input[type="range"] {
+      width: 100%;
+      accent-color: var(--terracotta);
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.45rem;
+    }
+
+    .choice-btn {
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      color: var(--ink);
+      padding: 0.48rem 0.4rem;
+      border-radius: 8px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .choice-btn.active {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: #ffffff;
+    }
+
+    .btn-action {
+      background: var(--terracotta);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 0.52rem 0.8rem;
+      font-size: 0.81rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-action:hover { background: #963f1d; }
+
+    .sim-readout {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.55rem;
+    }
+
+    .readout-box {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 0.52rem 0.65rem;
+    }
+
+    .readout-label {
+      font-size: 0.71rem;
+      color: var(--muted);
+      display: block;
+    }
+
+    .readout-num {
+      font-family: Georgia, serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--terracotta);
+    }
+
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1.25rem;
+      font-size: 0.85rem;
+    }
+
+    .compare-table th, .compare-table td {
+      text-align: left;
+      padding: 0.62rem 0.75rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .compare-table th {
+      background: var(--paper-warm);
+      color: var(--forest);
+      font-weight: 700;
+    }
+
+    /* Conclusion & Benefits */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2rem;
+    }
+
+    @media (max-width: 700px) {
+      .two-col { grid-template-columns: 1fr; }
+    }
+
+    .benefit-box {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1.15rem;
+      font-size: 0.9rem;
+    }
+
+    .benefit-box h3 {
+      font-size: 1.06rem;
+      color: var(--forest);
+      margin-bottom: 0.5rem;
+    }
+
+    .benefit-box ul { padding-left: 1.15rem; }
+    .benefit-box li + li { margin-top: 0.42rem; }
+
+    /* Quiz */
+    .quiz-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .quiz-head h2 { border: none; margin: 0; padding: 0; }
+    .quiz-meta { display: flex; align-items: center; gap: 0.6rem; }
+
+    .score-pill {
+      background: var(--forest-soft);
+      color: var(--forest);
+      border: 1.5px solid #9cc0ad;
+      padding: 0.3rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 700;
+    }
+
+    .reset-btn {
+      background: var(--paper-warm);
+      color: var(--ink);
+      border: 1.5px solid var(--line);
+      padding: 0.3rem 0.8rem;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .reset-btn:hover { border-color: var(--terracotta); color: var(--terracotta); }
+
+    .q-card {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 1rem 1.1rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .q-text { font-weight: 700; font-size: 0.93rem; margin-bottom: 0.7rem; }
+    .q-opts { display: flex; flex-direction: column; gap: 0.45rem; }
+
+    .q-opt {
+      text-align: left;
+      background: var(--paper);
+      border: 1.5px solid var(--line);
+      border-radius: 9px;
+      padding: 0.65rem 0.85rem;
+      font-size: 0.88rem;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .q-opt:hover:not(:disabled) { border-color: var(--forest); }
+    .q-opt:disabled { cursor: default; }
+    .q-opt.correct { background: #e3f4ea; border-color: #2f855a; color: #1c4d34; font-weight: 700; }
+    .q-opt.wrong { background: #fdeaea; border-color: #c53030; color: #742a2a; }
+
+    .q-exp {
+      display: none;
+      margin-top: 0.65rem;
+      padding: 0.65rem 0.85rem;
+      border-radius: 8px;
+      font-size: 0.84rem;
+    }
+
+    .q-exp.is-correct { background: #e3f4ea; color: #1c4d34; border-left: 3px solid #2f855a; }
+    .q-exp.is-wrong { background: #fdeaea; color: #742a2a; border-left: 3px solid #c53030; }
+
+    footer {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+  <nav class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="index.html">&larr; Katalog BioSci Brief</a>
+      <div class="nav-links">
+        <a href="#latar">Latar &amp; Metode</a>
+        <a href="#interaktif">Kotak Uji &amp; Simulasi</a>
+        <a href="#kesimpulan">Kesimpulan</a>
+        <a href="#kuis">Kuis</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="wrap">
+    <header class="masthead">
+      <div class="issue-line">
+        <span>Field Guide Editorial &bull; Zoologi / Entomologi &amp; Kognisi Hewan</span>
+        <span>Nature (2024)</span>
+      </div>
+      <div class="hero-grid">
+        <div>
+          <h1>Lebah Dengung Mempelajari Teka-Teki Dua Langkah Secara Sosial yang Gagal Mereka Pecahkan Sendiri</h1>
+          <p class="lead">Eksperimen kotak teka-teki transparan pada <em>Bombus terrestris</em> membuktikan bahwa lebah mampu meniru urutan tindakan tanpa imbalan langsung di langkah awal—memenuhi syarat dasar budaya kumulatif pada serangga.</p>
+          <div class="citation-box">
+            <p id="citation-text">Bridges, A.D., Royka, A., Wilson, T., Lockwood, C., Richter, J., Juusola, M. &amp; Chittka, L. (2024) 'Bumblebees socially learn behaviour too complex to innovate alone', Nature, 627(8004), pp. 572–575. https://doi.org/10.1038/s41586-024-07126-4</p>
+            <button class="btn-copy" id="copy-cit-btn" type="button">Salin Sitasi Harvard</button>
+          </div>
+        </div>
+
+        <aside class="specimen-card" aria-label="Ringkasan Data Spesimen">
+          <div class="specimen-label">Catatan Spesimen Utama</div>
+          <div class="specimen-latin">Bombus terrestris</div>
+          <div class="stat-list">
+            <div class="stat-item">
+              <span class="stat-val">0 Lebah</span>
+              <span class="stat-desc">Berhasil mandiri tanpa demonstrator</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">5 / 15</span>
+              <span class="stat-desc">Pengamat sukses lewat belajar sosial (33%)</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">2 Langkah</span>
+              <span class="stat-desc">Tab biru (tanpa gula) &rarr; tab merah</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-val">24 Hari</span>
+              <span class="stat-desc">Durasi uji kontrol mandiri terlama</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="section-card" id="latar">
+      <div class="sec-kicker">Bagian 01 &bull; Konteks Riset</div>
+      <h2>Latar Belakang &amp; Metode Penelitian</h2>
+      <div class="asym-grid">
+        <div>
+          <p>Salah satu ciri khas <strong>budaya kumulatif</strong> pada manusia adalah kemampuan mewariskan keterampilan kompleks yang terlalu sulit untuk diciptakan ulang dari nol oleh satu individu saja. Sebelumnya, banyak ahli perilaku hewan menduga bahwa hewan non-manusia—terlebih serangga dengan otak kecil—tidak mampu mempelajari perilaku semacam itu.</p>
+          <ul class="method-list">
+            <li><strong>Kotak Teka-Teki Dua Langkah:</strong> Kotak melingkar transparan berisi larutan sukrosa yang tertutup pelat putar. Lebah wajib mendorong <strong>tab biru</strong> terlebih dahulu (tanpa hadiah gula) untuk membuka pengunci, barulah <strong>tab merah</strong> dapat didorong untuk memutar tutup dan meminum gula.</li>
+            <li><strong>Uji Inovasi Mandiri (Kontrol):</strong> Koloni lebah <em>Bombus terrestris</em> diberi akses ke kotak selama 12 hari (dan 24 hari pada uji lanjutan) tanpa lebah demonstrator.</li>
+            <li><strong>Uji Pembelajaran Sosial:</strong> Lebah pengamat dipasangkan dengan demonstrator yang telah dilatih bertahap oleh peneliti untuk menguasai urutan dua langkah tersebut.</li>
+          </ul>
+        </div>
+        <aside class="field-note">
+          <h3>Mengapa Langkah 1 Tanpa Hadiah Itu Krusial?</h3>
+          <p>Dalam percobaan belajar coba-coba (<em>trial-and-error</em>), hewan umumnya berhenti melakukan tindakan yang tidak langsung menghasilkan makanan.</p>
+          <p>Karena mendorong tab biru sama sekali tidak mengeluarkan gula, lebah tanpa demonstrator menyerah. Namun dengan mengamati demonstrator terlatih, 5 dari 15 lebah pengamat tetap mau mendorong tab biru terlebih dahulu sebelum mendorong tab merah.</p>
+        </aside>
+      </div>
+    </section>
+
+    <section class="section-card" id="interaktif">
+      <div class="sec-kicker">Bagian 02 &bull; Eksplorasi Perangkat Uji &amp; Simulasi</div>
+      <h2>Mekanisme Kotak Teka-Teki &amp; Simulator Pembelajaran Sosial Lebah</h2>
+
+      <div class="anatomy-wrap">
+        <div class="svg-stage">
+          <svg viewBox="0 0 430 250" role="img" aria-label="Diagram tampak atas kotak teka-teki dua langkah Bridges et al. 2024 dengan 4 hotspot klik">
+            <rect x="0" y="0" width="430" height="250" fill="#f8f4ec" rx="10" />
+            <text x="16" y="22" fill="#244738" font-size="11" font-family="Georgia, serif" font-weight="bold">SKEMA PERANGKAT — KOTAK TEKA-TEKI DUA LANGKAH</text>
+
+            <!-- Basis Kotak Lingkaran -->
+            <circle cx="215" cy="134" r="82" fill="#efe7d6" stroke="#244738" stroke-width="2.4" />
+            <!-- Pelat Tutup Transparan yang Berputar -->
+            <circle cx="215" cy="134" r="66" fill="rgba(226, 238, 231, 0.7)" stroke="#244738" stroke-width="1.6" stroke-dasharray="5 3" />
+
+            <!-- Sumur Hadiah Sukrosa (Terkunci di bawah tutup) -->
+            <circle cx="215" cy="96" r="14" fill="#c68627" stroke="#221f1a" stroke-width="1.5" />
+            <text x="215" y="100" text-anchor="middle" fill="#ffffff" font-size="9" font-weight="bold">GULA</text>
+
+            <!-- Tab Merah (Langkah 2 - terhalang oleh Tab Biru) -->
+            <rect x="242" y="124" width="38" height="20" rx="5" fill="#b85027" stroke="#ffffff" stroke-width="1.5" />
+            <text x="261" y="137" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="bold">MERAH</text>
+
+            <!-- Tab Biru (Langkah 1 - pengunci yang harus didorong dulu ke kiri/bawah) -->
+            <rect x="196" y="162" width="44" height="20" rx="5" fill="#1d6fa5" stroke="#ffffff" stroke-width="1.5" />
+            <text x="218" y="175" text-anchor="middle" fill="#ffffff" font-size="8.5" font-weight="bold">BIRU</text>
+
+            <!-- Ilustrasi Lebah Pengamat di kiri -->
+            <ellipse cx="92" cy="134" rx="20" ry="12" fill="#221f1a" />
+            <rect x="86" y="123" width="7" height="22" fill="#e6b422" />
+            <rect x="98" y="125" width="6" height="18" fill="#f8f4ec" />
+            <ellipse cx="90" cy="119" rx="11" ry="5" fill="rgba(255,255,255,0.75)" stroke="#5b5346" stroke-width="1" />
+
+            <!-- 4 Hotspot Klik -->
+            <g class="hotspot-dot" data-part="blue" tabindex="0">
+              <circle cx="218" cy="188" r="11" fill="#1d6fa5" stroke="#ffffff" stroke-width="2.5" />
+              <text x="218" y="192" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">1</text>
+            </g>
+            <g class="hotspot-dot" data-part="red" tabindex="0">
+              <circle cx="288" cy="134" r="11" fill="#b85027" stroke="#ffffff" stroke-width="2.5" />
+              <text x="288" y="138" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">2</text>
+            </g>
+            <g class="hotspot-dot" data-part="sucrose" tabindex="0">
+              <circle cx="215" cy="70" r="11" fill="#c68627" stroke="#ffffff" stroke-width="2.5" />
+              <text x="215" y="74" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">3</text>
+            </g>
+            <g class="hotspot-dot" data-part="observer" tabindex="0">
+              <circle cx="92" cy="160" r="11" fill="#244738" stroke="#ffffff" stroke-width="2.5" />
+              <text x="92" y="164" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="bold">4</text>
+            </g>
+
+            <text x="16" y="238" fill="#5b5346" font-size="10">Klik nomor 1–4 pada skema untuk melihat fungsi tiap bagian eksperimen.</text>
+          </svg>
+        </div>
+
+        <div class="hotspot-info">
+          <span class="hotspot-tag" id="hs-tag">Titik 1 &bull; Langkah Awal Tanpa Imbalan</span>
+          <h3 id="hs-title">Tab Biru (Pengunci Jalur)</h3>
+          <p id="hs-desc">Lebah harus mendorong tab biru keluar dari jalur terlebih dahulu agar pelat penutup bebas berputar. Karena mendorong tab biru tidak langsung mengeluarkan gula, lebah tanpa demonstrator tidak pernah mengetahui gunanya.</p>
+          <div class="hotspot-btns" id="hs-btns">
+            <button class="hs-btn active" type="button" data-part="blue">1. Tab Biru</button>
+            <button class="hs-btn" type="button" data-part="red">2. Tab Merah</button>
+            <button class="hs-btn" type="button" data-part="sucrose">3. Hadiah Gula</button>
+            <button class="hs-btn" type="button" data-part="observer">4. Lebah Pengamat</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-header">
+        <h3>Simulator Eksperimen: Inovasi Mandiri (Kontrol) vs Belajar dari Demonstrator</h3>
+        <p>Bandingkan perilaku lebah <em>Bombus terrestris</em> pada mode <strong>Tanpa Demonstrator</strong> versus <strong>Dengan Demonstrator</strong>, lalu atur jumlah sesi observasi untuk mengamati apakah lebah mampu menyelesaikan langkah 1 (tab biru) &rarr; langkah 2 (tab merah) hingga mencapai sukrosa.</p>
+      </div>
+
+      <div class="sim-grid">
+        <div class="canvas-box">
+          <canvas id="beeCanvas" width="560" height="330"></canvas>
+        </div>
+        <div class="sim-controls">
+          <div>
+            <div style="font-size:0.76rem; font-weight:700; color:var(--forest); text-transform:uppercase; margin-bottom:0.35rem;">Kondisi Eksperimen Koloni</div>
+            <div class="btn-row">
+              <button class="choice-btn active" type="button" data-mode="social">Dengan Demonstrator</button>
+              <button class="choice-btn" type="button" data-mode="solo">Tanpa Demonstrator</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="ctrl-label" for="sessSlider">
+              <span>Jumlah Sesi Pengamatan / Uji</span>
+              <span id="sessVal">Sesi ke-6</span>
+            </label>
+            <input type="range" id="sessSlider" min="1" max="12" step="1" value="6" />
+          </div>
+
+          <button class="btn-action" id="btnReplay" type="button">Ulangi Percobaan Lebah</button>
+
+          <div class="sim-readout">
+            <div class="readout-box">
+              <span class="readout-label">Status Kotak Teka-Teki</span>
+              <span class="readout-num" id="outBox">Terbuka (Sukses)</span>
+            </div>
+            <div class="readout-box">
+              <span class="readout-label">Hasil Riset Nature 2024</span>
+              <span class="readout-num" id="outRate">5 / 15 (33%)</span>
+            </div>
+          </div>
+
+          <p id="simNote" style="font-size:0.79rem; color:var(--muted); line-height:1.45;">Setelah mengamati demonstrator terlatih, lebah pengamat langsung mendorong tab biru terlebih dahulu (tanpa imbalan), lalu memutar tab merah untuk meminum sukrosa.</p>
+        </div>
+      </div>
+
+      <table class="compare-table">
+        <thead>
+          <tr>
+            <th>Kelompok Uji (Bridges et al., 2024)</th>
+            <th>Durasi / Sesi</th>
+            <th>Lebah yang Berhasil</th>
+            <th>Makna Perilaku</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Kontrol Mandiri (12 Hari)</strong></td>
+            <td>12 hari bebas eksplorasi</td>
+            <td><strong>0 lebah</strong></td>
+            <td>Gagal menemukan urutan 2 langkah tanpa contoh sosial</td>
+          </tr>
+          <tr>
+            <td><strong>Kontrol Mandiri Lanjutan (24 Hari)</strong></td>
+            <td>24 hari eksplorasi</td>
+            <td><strong>0 lebah</strong></td>
+            <td>Mengonfirmasi tugas terlalu kompleks untuk inovasi tunggal</td>
+          </tr>
+          <tr>
+            <td><strong>Pembelajaran Sosial (Dengan Demonstrator)</strong></td>
+            <td>Berpasangan dengan demonstrator</td>
+            <td><strong>5 dari 15 pengamat (33%)</strong></td>
+            <td>Mampu meniru langkah awal tanpa imbalan &rarr; dasar budaya kumulatif</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section-card" id="kesimpulan">
+      <div class="sec-kicker">Bagian 03 &bull; Sintesis Temuan</div>
+      <h2>Kesimpulan &amp; Manfaat Praktis</h2>
+      <div class="two-col">
+        <div class="benefit-box">
+          <h3>Kesimpulan Riset</h3>
+          <p>Lebah dengung (<em>Bombus terrestris</em>) tidak mampu memecahkan teka-teki dua langkah secara mandiri meski diberi waktu hingga 24 hari, namun 33% lebah pengamat (5 dari 15) berhasil menguasainya setelah melihat demonstrator terlatih. Temuan ini menunjukkan bahwa pembelajaran sosial atas perilaku kompleks bukan monopoli manusia atau primata.</p>
+        </div>
+        <div class="benefit-box">
+          <h3>Manfaat Praktis</h3>
+          <ul>
+            <li><strong>Konservasi Penyerbuk Sosial:</strong> Menekankan pentingnya menjaga keberlangsungan koloni lebah agar pengetahuan mencari pakan pada bunga kompleks tetap terwariskan.</li>
+            <li><strong>Pengembangan AI &amp; Robotika:</strong> Memberi model biologis ringkas mengenai bagaimana agen cerdas belajar urutan aksi tanpa imbalan instan di setiap langkah.</li>
+            <li><strong>Ilmu Perilaku &amp; Evolusi:</strong> Memperluas penelitian transmisi budaya hewan ke tingkat invertebrata.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-card" id="kuis">
+      <div class="quiz-head">
+        <h2>Kuis Singkat Pemahaman</h2>
+        <div class="quiz-meta">
+          <span class="score-pill" id="quiz-score">Skor: 0 / 3</span>
+          <button class="reset-btn" id="quiz-reset" type="button">Ulangi</button>
+        </div>
+      </div>
+      <div id="quiz-container"></div>
+    </section>
+
+    <footer>
+      BioSci Brief &bull; Field Guide Editorial &bull; Sumber: Bridges et al., Nature (2024)
+    </footer>
+  </main>
+
+  <script>
+    // 1. Salin Sitasi Harvard
+    const copyCitBtn = document.getElementById("copy-cit-btn");
+    const citText = document.getElementById("citation-text").textContent.trim();
+    copyCitBtn.addEventListener("click", function () {
+      navigator.clipboard.writeText(citText).then(function () {
+        copyCitBtn.textContent = "Sitasi Tersalin!";
+        setTimeout(function () {
+          copyCitBtn.textContent = "Salin Sitasi Harvard";
+        }, 2000);
+      });
+    });
+
+    // 2. Hotspot 4 Komponen Kotak Teka-Teki & Lebah
+    const PARTS = {
+      blue: {
+        tag: "Titik 1 • Langkah Awal Tanpa Imbalan",
+        title: "Tab Biru (Pengunci Jalur)",
+        desc: "Lebah harus mendorong tab biru keluar dari jalur terlebih dahulu agar pelat penutup bebas berputar. Karena mendorong tab biru tidak langsung mengeluarkan gula, lebah tanpa demonstrator tidak pernah mengetahui gunanya."
+      },
+      red: {
+        tag: "Titik 2 • Langkah Pembuka Hadiah",
+        title: "Tab Merah (Pemutar Tutup)",
+        desc: "Setelah tab biru disingkirkan, mendorong tab merah akan memutar pelat transparan sehingga lubang akses sejajar dengan sumur larutan sukrosa di bawahnya."
+      },
+      sucrose: {
+        tag: "Titik 3 • Motivasi Pakan",
+        title: "Sumur Larutan Sukrosa (Gula)",
+        desc: "Imbalan utama yang hanya bisa dijangkau apabila kedua langkah dilakukan secara berurutan (tab biru lebih dulu, baru tab merah)."
+      },
+      observer: {
+        tag: "Titik 4 • Subjek Pembelajaran",
+        title: "Lebah Pengamat (Bombus terrestris)",
+        desc: "Lebah yang belum pernah dilatih sama sekali. Dengan mengamati demonstrator terlatih bekerja, 5 dari 15 lebah pengamat berhasil meniru urutan dua langkah tersebut secara utuh."
+      }
+    };
+
+    const hsTag = document.getElementById("hs-tag");
+    const hsTitle = document.getElementById("hs-title");
+    const hsDesc = document.getElementById("hs-desc");
+    const hsBtns = document.querySelectorAll(".hs-btn");
+    const hsDots = document.querySelectorAll(".hotspot-dot");
+
+    function selectPart(key) {
+      const p = PARTS[key];
+      if (!p) return;
+      hsTag.textContent = p.tag;
+      hsTitle.textContent = p.title;
+      hsDesc.textContent = p.desc;
+      hsBtns.forEach(function (b) {
+        b.classList.toggle("active", b.dataset.part === key);
+      });
+    }
+
+    hsBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () { selectPart(btn.dataset.part); });
+    });
+    hsDots.forEach(function (dot) {
+      dot.addEventListener("click", function () { selectPart(dot.dataset.part); });
+    });
+
+    // 3. Simulasi Canvas Kotak Teka-Teki Dua Langkah: Lebah Pengamat vs Kontrol Mandiri
+    const canvas = document.getElementById("beeCanvas");
+    const ctx = canvas.getContext("2d");
+    const modeBtns = document.querySelectorAll("[data-mode]");
+    const sessSlider = document.getElementById("sessSlider");
+    const sessVal = document.getElementById("sessVal");
+    const btnReplay = document.getElementById("btnReplay");
+    const outBox = document.getElementById("outBox");
+    const outRate = document.getElementById("outRate");
+    const simNote = document.getElementById("simNote");
+
+    let curMode = "social"; // "social" atau "solo"
+    let animT = 0; // 0..1 siklus percobaan
+
+    function canSolve() {
+      const sess = Number(sessSlider.value);
+      return curMode === "social" && sess >= 3;
+    }
+
+    function updateMeta() {
+      const sess = Number(sessSlider.value);
+      sessVal.textContent = "Sesi ke-" + sess;
+
+      if (curMode === "solo") {
+        outBox.textContent = "Tetap Terkunci";
+        outRate.textContent = "0 Lebah (0%)";
+        simNote.textContent = "Tanpa demonstrator (sesi ke-" + sess + "): lebah berulang kali mencoba mendorong tab merah yang masih terkunci oleh tab biru, lalu menyerah tanpa pernah menemukan solusi dua langkah.";
+      } else if (sess < 3) {
+        outBox.textContent = "Tahap Mengamati";
+        outRate.textContent = "Belajar dari Demo";
+        simNote.textContent = "Pada sesi awal (sesi ke-" + sess + "), lebah pengamat masih mengamati demonstrator mendorong tab biru lalu tab merah sebelum mencobanya sendiri.";
+      } else {
+        outBox.textContent = "Terbuka (Sukses)";
+        outRate.textContent = "5 / 15 (33%)";
+        simNote.textContent = "Berhasil! Pada sesi ke-" + sess + ", lebah pengamat meniru urutan demonstrator: mendorong tab biru tanpa imbalan terlebih dahulu, lalu mendorong tab merah untuk meminum sukrosa.";
+      }
+    }
+
+    modeBtns.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        modeBtns.forEach(function (b) { b.classList.remove("active"); });
+        btn.classList.add("active");
+        curMode = btn.dataset.mode;
+        animT = 0;
+        updateMeta();
+      });
+    });
+
+    sessSlider.addEventListener("input", function () {
+      animT = 0;
+      updateMeta();
+    });
+
+    btnReplay.addEventListener("click", function () {
+      animT = 0;
+    });
+
+    function drawBee(x, y, ang, label) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.rotate(ang);
+      // Sayap
+      ctx.fillStyle = "rgba(248, 244, 236, 0.72)";
+      ctx.beginPath();
+      ctx.ellipse(-2, -10, 9, 4.5, -0.3, 0, Math.PI * 2);
+      ctx.ellipse(-2, 10, 9, 4.5, 0.3, 0, Math.PI * 2);
+      ctx.fill();
+      // Tubuh lebah dengung (hitam-kuning-ujung putih)
+      ctx.fillStyle = "#111827";
+      ctx.beginPath();
+      ctx.ellipse(0, 0, 14, 8.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = "#facc15";
+      ctx.fillRect(-5, -8, 6, 16);
+      ctx.fillStyle = "#f8fafc";
+      ctx.beginPath();
+      ctx.arc(-11, 0, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      if (label) {
+        ctx.fillStyle = "#fef08a";
+        ctx.font = "bold 9px -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(label, x, y - 16);
+        ctx.textAlign = "left";
+      }
+    }
+
+    function drawBeeSim() {
+      const w = canvas.width;
+      const h = canvas.height;
+      const solved = canSolve();
+
+      animT += 0.0045;
+      if (animT > 1) animT = 0;
+
+      ctx.fillStyle = "#14201a";
+      ctx.fillRect(0, 0, w, h);
+
+      // Grid halus
+      ctx.strokeStyle = "rgba(248, 244, 236, 0.05)";
+      ctx.lineWidth = 1;
+      for (let gx = 32; gx < w; gx += 36) {
+        ctx.beginPath(); ctx.moveTo(gx, 32); ctx.lineTo(gx, h - 24); ctx.stroke();
+      }
+
+      // Panel Kiri: Arena Kotak Teka-Teki Dua Langkah (cx=195, cy=172)
+      const cx = 195;
+      const cy = 172;
+      const boxR = 88;
+
+      // Hitung pergeseran tab biru & rotasi tutup merah berdasarkan progres animT
+      let blueSlide = 0; // 0..1
+      let redTurn = 0;   // 0..1
+      let beeX = cx - 95;
+      let beeY = cy + 30;
+      let beeAng = 0;
+
+      if (solved) {
+        if (animT < 0.35) {
+          // Fase 1: Lebah mendekat & mendorong Tab Biru (bawah) ke kiri
+          const f = animT / 0.35;
+          blueSlide = Math.max(0, (f - 0.3) / 0.7);
+          beeX = (cx + 12) - blueSlide * 46;
+          beeY = cy + 68;
+          beeAng = Math.PI;
+        } else if (animT < 0.72) {
+          // Fase 2: Tab Biru sudah minggir; Lebah berpindah mendorong Tab Merah (kanan) berputar ke atas
+          blueSlide = 1;
+          const f = (animT - 0.35) / 0.37;
+          redTurn = f;
+          const ang = -f * 0.95;
+          beeX = cx + Math.cos(ang) * 74;
+          beeY = cy + Math.sin(ang) * 74;
+          beeAng = ang - Math.PI / 2;
+        } else {
+          // Fase 3: Tutup terbuka! Lebah meminum larutan sukrosa di posisi atas
+          blueSlide = 1;
+          redTurn = 1;
+          beeX = cx;
+          beeY = cy - 42;
+          beeAng = -Math.PI / 2;
+        }
+      } else {
+        // Mode Solo / Belum Menguasai: Lebah hanya mendorong Tab Merah yang masih terganjal Tab Biru
+        const jitter = Math.sin(animT * Math.PI * 12) * 5;
+        beeX = cx + 76 + jitter;
+        beeY = cy + Math.cos(animT * Math.PI * 6) * 14;
+        beeAng = Math.PI;
+      }
+
+      // Gambar Lingkaran Dasar Kotak Teka-Teki
+      ctx.fillStyle = "#22332a";
+      ctx.strokeStyle = "#86a873";
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.arc(cx, cy, boxR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Sumur Hadiah Sukrosa di atas (cx, cy - 46)
+      ctx.fillStyle = redTurn > 0.85 ? "#facc15" : "rgba(250, 204, 21, 0.35)";
+      ctx.strokeStyle = "#fde047";
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.arc(cx, cy - 46, 15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = "#14201a";
+      ctx.font = "bold 8px -apple-system, sans-serif";
+      ctx.textAlign = "center";
+      ctx.fillText("GULA", cx, cy - 43);
+
+      // Pelat Penutup Berputar (berotasi saat redTurn > 0)
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(-redTurn * 0.95);
+      ctx.fillStyle = "rgba(248, 244, 236, 0.14)";
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.arc(0, 0, 68, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Tab Merah menempel pada pelat tutup
+      ctx.fillStyle = "#ef4444";
+      ctx.strokeStyle = "#fecaca";
+      ctx.lineWidth = 1.6;
+      ctx.fillRect(42, -10, 32, 20);
+      ctx.strokeRect(42, -10, 32, 20);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 8px -apple-system, sans-serif";
+      ctx.fillText("2:MERAH", 58, 3);
+      ctx.restore();
+
+      // Tab Biru (Pengunci di bawah, bergeser ke kiri saat didorong)
+      const blueX = (cx - 18) - blueSlide * 54;
+      const blueY = cy + 56;
+      ctx.fillStyle = "#38bdf8";
+      ctx.strokeStyle = "#e0f2fe";
+      ctx.lineWidth = 1.6;
+      ctx.fillRect(blueX, blueY, 44, 18);
+      ctx.strokeRect(blueX, blueY, 44, 18);
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 8px -apple-system, sans-serif";
+      ctx.fillText("1:BIRU", blueX + 22, blueY + 12);
+      ctx.textAlign = "left";
+
+      // Gambar Lebah Pengamat
+      drawBee(beeX, beeY, beeAng, curMode === "social" ? "Pengamat" : "Mandiri");
+
+      // Jika mode sosial, tampilkan ikon kecil Demonstrator di pojok kiri atas arena
+      if (curMode === "social") {
+        drawBee(64, 78, 0.4, "Demonstrator");
+      }
+
+      // Panel Kanan: Diagram Perbandingan Hasil Eksperimen Nature (2024)
+      const px = 344;
+      const py = 54;
+      const pw = 198;
+      const ph = 228;
+
+      ctx.fillStyle = "rgba(10, 18, 14, 0.78)";
+      ctx.strokeStyle = "#3f5f4e";
+      ctx.lineWidth = 1.4;
+      ctx.fillRect(px, py, pw, ph);
+      ctx.strokeRect(px, py, pw, ph);
+
+      ctx.fillStyle = "#f8f4ec";
+      ctx.font = "bold 10.5px -apple-system, sans-serif";
+      ctx.fillText("PROGRES LANGKAH SAAT INI", px + 12, py + 22);
+
+      // Indikator Langkah 1 (Tab Biru)
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "10px -apple-system, sans-serif";
+      ctx.fillText("Langkah 1: Dorong Tab Biru", px + 12, py + 50);
+      ctx.fillStyle = "#1e2e26";
+      ctx.fillRect(px + 12, py + 57, pw - 24, 12);
+      ctx.fillStyle = "#38bdf8";
+      ctx.fillRect(px + 12, py + 57, blueSlide * (pw - 24), 12);
+
+      // Indikator Langkah 2 (Tab Merah)
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillText("Langkah 2: Putar Tab Merah", px + 12, py + 96);
+      ctx.fillStyle = "#1e2e26";
+      ctx.fillRect(px + 12, py + 103, pw - 24, 12);
+      ctx.fillStyle = "#ef4444";
+      ctx.fillRect(px + 12, py + 103, redTurn * (pw - 24), 12);
+
+      // Bar Data Nyata: Kontrol (0%) vs Sosial (33%)
+      ctx.fillStyle = "#fde68a";
+      ctx.font = "bold 10px -apple-system, sans-serif";
+      ctx.fillText("DATA UJI BRIDGES ET AL. (2024)", px + 12, py + 146);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = "9.5px -apple-system, sans-serif";
+      ctx.fillText("Kontrol Mandiri (12 & 24 hr): 0%", px + 12, py + 166);
+      ctx.fillStyle = "#1e2e26";
+      ctx.fillRect(px + 12, py + 172, pw - 24, 10);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.fillText("Dengan Demonstrator: 33% (5/15)", px + 12, py + 202);
+      ctx.fillStyle = "#1e2e26";
+      ctx.fillRect(px + 12, py + 208, pw - 24, 10);
+      ctx.fillStyle = "#4ade80";
+      ctx.fillRect(px + 12, py + 208, 0.33 * (pw - 24), 10);
+
+      // Judul atas & status bawah
+      ctx.fillStyle = "#f8f4ec";
+      ctx.font = "bold 12px Georgia, serif";
+      ctx.fillText("ARENA KOTAK TEKA-TEKI DUA LANGKAH — BOMBUS TERRESTRIS", 16, 26);
+
+      ctx.fillStyle = solved ? "#86efac" : "#fca5a5";
+      ctx.font = "bold 10.5px -apple-system, sans-serif";
+      ctx.fillText(
+        solved
+          ? "STATUS: LEBAH PENGAMAT MENIRU URUTAN TAB BIRU -> TAB MERAH -> SUKROSA TERBUKA"
+          : "STATUS: TANPA CONTOH SOSIAL, LEBAH TERUS TERGANJAL TAB BIRU DAN GAGAL MEMBUKA KOTAK",
+        16,
+        312
+      );
+
+      requestAnimationFrame(drawBeeSim);
+    }
+
+    updateMeta();
+    drawBeeSim();
+
+    // 4. Kuis Singkat Interaktif (3 Soal)
+    const QUIZ_DATA = [
+      {
+        q: "1. Mengapa kotak teka-teki dalam eksperimen Bridges et al. (2024) dirancang agar langkah pertama (mendorong tab biru) tidak memberikan hadiah gula langsung?",
+        options: [
+          "Untuk menguji apakah lebah mampu mempelajari urutan perilaku kompleks secara sosial yang terlalu sulit untuk diciptakan sendiri lewat coba-coba",
+          "Karena peneliti kehabisan larutan sukrosa saat percobaan berlangsung",
+          "Karena lebah dengung tidak menyukai warna biru"
+        ],
+        correct: 0,
+        okExp: "Benar. Ketiadaan imbalan langsung di langkah pertama membuat tugas ini gagal dipecahkan sendiri (0 lebah), sehingga keberhasilan pengamat membuktikan pembelajaran sosial sejati.",
+        errExp: "Kurang tepat. Desain tanpa imbalan di langkah awal bertujuan memastikan tugas tidak dapat dipecahkan hanya lewat coba-coba mandiri."
+      },
+      {
+        q: "2. Berapa jumlah lebah yang berhasil memecahkan teka-teki dua langkah tersebut pada kelompok kontrol mandiri dibandingkan kelompok yang melihat demonstrator terlatih?",
+        options: [
+          "100% berhasil di kedua kelompok",
+          "0 lebah pada kelompok kontrol mandiri (bahkan hingga 24 hari), dan 5 dari 15 lebah pengamat (33%) pada kelompok dengan demonstrator",
+          "10 lebah di kelompok mandiri dan 0 lebah di kelompok demonstrator"
+        ],
+        correct: 1,
+        okExp: "Benar. Nol lebah berhasil tanpa demonstrator, sedangkan 5 dari 15 lebah pengamat (33%) sukses memecahkan urutan dua langkah setelah melihat demonstrator.",
+        errExp: "Kurang tepat. Hasil studi mencatat 0 lebah berhasil secara mandiri dan 5 dari 15 lebah pengamat (33%) berhasil setelah mengamati demonstrator."
+      },
+      {
+        q: "3. Konsep evolusi perilaku apakah yang didukung oleh temuan pembelajaran sosial kompleks pada Bombus terrestris ini?",
+        options: [
+          "Bahwa serangga memiliki prasyarat kognitif bagi budaya kumulatif (cumulative culture) yang sebelumnya diduga hanya dimiliki manusia dan primata",
+          "Bahwa lebah hanya bertindak berdasarkan refleks bawaan tanpa pernah belajar dari sesamanya",
+          "Bahwa ukuran otak besar adalah satu-satunya syarat mutlak agar hewan dapat belajar secara sosial"
+        ],
+        correct: 0,
+        okExp: "Benar. Kemampuan meniru perilaku yang terlalu kompleks untuk diinovasi sendiri merupakan syarat mendasar dari budaya kumulatif.",
+        errExp: "Kurang tepat. Temuan ini menunjukkan bahwa serangga sosial memiliki kapasitas dasar pembelajaran sosial yang mendasari budaya kumulatif."
+      }
+    ];
+
+    const quizContainer = document.getElementById("quiz-container");
+    const quizScoreEl = document.getElementById("quiz-score");
+    const quizResetBtn = document.getElementById("quiz-reset");
+    let quizScore = 0;
+
+    function renderQuiz() {
+      quizScore = 0;
+      quizScoreEl.textContent = "Skor: 0 / " + QUIZ_DATA.length;
+      quizContainer.innerHTML = "";
+
+      QUIZ_DATA.forEach(function (item) {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const qTitle = document.createElement("div");
+        qTitle.className = "q-text";
+        qTitle.textContent = item.q;
+        card.appendChild(qTitle);
+
+        const optsWrap = document.createElement("div");
+        optsWrap.className = "q-opts";
+
+        const expEl = document.createElement("div");
+        expEl.className = "q-exp";
+
+        item.options.forEach(function (optText, optIdx) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "q-opt";
+          btn.textContent = optText;
+
+          btn.addEventListener("click", function () {
+            const allBtns = optsWrap.querySelectorAll(".q-opt");
+            allBtns.forEach(function (b) { b.disabled = true; });
+            expEl.classList.remove("is-correct", "is-wrong");
+
+            if (optIdx === item.correct) {
+              btn.classList.add("correct");
+              quizScore += 1;
+              quizScoreEl.textContent = "Skor: " + quizScore + " / " + QUIZ_DATA.length;
+              expEl.textContent = item.okExp;
+              expEl.classList.add("is-correct");
+            } else {
+              btn.classList.add("wrong");
+              allBtns[item.correct].classList.add("correct");
+              expEl.textContent = item.errExp;
+              expEl.classList.add("is-wrong");
+            }
+            expEl.style.display = "block";
+          });
+
+          optsWrap.appendChild(btn);
+        });
+
+        card.appendChild(optsWrap);
+        card.appendChild(expEl);
+        quizContainer.appendChild(card);
+      });
+    }
+
+    quizResetBtn.addEventListener("click", renderQuiz);
+    renderQuiz();
+  </script>
+  <script src="community.js"></script>
+</body>
+</html>
